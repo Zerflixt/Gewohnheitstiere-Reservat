@@ -64,6 +64,29 @@
             ]
 
         },
+		        "der_erste_schritt": {
+            "titel": "Der erste Schritt",
+            "datei": "Daten/Sounds/Musik/Der_erste_Schritt_Ogg_96k.ogg",
+            "bpm": 87,
+            "dauer": "3:06",
+            "effekte": [
+                {
+                    "zeit": 0,
+                    "typ": "raumlicht",
+                    "zustand": "normal"
+                },
+                {
+                    "zeit": 0,
+                    "typ": "noten",
+                    "aktion": "start"
+                },
+                {
+                    "zeit": 0,
+                    "typ": "musikboxWackeln",
+                    "aktion": "start"
+                }
+            ]
+        },
         "schritt_fuer_schritt": {
             "titel": "Schritt für Schritt",
             "datei": "Daten/Sounds/Musik/Schritt_fuer_Schritt_Ogg_96k.ogg",

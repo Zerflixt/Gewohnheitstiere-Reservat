@@ -25,7 +25,10 @@
        Noch keine automatische Wiederholung.
        ----------------------------------------- */
 
-    function musiknoteErzeugen(symbolVorgabe = null) {
+        function musiknoteErzeugen(
+        symbolVorgabe = null,
+        groessenFaktor = 1
+    ) {
 
         const bereich = document.querySelector(
             ".song-noten-bereich"
@@ -82,9 +85,11 @@
             farben[Math.floor(Math.random() * farben.length)]
         );
 
+        /* Optionale Größenanpassung der Musiknoten */
+
         note.style.setProperty(
             "--noten-groesse",
-            zufall(16, 30).toFixed(1) + "px"
+            (zufall(16, 30) * groessenFaktor).toFixed(1) + "px"
         );
 
         note.style.setProperty(
@@ -210,7 +215,12 @@
                    ihre bisherige Zufallssteuerung.
                    ----------------------------------------- */
 
-                if (aktiverSongId === "schritt_fuer_schritt") {
+                /* Songs mit eigenem rhythmischen Notenausstoß */
+
+                if (
+                    aktiverSongId === "schritt_fuer_schritt" ||
+                    aktiverSongId === "der_erste_schritt"
+                ) {
                     return;
                 }
 
@@ -1807,7 +1817,13 @@
         }
 
         /* Ende automatischer Rockshow-Start */
+        /* Animation für Der erste Schritt starten */
 
+        if (songId === "der_erste_schritt") {
+            ersterSchrittAnimationStarten();
+        }
+
+        /* Ende Animationsstart */
         /* -----------------------------------------
            Disco-Lichter beim Songstart aktivieren
 
@@ -1887,7 +1903,11 @@
                 }
 
                 /* Ende automatischer Rockshow-Stopp */
+                /* Animation für Der erste Schritt beenden */
 
+                ersterSchrittAnimationStoppen();
+
+                /* Ende Animationsstopp */
                 /* -----------------------------------------
                    Disco-Beleuchtung beim Songende beenden
 
@@ -2655,7 +2675,12 @@
     }
 
 
-    function rockAvatareAktualisieren(t, szene) {
+        function rockAvatareAktualisieren(
+        t,
+        szene,
+        bpm = ROCKBOX_BPM,
+        sprungHoehe = null
+    ) {
 
         const avatare =
             window.avatarNachUid || {};
@@ -2677,6 +2702,11 @@
         }
 
         if (szene === "outro") hoehe = 3;
+		        /* Optionale Sprunghöhe für andere Songs */
+
+        if (sprungHoehe !== null) {
+            hoehe = sprungHoehe;
+        }
 
         /* -----------------------------------------
            Individuelle, dauerhafte Abweichungen
@@ -2709,16 +2739,25 @@
 
             /* Individuelle Beatposition */
 
+            /* Beatdauer aus dem übergebenen BPM-Wert */
+
             const beatPosition =
                 (t + werte.zeit - ROCKBOX_BEATVERSATZ) /
-                ROCKBOX_BEATDAUER;
+                (60 / bpm);
 
             const phase =
                 ((beatPosition % 1) + 1) % 1;
 
+            /* Bewegungsdauer abhängig vom Song */
+
+            const sprungPhase =
+                aktiverSongId === "der_erste_schritt"
+                    ? Math.min(1, phase / 0.25)
+                    : phase;
+
             const sprung =
                 Math.pow(
-                    Math.sin(Math.PI * phase),
+                    Math.sin(Math.PI * sprungPhase),
                     2
                 );
 
@@ -2749,7 +2788,136 @@
 
 
     /* Ende hüpfende Avatare */
+    /* =========================================================
+       DER ERSTE SCHRITT – SONGANIMATION
 
+       Kleine individuelle Avatarhüpfer bei 87 BPM.
+       Verwendet die vorhandene Avataranimation.
+       Keine Veränderung der Spielerpositionen.
+       ========================================================= */
+
+    let ersterSchrittAnimation = null;
+    /* -----------------------------------------
+       DER ERSTE SCHRITT – RHYTHMISCHE NOTEN
+
+       Notenmenge und Größe abhängig von der
+       aktuellen Songposition.
+       ----------------------------------------- */
+
+    let ersterSchrittLetzterBeat = null;
+
+    function ersterSchrittNotenAktualisieren(t) {
+
+        const beat = Math.floor(t / (60 / 87));
+
+        /* Nur einmal pro Beat Noten erzeugen */
+
+        if (beat === ersterSchrittLetzterBeat) {
+            return;
+        }
+
+        ersterSchrittLetzterBeat = beat;
+
+        /* Standardwerte */
+
+        let notenProBeat = 2;
+        let groessenFaktor = 1;
+
+        /* Ab 0:45 – 30 Prozent mehr Noten */
+
+        if (t >= 45) {
+            notenProBeat = 2.6;
+        }
+
+        /* 1:20 bis 1:23 – sehr kleine Noten */
+
+        if (t >= 80 && t < 83) {
+            groessenFaktor = 0.30;
+        }
+
+        /* Ab 1:23 – weitere 10 Prozentpunkte */
+
+        if (t >= 83) {
+            notenProBeat = 2.8;
+        }
+
+        /* 1:50 bis 2:05 – kleine Noten */
+
+        if (t >= 110 && t < 125) {
+            groessenFaktor = 0.45;
+        }
+
+        /* Bruchteile gleichmäßig über
+           mehrere Beats verteilen */
+
+        const anzahl =
+            Math.floor((beat + 1) * notenProBeat) -
+            Math.floor(beat * notenProBeat);
+
+        /* Bunte Musiknoten ausstoßen */
+
+        for (let i = 0; i < anzahl; i++) {
+            musiknoteErzeugen(null, groessenFaktor);
+        }
+    }
+
+    /* Ende rhythmische Noten – Der erste Schritt */
+    function ersterSchrittAnimationStoppen() {
+        /* Beat-Zähler für den nächsten Start zurücksetzen */
+
+        ersterSchrittLetzterBeat = null;
+        if (ersterSchrittAnimation !== null) {
+
+            cancelAnimationFrame(ersterSchrittAnimation);
+            ersterSchrittAnimation = null;
+
+            rockAvatareZuruecksetzen();
+        }
+    }
+
+    function ersterSchrittAnimationStarten() {
+
+        ersterSchrittAnimationStoppen();
+
+        function animieren() {
+
+            if (
+                aktiverSongId !== "der_erste_schritt" ||
+                window.aktuelleSpielerPosition?.karte !==
+                    "tiertreff_innen"
+            ) {
+                ersterSchrittAnimationStoppen();
+                return;
+            }
+
+            const audio =
+                geladeneSongs.get(aktiverSongId);
+
+            if (!audio) {
+                ersterSchrittAnimationStoppen();
+                return;
+            }
+
+            /* Aktuelle Position im Song */
+
+            const t = audio.currentTime;
+
+            /* Kleine Hüpfer im 87-BPM-Rhythmus */
+
+            rockAvatareAktualisieren(t, "gesang", 87, 1.5);
+			            /* Rhythmischer Notenausstoß */
+
+            ersterSchrittNotenAktualisieren(t);
+
+            ersterSchrittAnimation =
+                requestAnimationFrame(animieren);
+        }
+
+        ersterSchrittAnimation =
+            requestAnimationFrame(animieren);
+    }
+
+    /* Ende Songanimation – Der erste Schritt */
     /* -----------------------------------------
        Notenmenge bestimmen
        ----------------------------------------- */

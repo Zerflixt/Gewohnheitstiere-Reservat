@@ -215,11 +215,15 @@
                    ihre bisherige Zufallssteuerung.
                    ----------------------------------------- */
 
-                /* Songs mit eigenem rhythmischen Notenausstoß */
+                /* Automatische Musiknoten unterdrücken:
+                   - Songs mit eigenem rhythmischen Notenausstoß
+                   - Disziplin mit eigener Funkenshow
+                */
 
                 if (
                     aktiverSongId === "schritt_fuer_schritt" ||
-                    aktiverSongId === "der_erste_schritt"
+                    aktiverSongId === "der_erste_schritt" ||
+                    aktiverSongId === "disziplin"
                 ) {
                     return;
                 }
@@ -1824,6 +1828,13 @@
         }
 
         /* Ende Animationsstart */
+		        /* Funkenshow für Disziplin starten */
+
+        if (songId === "disziplin") {
+            disziplinAnimationStarten();
+        }
+
+        /* Ende Funkenshow-Start */
         /* -----------------------------------------
            Disco-Lichter beim Songstart aktivieren
 
@@ -1908,6 +1919,11 @@
                 ersterSchrittAnimationStoppen();
 
                 /* Ende Animationsstopp */
+				                /* Funkenshow vollständig beenden */
+
+                disziplinAnimationStoppen();
+
+                /* Ende Funkenshow-Stopp */
                 /* -----------------------------------------
                    Disco-Beleuchtung beim Songende beenden
 
@@ -4065,5 +4081,503 @@
     /* =========================================================
        ENDE ROCKSHOW – SCHRITT FÜR SCHRITT
        ========================================================= */
+    /* =========================================================
+       DISZIPLIN – FUNKENSHOW
 
+       Gemeinsame Canvas-Ebene für Wunderkerzen,
+       Funkenfontänen und weitere Pyrotechnik.
+
+       Version 0.1 – Erste schwenkende Wunderkerze
+       ========================================================= */
+
+    let disziplinCanvas = null;
+    let disziplinAnimation = null;
+    let disziplinFunken = [];
+
+    /* -----------------------------------------
+       Funkenshow vollständig entfernen
+       ----------------------------------------- */
+
+    function disziplinAnimationStoppen() {
+
+        if (disziplinAnimation !== null) {
+            cancelAnimationFrame(disziplinAnimation);
+            disziplinAnimation = null;
+        }
+
+        disziplinCanvas?.remove();
+        disziplinCanvas = null;
+        disziplinFunken = [];
+    }
+
+    /* -----------------------------------------
+       Funkenshow starten
+       ----------------------------------------- */
+
+    function disziplinAnimationStarten() {
+
+        disziplinAnimationStoppen();
+
+        const zoomEbene =
+            document.getElementById("reservatZoomEbene");
+
+        if (!zoomEbene) {
+            return;
+        }
+
+        /* Transparente Zeichenebene über dem Spielfeld */
+
+        disziplinCanvas = document.createElement("canvas");
+
+        Object.assign(disziplinCanvas.style, {
+            position: "absolute",
+            inset: "0",
+            width: "100%",
+            height: "100%",
+            pointerEvents: "none",
+            zIndex: "9998"
+        });
+
+        zoomEbene.appendChild(disziplinCanvas);
+
+        const ctx = disziplinCanvas.getContext("2d");
+
+        let letzteZeit = null;
+
+        /* Individuelle Wunderkerzen-Eigenschaften
+           für jeden Spieler während des Songs */
+
+        const wunderkerzen = new Map();
+        /* -----------------------------------------
+           DISZIPLIN – Positionen der Fontänen
+
+           x und y sind relative Kartenkoordinaten
+           zwischen 0 und 10.
+
+           stufe: Mindeststufe zur Aktivierung
+           ----------------------------------------- */
+
+        const fontaenen = [
+            { x: 0.6, y: 5.7, stufe: 1 },
+            { x: 9.4, y: 5.7, stufe: 1 },
+            { x: 3.0, y: 9.4, stufe: 1 },
+            { x: 7.0, y: 9.4, stufe: 1 },
+
+            { x: 0.6, y: 8.0, stufe: 2 },
+            { x: 9.4, y: 8.0, stufe: 2 },
+            { x: 5.0, y: 9.4, stufe: 2 }
+        ];
+
+        /* Individueller Funkenvorrat pro Fontäne */
+
+        fontaenen.forEach(function (fontaene) {
+            fontaene.funkenRest = 0;
+        });
+        /* -----------------------------------------
+           Gemeinsame Animationsschleife
+           ----------------------------------------- */
+
+        function animieren(zeit) {
+
+            if (
+                aktiverSongId !== "disziplin" ||
+                !disziplinCanvas?.isConnected ||
+                window.aktuelleSpielerPosition?.karte !==
+                    "tiertreff_innen"
+            ) {
+                disziplinAnimationStoppen();
+                return;
+            }
+
+            const dt = letzteZeit === null
+                ? 0
+                : Math.min(0.05, (zeit - letzteZeit) / 1000);
+
+            letzteZeit = zeit;
+
+            const breite = zoomEbene.clientWidth;
+            const hoehe = zoomEbene.clientHeight;
+
+            if (
+                disziplinCanvas.width !== breite ||
+                disziplinCanvas.height !== hoehe
+            ) {
+                disziplinCanvas.width = breite;
+                disziplinCanvas.height = hoehe;
+            }
+
+            ctx.clearRect(0, 0, breite, hoehe);
+
+            const feld = breite / 10;
+            /* -----------------------------------------
+               DISZIPLIN – Zeitliche Eskalationsstufen
+
+               0 = Nur Wunderkerzen
+               1 = Vier gedämpfte Fontänen
+               2 = Sieben normale Fontänen
+               3 = Sieben besonders helle Fontänen
+               ----------------------------------------- */
+
+            const audio = geladeneSongs.get("disziplin");
+            const t = audio?.currentTime || 0;
+
+            let pyroStufe = 0;
+            let pyroAusklang = 1;
+
+            if (t >= 60 && t < 90) {
+                pyroStufe = 1;
+            }
+            else if (t >= 90 && t < 124) {
+                pyroStufe = 2;
+            }
+            else if (t >= 124 && t < 134) {
+                pyroStufe = 3;
+            }
+            else if (t >= 134 && t < 142) {
+                pyroStufe = 2;
+            }
+            else if (t >= 142 && t < 150) {
+                pyroStufe = 1;
+            }
+            else if (t >= 160 && t < 185) {
+                pyroStufe = 2;
+
+                /* Ab 2:55 langsam ausbrennen */
+
+                if (t >= 175) {
+                    pyroAusklang = (185 - t) / 10;
+                }
+            }
+
+            /* Ende zeitliche Eskalationsstufen */
+            /* Wunderkerzen für alle sichtbaren Avatare */
+
+            for (const [uid, avatar] of Object.entries(
+                window.avatarNachUid || {}
+            )) {
+
+                if (
+                    !avatar?.isConnected ||
+                    avatar.parentElement !== zoomEbene
+                ) {
+                    continue;
+                }
+
+                /* Individuelle Eigenschaften einmalig vergeben */
+
+                if (!wunderkerzen.has(uid)) {
+
+                    wunderkerzen.set(uid, {
+                        geschwindigkeit: 0.8 + Math.random() * 0.2,
+                        phase: Math.random() * Math.PI * 2,
+                        funkenRest: 0
+                    });
+                }
+
+                const kerze = wunderkerzen.get(uid);
+
+                /* Mittelpunkt des Avatars */
+
+                const mitteX =
+                    avatar.offsetLeft +
+                    avatar.offsetWidth * 0.5;
+
+                const kopfY =
+                    avatar.offsetTop +
+                    avatar.offsetHeight * 0.20;
+
+                /* Schwenkbewegung des gedachten Arms */
+
+                /* Individuelle Schwenkphase fortschreiben */
+
+                kerze.phase +=
+                    dt * 2 * kerze.geschwindigkeit;
+
+                const schwenk = Math.sin(kerze.phase);
+
+                /* Hand beschreibt einen Bogen */
+
+                const x =
+                    mitteX + schwenk * feld * 0.256;
+
+                const y =
+                    kopfY -
+                    Math.cos(schwenk * 1.2) * feld * 0.15;
+
+                /* Wunderkerze folgt der Armbewegung */
+
+                 const winkel = schwenk * 0.52;
+                const laenge = feld * 0.30;
+
+                const spitzeX =
+                    x + Math.sin(winkel) * laenge;
+
+                const spitzeY =
+                    y - Math.cos(winkel) * laenge;
+                /* -----------------------------------------
+                   Warmer Lichtschein der Wunderkerze
+
+                   Kleine, weich auslaufende Aufhellung
+                   in unmittelbarer Umgebung.
+                   ----------------------------------------- */
+
+                const lichtRadius = feld * 0.6375;
+
+                const licht = ctx.createRadialGradient(
+                    spitzeX, spitzeY, 0,
+                    spitzeX, spitzeY, lichtRadius
+                );
+
+                licht.addColorStop(0, "rgba(255,200,120,0.24)");
+                licht.addColorStop(0.4, "rgba(255,180,90,0.15)");
+                licht.addColorStop(1, "rgba(255,160,60,0)");
+
+                ctx.globalCompositeOperation = "screen";
+
+                ctx.fillStyle = licht;
+
+                ctx.beginPath();
+                ctx.arc(
+                    spitzeX, spitzeY, lichtRadius,
+                    0, Math.PI * 2
+                );
+                ctx.fill();
+
+                ctx.globalCompositeOperation = "source-over";
+
+                /* Ende Wunderkerzen-Lichtschein */
+                /* Stab der Wunderkerze */
+
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                ctx.lineTo(spitzeX, spitzeY);
+                ctx.strokeStyle = "#51483c";
+                ctx.lineWidth = Math.max(1, feld * 0.025);
+                ctx.stroke();
+
+                /* Leuchtende Spitze */
+
+                const radius = feld * 0.08;
+
+                const glow = ctx.createRadialGradient(
+                    spitzeX, spitzeY, 0,
+                    spitzeX, spitzeY, radius
+                );
+
+                glow.addColorStop(0, "#ffffff");
+                glow.addColorStop(0.15, "#ffe6a0");
+                glow.addColorStop(0.45, "#ffbb4444");
+                glow.addColorStop(1, "#ffbb4400");
+
+                ctx.fillStyle = glow;
+                ctx.beginPath();
+                ctx.arc(
+                    spitzeX, spitzeY, radius,
+                    0, Math.PI * 2
+                );
+                ctx.fill();
+
+                /* Neue Funken an der Spitze erzeugen */
+
+                kerze.funkenRest += dt * 45;
+
+                while (kerze.funkenRest >= 1) {
+
+                    kerze.funkenRest--;
+
+                    const richtung =
+                        Math.random() * Math.PI * 2;
+
+                    const tempo =
+                        feld * (0.3 + Math.random() * 0.8);
+
+                    disziplinFunken.push({
+                        x: spitzeX,
+                        y: spitzeY,
+                        vx: Math.cos(richtung) * tempo,
+                        vy: Math.sin(richtung) * tempo,
+                        leben: 0.2 + Math.random() * 0.5,
+                        alter: 0
+                    });
+                }
+            }
+            /* -----------------------------------------
+               DISZIPLIN – Funkenfontänen
+
+               Drei Intensitätsstufen und langsames
+               Ausbrennen am Ende des Finales.
+               ----------------------------------------- */
+
+            for (const fontaene of fontaenen) {
+
+                if (pyroStufe < fontaene.stufe) {
+                    fontaene.funkenRest = 0;
+                    continue;
+                }
+
+                const fx = fontaene.x * feld;
+                const fy = fontaene.y * hoehe / 10;
+
+                /* Intensität der aktuellen Stufe */
+
+                const stark = pyroStufe >= 2;
+                const sehrHell = pyroStufe === 3;
+
+                const funkenProSekunde =
+                    (stark ? 100 : 55) * pyroAusklang;
+
+                /* Helligkeit des Lichtscheins */
+
+                const lichtStaerke = sehrHell
+                    ? 0.75
+                    : stark ? 0.45 : 0.18;
+
+                const lichtRadius =
+                    feld * (stark ? 1.1 : 0.7);
+
+                const licht = ctx.createRadialGradient(
+                    fx, fy, 0,
+                    fx, fy, lichtRadius
+                );
+
+                licht.addColorStop(
+                    0,
+                    "rgba(255,190,90," +
+                    lichtStaerke * pyroAusklang + ")"
+                );
+
+                licht.addColorStop(
+                    0.4,
+                    "rgba(255,160,60," +
+                    lichtStaerke * 0.35 * pyroAusklang + ")"
+                );
+
+                licht.addColorStop(
+                    1,
+                    "rgba(255,160,60,0)"
+                );
+
+                ctx.fillStyle = licht;
+
+                ctx.beginPath();
+                ctx.arc(
+                    fx, fy, lichtRadius,
+                    0, Math.PI * 2
+                );
+                ctx.fill();
+
+                /* Neue Fontänenfunken erzeugen */
+
+                fontaene.funkenRest +=
+                    dt * funkenProSekunde;
+
+                while (fontaene.funkenRest >= 1) {
+
+                    fontaene.funkenRest--;
+
+                    const winkel =
+                        (Math.random() - 0.5) *
+                        (stark ? 0.85 : 0.55);
+
+                    /* Strahlhöhe beim Ausbrennen reduzieren */
+
+                    const tempo =
+                        feld *
+                        (stark ? 2.8 : 1.8) *
+                        (0.6 + Math.random() * 0.8) *
+                        (0.3 + pyroAusklang * 0.7);
+
+                    disziplinFunken.push({
+                        x: fx + (Math.random() - 0.5) * feld * 0.08,
+                        y: fy,
+                        vx: Math.sin(winkel) * tempo,
+                        vy: -Math.cos(winkel) * tempo,
+                        leben: 0.45 + Math.random() *
+                            (stark ? 0.85 : 0.55),
+                        alter: 0,
+
+                        /* Individuelle Funkenhelligkeit */
+
+                        helligkeit: sehrHell
+                            ? 1
+                            : stark ? 0.8 : 0.55,
+
+                        sehrHell: sehrHell
+                    });
+                }
+            }
+
+            /* Ende Disziplin – Funkenfontänen */
+            /* Vorhandene Funken bewegen und verglühen lassen */
+
+            disziplinFunken = disziplinFunken.filter(
+                function (funke) {
+
+                    funke.alter += dt;
+
+                    if (funke.alter >= funke.leben) {
+                        return false;
+                    }
+
+                    funke.x += funke.vx * dt;
+                    funke.y += funke.vy * dt;
+
+                    funke.vy += feld * 0.8 * dt;
+
+                    const rest =
+                        1 - funke.alter / funke.leben;
+
+                    /* Individuelle Helligkeit der Funken.
+                       Wunderkerzen bleiben unverändert. */
+
+                    ctx.globalAlpha =
+                        rest * (funke.helligkeit ?? 1);
+
+                    if (funke.sehrHell) {
+
+                        ctx.strokeStyle = rest > 0.35
+                            ? "#ffffff"
+                            : "#ffe6a0";
+
+                    } else {
+
+                        ctx.strokeStyle = rest > 0.6
+                            ? "#fff5d0"
+                            : "#ffb43c";
+                    }
+
+                    ctx.lineWidth =
+                        Math.max(1, feld * 0.025 * rest);
+
+                    ctx.beginPath();
+
+                    ctx.moveTo(
+                        funke.x,
+                        funke.y
+                    );
+
+                    ctx.lineTo(
+                        funke.x - funke.vx * 0.035,
+                        funke.y - funke.vy * 0.035
+                    );
+
+                    ctx.stroke();
+
+                    return true;
+                }
+            );
+
+            ctx.globalAlpha = 1;
+
+            disziplinAnimation =
+                requestAnimationFrame(animieren);
+        }
+
+        disziplinAnimation =
+            requestAnimationFrame(animieren);
+    }
+
+    /* =========================================================
+       ENDE DISZIPLIN – FUNKENSHOW
+       ========================================================= */
 })();

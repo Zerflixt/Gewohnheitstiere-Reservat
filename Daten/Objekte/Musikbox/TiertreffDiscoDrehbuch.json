@@ -64,6 +64,19 @@
             ]
 
         },
+		        "disziplin": {
+            "titel": "Disziplin",
+            "datei": "Daten/Sounds/Musik/Disziplin_halt_dich_zurueck_Ogg_96k.ogg",
+            "bpm": 72,
+            "dauer": "3:19",
+            "effekte": [
+                {
+                    "zeit": 0,
+                    "typ": "raumlicht",
+                    "zustand": "dunkel"
+                }
+            ]
+        },
 		        "der_erste_schritt": {
             "titel": "Der erste Schritt",
             "datei": "Daten/Sounds/Musik/Der_erste_Schritt_Ogg_96k.ogg",

@@ -23,8 +23,9 @@
        ----------------------------------------- */
 
     const SONG_REIHENFOLGE = [
-		"der_erste_schritt",
-		"schritt_fuer_schritt",
+        "disziplin",
+        "der_erste_schritt",
+        "schritt_fuer_schritt",
         "gewohnheitstiere",
         "bibliothek"
     ];

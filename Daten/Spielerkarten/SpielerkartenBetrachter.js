@@ -24,8 +24,9 @@ window.spielerkarteAdresseErmitteln =
                 "_"
             );
 
+		
 		let dateiname =
-			"2026-11-08_WaS026_" +
+			"2026-12-05_WaS027_" +
 			sichererName +
 			".png";
 
@@ -35,8 +36,9 @@ window.spielerkarteAdresseErmitteln =
 
 		let basisAdresse =
 			"https://zerflixt.github.io/" +
-			"Wild-am-Sonntag-26/" +
-			"2026-11-08_WaS026_Karten/";
+			"Wild-am-Sonntag-27/" +
+			"2026-12-05_WaS027_Karten/";
+
 
         return (
             basisAdresse +

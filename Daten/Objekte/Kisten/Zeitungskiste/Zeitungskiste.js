@@ -14,7 +14,7 @@ hier nur die Ausgabennummer geändert werden.
 Die Firebase-Freigabe wird separat geprüft.
 ========================================================= */
 
-window.zeitungskisteAktuelleAusgabe = 26;
+window.zeitungskisteAktuelleAusgabe = 27;
 
 /* Ende aktuelle Ausgabe */
 
@@ -192,16 +192,18 @@ window.zeitungskisteDialogAnzeigen = function () {
 
         if (erfolgreich === true) {
 
-            /* Zeitungssymbol sofort aktualisieren */
+
+            /* Dynamischen Zeitungsschnellzugriff aktualisieren */
 
             if (
-                typeof window.zeitung26SymbolAktualisieren ===
+                typeof window.zeitungAktuellSymbolAktualisieren ===
                 "function"
             ) {
 
-                await window.zeitung26SymbolAktualisieren();
+                await window.zeitungAktuellSymbolAktualisieren();
 
             }
+
 
             /* Erfolg in der Ereigniszeile anzeigen */
 

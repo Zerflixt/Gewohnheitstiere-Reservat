@@ -790,7 +790,7 @@ Links oben unter dem Spielfeld
    Gleiche Darstellung wie Ausgabe 25
    ========================================= */
 
-#zeitung26Button {
+#zeitungAktuellButton {
     width: 64px;
     height: 64px;
     margin: 0;
@@ -803,7 +803,7 @@ Links oben unter dem Spielfeld
     -webkit-tap-highlight-color: transparent;
 }
 
-#zeitung26Button img {
+#zeitungAktuellButton img {
     display: block;
     width: 100%;
     height: 100%;
@@ -812,16 +812,16 @@ Links oben unter dem Spielfeld
     user-select: none;
 }
 
-#zeitung26Button:hover,
-#zeitung26Button:focus,
-#zeitung26Button:active {
+#zeitungAktuellButton:hover,
+#zeitungAktuellButton:focus,
+#zeitungAktuellButton:active {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
     outline: none !important;
 }
 
-#zeitung26Button:active img {
+#zeitungAktuellButton:active img {
     filter:
         drop-shadow(0 0 4px white)
         drop-shadow(0 0 8px gold);
@@ -829,14 +829,14 @@ Links oben unter dem Spielfeld
 
 /* Ausgabe 26 – zunächst nicht erhalten */
 
-#zeitung26Button img {
+#zeitungAktuellButton img {
     filter: grayscale(100%);
     opacity: 0.35;
 }
 
 /* Ausgabe 26 – erhalten */
 
-#zeitung26Button.erhalten img {
+#zeitungAktuellButton.erhalten img {
     filter: none;
     opacity: 1;
 }
@@ -2442,7 +2442,7 @@ cursor: pointer;
 TESTVERSION
 ========================================================= */
 
-window.multiplayerTestVersion = "0.464";
+window.multiplayerTestVersion = "0.465";
 
 /* Ende Testversion */
 /* =========================================================
@@ -2584,7 +2584,7 @@ ZEITUNGSKISTE – JAVASCRIPT LADEN
 
 window.zeitungskisteJavascriptGeladen =
     importScripts(
-        "Daten/Objekte/Kisten/Zeitungskiste/Zeitungskiste.js?v=3"
+        "Daten/Objekte/Kisten/Zeitungskiste/Zeitungskiste.js?v=4"
     );
 
 /* Ende Zeitungskiste – JavaScript laden */
@@ -4570,61 +4570,118 @@ async function () {
 
 /* Ende Zeitung 25 - Symbol aktualisieren */
 
+
 /* =========================================================
-ZEITUNG 26 – SYMBOL AKTUALISIEREN
+ZEITUNG – DYNAMISCHEN SCHNELLZUGRIFF AKTUALISIEREN
 
-Prüft den Besitz über die vorhandene
-Inventarverwaltung.
+Zeigt die neueste erworbene Ausgabe ab Nummer 26.
+Falls keine vorhanden ist, wird die aktuelle
+Ausgabe grau angezeigt.
 
-Nicht erhalten: grau
-Erhalten:       farbig
-Prüffehler:     grau
+Das Firebase-Inventar bleibt unverändert.
 ========================================================= */
 
-window.zeitung26SymbolAktualisieren =
+window.zeitungAktuellSymbolAktualisieren =
 async function () {
 
     /* Zeitungssymbol suchen */
 
     const button =
         document.getElementById(
-            "zeitung26Button"
+            "zeitungAktuellButton"
         );
 
     if (!button) {
         return;
     }
 
+
+    /* Laden der benötigten Systeme abwarten */
+
+    await window.zeitungskisteJavascriptGeladen;
+    await window.inventarverwaltungGeladen;
+
+    /* Aktuelle Ausgabe ermitteln */
+
+    const aktuelleAusgabe =
+        window.zeitungskisteAktuelleAusgabe;
+
+
+    let angezeigteAusgabe = aktuelleAusgabe;
+    let besitztZeitung = false;
+
     /* Zunächst grau anzeigen */
 
-    button.classList.remove(
-        "erhalten"
-    );
+    button.classList.remove("erhalten");
 
-    /* Besitz in Firebase prüfen */
+    /* Neueste erworbene Ausgabe suchen */
 
-    const besitzt =
-        await window.inventarGegenstandBesitzt(
-            "zeitungen",
-            "26"
-        );
-
-    /* Symbol bei vorhandenem Besitz aktivieren */
-
-    if (
-        button.isConnected &&
-        besitzt === true
+    for (
+        let ausgabe = aktuelleAusgabe;
+        ausgabe >= 26;
+        ausgabe--
     ) {
 
-        button.classList.add(
-            "erhalten"
-        );
+        const besitzt =
+            await window.inventarGegenstandBesitzt(
+                "zeitungen",
+                String(ausgabe)
+            );
+
+        if (besitzt === null) {
+            break;
+        }
+
+        if (besitzt === true) {
+
+            angezeigteAusgabe = ausgabe;
+            besitztZeitung = true;
+            break;
+
+        }
 
     }
 
-}; /* Ende zeitung26SymbolAktualisieren */
+    /* Prüfen, ob das Symbol noch vorhanden ist */
 
-/* Ende Zeitung 26 - Symbol aktualisieren */
+    if (!button.isConnected) {
+        return;
+    }
+
+    /* Angezeigte Ausgabe am Button hinterlegen */
+
+    button.dataset.ausgabe = angezeigteAusgabe;
+
+    /* Passende Grafik einsetzen */
+
+    button.querySelector("img").src =
+        "Daten/Icons/icon-wild-am-sonntag" +
+        angezeigteAusgabe +
+        ".png";
+
+    /* Beschriftung aktualisieren */
+
+    button.title =
+        "Wild am Sonntag – Ausgabe " +
+        angezeigteAusgabe +
+        " lesen";
+
+    button.setAttribute(
+        "aria-label",
+        button.title
+    );
+
+    /* Bei vorhandenem Besitz farbig anzeigen */
+
+    button.classList.toggle(
+        "erhalten",
+        besitztZeitung
+    );
+
+}; /* Ende zeitungAktuellSymbolAktualisieren */
+
+/* Ende dynamischen Zeitungsschnellzugriff aktualisieren */
+
 
 /* =========================================================
 ZEITUNG 25 - SCHNELLZUGRIFF ANKLICKEN
@@ -4702,11 +4759,14 @@ ereignisText.textContent =
 
 /* Ende Zeitung 25 - Schnellzugriff anklicken */
 
+
 /* =========================================================
-ZEITUNG 26 - SCHNELLZUGRIFF ANKLICKEN
+ZEITUNG – DYNAMISCHEN SCHNELLZUGRIFF ANKLICKEN
 
 Grau: Hinweis in der Ereigniszeile
-Farbig: Ausgabe 26 im Browser öffnen
+Farbig: Angezeigte Ausgabe im Browser öffnen
+
+Die Ausgabennummer wird vom Button übernommen.
 ========================================================= */
 
 document.addEventListener(
@@ -4717,10 +4777,22 @@ document.addEventListener(
 
         const button =
             ereignis.target.closest(
-                "#zeitung26Button"
+                "#zeitungAktuellButton"
             );
 
         if (!button) {
+            return;
+        }
+
+        /* Angezeigte Ausgabe ermitteln */
+
+        const ausgabe =
+            Number(button.dataset.ausgabe);
+
+        if (
+            !Number.isSafeInteger(ausgabe) ||
+            ausgabe < 26
+        ) {
             return;
         }
 
@@ -4736,19 +4808,22 @@ document.addEventListener(
             if (ereignisText) {
 
                 ereignisText.textContent =
-                    "Du besitzt Ausgabe 26 noch nicht.";
+                    "Du besitzt Ausgabe " +
+                    ausgabe +
+                    " noch nicht.";
 
             }
 
             return;
         }
 
-        /* Zeitung öffnen */
+        /* Angezeigte Zeitung öffnen */
 
         const zeitungFenster =
             window.open(
-                "https://zerflixt.github.io/Wild-am-Sonntag-26/",
-                "Gewohnheitstiere_WaS26"
+                "https://zerflixt.github.io/Wild-am-Sonntag-" +
+                ausgabe + "/",
+                "Gewohnheitstiere_WaS" + ausgabe
             );
 
         if (zeitungFenster) {
@@ -4760,7 +4835,8 @@ document.addEventListener(
     }
 );
 
-/* Ende Zeitung 26 - Schnellzugriff anklicken */
+/* Ende dynamischen Zeitungsschnellzugriff anklicken */
+
 
 /* =========================================================
 NPC-DIALOG TEST ANZEIGEN
@@ -16231,24 +16307,29 @@ function (zielPassage) {
                     alt=&quot;&quot;
                 &gt;
             &lt;/button&gt;
-			&lt;!-- =========================================
-				 ZEITUNG 26 – INVENTAR-SCHNELLZUGRIFF
-				 ========================================= --&gt;
 
-			&lt;button
-				id=&quot;zeitung26Button&quot;
-				class=&quot;inventarTaste&quot;
-				type=&quot;button&quot;
-				title=&quot;Wild am Sonntag – Ausgabe 26 lesen&quot;
-				aria-label=&quot;Wild am Sonntag Ausgabe 26 lesen&quot;
+		&lt;!-- =========================================
+			 ZEITUNG – DYNAMISCHER INVENTAR-SCHNELLZUGRIFF
+
+			 Zeigt die neueste erworbene Ausgabe.
+			 Wird später durch den Rucksack ersetzt.
+			 ========================================= --&gt;
+
+		&lt;button
+			id=&quot;zeitungAktuellButton&quot;
+			class=&quot;inventarTaste&quot;
+			type=&quot;button&quot;
+			title=&quot;Wild am Sonntag lesen&quot;
+			aria-label=&quot;Wild am Sonntag lesen&quot;
+		&gt;
+			&lt;img
+				src=&quot;Daten/Icons/icon-wild-am-sonntag27.png&quot;
+				alt=&quot;&quot;
 			&gt;
-				&lt;img
-					src=&quot;Daten/Icons/icon-wild-am-sonntag26.png&quot;
-					alt=&quot;&quot;
-				&gt;
-			&lt;/button&gt;
+		&lt;/button&gt;
 
-			&lt;!-- Ende Zeitung 26 – Schnellzugriff --&gt;
+		&lt;!-- Ende dynamischer Zeitungsschnellzugriff --&gt;
+
             &lt;!-- -----------------------------------
                  Spielerkarte öffnen
                  Funktion wird später ergänzt
@@ -16437,7 +16518,7 @@ function (zielPassage) {
 
     &lt;&lt;run window.schnappschussTestenUndAvatarZeigen()&gt;&gt;
     &lt;&lt;run window.zeitung25SymbolAktualisieren()&gt;&gt;
-	&lt;&lt;run window.zeitung26SymbolAktualisieren()&gt;&gt;
+	&lt;&lt;run window.zeitungAktuellSymbolAktualisieren()&gt;&gt;
 &lt;&lt;/done&gt;&gt;
 
 

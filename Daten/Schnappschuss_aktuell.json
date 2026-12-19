@@ -1,5 +1,5 @@
 {
-  "datum": "2026-12-12T18:58:40.802Z",
+  "datum": "2026-12-19T19:01:48.799Z",
   "anzahlMitglieder": 30,
   "mitgliederUebersicht": [
     {
@@ -132,8 +132,8 @@
         },
         "timestamps": {
           "created": "2026-09-02T15:15:39.854Z",
-          "loggedin": "2026-12-12T07:54:13.900Z",
-          "updated": "2026-12-12T07:54:21.993Z"
+          "loggedin": "2026-12-19T07:34:46.955Z",
+          "updated": "2026-12-19T07:34:54.628Z"
         }
       },
       "achievements": {
@@ -143,9 +143,9 @@
           "rogue": false,
           "warrior": false
         },
-        "streak": 44,
+        "streak": 46,
         "challenges": [],
-        "perfect": 75,
+        "perfect": 80,
         "quests": {
           "dustbunnies": 1,
           "moon1": 1,
@@ -168,7 +168,7 @@
           "atom2": 1,
           "dog": 1,
           "atom3": 1,
-          "sheep": 1,
+          "sheep": 2,
           "moonstone1": 1,
           "moonstone2": 1,
           "rock": 1,
@@ -180,7 +180,9 @@
           "kangaroo": 1,
           "hedgehog": 1,
           "amber": 1,
-          "evilsanta": 1
+          "evilsanta": 1,
+          "spider": 1,
+          "axolotl": 1
         },
         "createdTask": true,
         "completedTask": true,
@@ -195,7 +197,7 @@
         "seeingRed": true,
         "primedForPainting": true,
         "goodAsGold": true,
-        "questCount": 20,
+        "questCount": 23,
         "dustDevil": true,
         "tickledPink": true,
         "boneCollector": true,
@@ -211,9 +213,9 @@
       "items": {
         "gear": {
           "equipped": {
-            "weapon": "weapon_special_winter2027Rogue",
-            "armor": "armor_special_winter2027Rogue",
-            "head": "head_special_winter2027Rogue",
+            "weapon": "weapon_special_winter2015Rogue",
+            "armor": "armor_special_winter2015Rogue",
+            "head": "head_special_winter2015Rogue",
             "shield": "shield_armoire_darkAutumnFlame",
             "back": "back_armoire_harpsichord",
             "headAccessory": "headAccessory_special_blueHeadband",
@@ -405,7 +407,13 @@
             "weapon_armoire_pinkKite": true,
             "armor_armoire_guardiansGown": true,
             "armor_armoire_softWhiteSuit": true,
-            "weapon_armoire_heraldsBuisine": true
+            "weapon_armoire_heraldsBuisine": true,
+            "head_special_winter2018Rogue": true,
+            "armor_special_winter2018Rogue": true,
+            "weapon_special_winter2018Rogue": true,
+            "head_special_winter2015Rogue": true,
+            "armor_special_winter2015Rogue": true,
+            "weapon_special_winter2015Rogue": true
           }
         },
         "special": {
@@ -432,7 +440,7 @@
         },
         "lastDrop": {
           "count": 0,
-          "date": "2026-12-10T22:10:16.540Z"
+          "date": "2026-12-19T07:34:45.750Z"
         },
         "currentPet": "Owl-Base",
         "currentMount": "Fox-SolarSystem",
@@ -580,57 +588,59 @@
           "Owl-Golden": 5
         },
         "eggs": {
-          "Dragon": 35,
-          "TigerCub": 14,
-          "FlyingPig": 28,
-          "Fox": 17,
-          "Wolf": 10,
-          "PandaCub": 19,
-          "BearCub": 37,
-          "LionCub": 17,
-          "Cactus": 20,
+          "Dragon": 37,
+          "TigerCub": 17,
+          "FlyingPig": 32,
+          "Fox": 19,
+          "Wolf": 13,
+          "PandaCub": 21,
+          "BearCub": 40,
+          "LionCub": 19,
+          "Cactus": 24,
           "Monkey": 0,
           "Triceratops": 0,
           "Cheetah": 0,
           "Horse": 3,
           "Raccoon": 0,
           "Dog": 0,
-          "Sheep": 0,
+          "Sheep": 3,
           "Rock": 0,
           "Turtle": 0,
           "Penguin": 0,
           "Badger": 0,
           "Owl": 0,
           "Kangaroo": 0,
-          "Hedgehog": 0
+          "Hedgehog": 0,
+          "Spider": 3,
+          "Axolotl": 3
         },
         "hatchingPotions": {
-          "Red": 12,
-          "Desert": 20,
-          "CottonCandyBlue": 7,
-          "Shade": 14,
-          "Golden": 2,
-          "CottonCandyPink": 17,
-          "White": 20,
+          "Red": 15,
+          "Desert": 22,
+          "CottonCandyBlue": 8,
+          "Shade": 18,
+          "Golden": 4,
+          "CottonCandyPink": 19,
+          "White": 21,
           "RoyalPurple": 5,
-          "Base": 23,
+          "Base": 24,
           "Skeleton": 17,
-          "Zombie": 14,
+          "Zombie": 17,
           "SolarSystem": 0,
           "Amber": 3
         },
         "food": {
-          "Chocolate": 20,
-          "Potatoe": 16,
-          "RottenMeat": 30,
-          "CottonCandyBlue": 23,
-          "Fish": 29,
-          "Strawberry": 28,
-          "Milk": 21,
-          "CottonCandyPink": 23,
-          "Meat": 11,
-          "Honey": 14,
-          "Saddle": 1,
+          "Chocolate": 23,
+          "Potatoe": 18,
+          "RottenMeat": 31,
+          "CottonCandyBlue": 24,
+          "Fish": 34,
+          "Strawberry": 32,
+          "Milk": 25,
+          "CottonCandyPink": 28,
+          "Meat": 16,
+          "Honey": 15,
+          "Saddle": 2,
           "Candy_Base": 1,
           "Candy_CottonCandyBlue": 2,
           "Candy_CottonCandyPink": 0,
@@ -683,7 +693,7 @@
         "order": "level",
         "orderAscending": "ascending",
         "quest": {
-          "key": "spider",
+          "key": "dolphin",
           "progress": {
             "up": 0,
             "down": 0,
@@ -711,7 +721,7 @@
         "costume": false,
         "sleep": false,
         "disableClasses": false,
-        "background": "violet",
+        "background": "snowy_meadow",
         "tasks": {
           "groupByChallenge": false,
           "confirmScoreNotes": false,
@@ -730,10 +740,10 @@
       "stats": {
         "buffs": {
           "str": 0,
-          "int": 0,
-          "per": 119,
-          "con": 150,
-          "stealth": 23,
+          "int": 13,
+          "per": 73,
+          "con": 78,
+          "stealth": 22,
           "streaks": false,
           "seafoam": false,
           "shinySeed": false,
@@ -747,24 +757,24 @@
           "con": 0
         },
         "hp": 50,
-        "mp": 70,
-        "exp": 1007,
-        "gp": 918,
-        "lvl": 77,
+        "mp": 92,
+        "exp": 1387,
+        "gp": 3177,
+        "lvl": 80,
         "class": "rogue",
         "points": 0,
-        "str": 22,
+        "str": 23,
         "con": 11,
-        "int": 11,
-        "per": 33,
-        "toNextLevel": 2390,
+        "int": 12,
+        "per": 34,
+        "toNextLevel": 2540,
         "maxHealth": 50,
-        "maxMP": 140
+        "maxMP": 172
       },
       "inbox": {
         "optOut": false
       },
-      "loginIncentives": 98,
+      "loginIncentives": 104,
       "id": "157ac7ec-a287-4c8f-9841-03c03178d02a"
     },
     {
@@ -789,14 +799,17 @@
         "streak": 0,
         "challenges": [],
         "perfect": 0,
-        "quests": {},
+        "quests": {
+          "spider": 1
+        },
         "createdTask": true,
         "completedTask": true,
         "hatchedPet": true,
         "partyUp": true,
         "partyOn": true,
         "fedPet": true,
-        "purchasedEquipment": true
+        "purchasedEquipment": true,
+        "questCount": 1
       },
       "backer": {},
       "contributor": {},
@@ -878,7 +891,8 @@
           "Wolf": 0,
           "Fox": 1,
           "BearCub": 1,
-          "LionCub": 1
+          "LionCub": 1,
+          "Spider": 3
         },
         "hatchingPotions": {
           "White": 0,
@@ -918,7 +932,7 @@
             "collectedItems": 5
           },
           "RSVPNeeded": false,
-          "key": "spider",
+          "key": null,
           "completed": null
         },
         "order": "level",
@@ -959,10 +973,10 @@
       },
       "stats": {
         "buffs": {
-          "str": 0,
-          "int": 13,
-          "per": 119,
-          "con": 286,
+          "str": 35,
+          "int": 91,
+          "per": 385,
+          "con": 1471,
           "stealth": 0,
           "streaks": false,
           "seafoam": false,
@@ -977,9 +991,9 @@
           "con": 0
         },
         "hp": 50,
-        "mp": 52,
-        "exp": 108,
-        "gp": 171,
+        "mp": 148,
+        "exp": 308,
+        "gp": 202,
         "lvl": 6,
         "class": "warrior",
         "points": 6,
@@ -989,7 +1003,7 @@
         "per": 0,
         "toNextLevel": 210,
         "maxHealth": 50,
-        "maxMP": 68
+        "maxMP": 224
       },
       "inbox": {
         "optOut": false
@@ -1005,8 +1019,8 @@
         },
         "timestamps": {
           "created": "2025-03-02T15:05:30.578Z",
-          "loggedin": "2026-12-12T05:11:24.682Z",
-          "updated": "2026-12-12T05:11:50.401Z"
+          "loggedin": "2026-12-19T06:07:15.721Z",
+          "updated": "2026-12-19T06:08:25.733Z"
         }
       },
       "achievements": {
@@ -1016,9 +1030,9 @@
           "rogue": false,
           "warrior": false
         },
-        "streak": 376,
+        "streak": 381,
         "challenges": [],
-        "perfect": 647,
+        "perfect": 654,
         "quests": {
           "vice3": 3,
           "dustbunnies": 3,
@@ -1078,13 +1092,13 @@
           "butterfly": 2,
           "blackPearl": 2,
           "harpy": 1,
-          "axolotl": 1,
+          "axolotl": 2,
           "owl": 3,
           "vice2": 2,
           "falcon": 1,
           "crab": 2,
           "fluorite": 3,
-          "spider": 2,
+          "spider": 3,
           "octopus": 3,
           "frog": 1,
           "rat": 1,
@@ -1121,7 +1135,7 @@
           "armadillo": 1,
           "squirrel": 1,
           "dog": 1,
-          "sheep": 1,
+          "sheep": 2,
           "penguin": 1,
           "badger": 1,
           "kangaroo": 1,
@@ -1150,7 +1164,7 @@
         "royallyLoyal": true,
         "freshwaterFriends": true,
         "seafoam": 1,
-        "questCount": 20,
+        "questCount": 23,
         "thankyou": 1
       },
       "backer": {},
@@ -1475,8 +1489,8 @@
           "goodluckReceived": []
         },
         "lastDrop": {
-          "count": 13,
-          "date": "2026-12-12T05:11:50.408Z"
+          "count": 12,
+          "date": "2026-12-19T06:07:34.767Z"
         },
         "currentPet": "",
         "currentMount": "BearCub-Polar",
@@ -1753,7 +1767,7 @@
           "Penguin-White": -1,
           "Penguin-Shade": -1,
           "Badger-Desert": -1,
-          "Badger-Base": 32,
+          "Badger-Base": 47,
           "Badger-CottonCandyBlue": -1,
           "Kangaroo-Zombie": -1,
           "Kangaroo-Red": -1,
@@ -1763,18 +1777,18 @@
           "Hedgehog-Shade": -1
         },
         "eggs": {
-          "Fox": 183,
-          "Cactus": 172,
-          "BearCub": 173,
-          "Dragon": 179,
-          "FlyingPig": 190,
-          "LionCub": 184,
+          "Fox": 188,
+          "Cactus": 175,
+          "BearCub": 176,
+          "Dragon": 181,
+          "FlyingPig": 192,
+          "LionCub": 186,
           "Wolf": 179,
-          "PandaCub": 161,
+          "PandaCub": 165,
           "Otter": 4,
           "Ferret": 1,
           "Slime": 4,
-          "TigerCub": 180,
+          "TigerCub": 181,
           "Gryphon": 3,
           "Unicorn": 9,
           "SeaSerpent": 2,
@@ -1791,11 +1805,11 @@
           "Pterodactyl": 4,
           "Butterfly": 3,
           "Parrot": 0,
-          "Axolotl": 1,
+          "Axolotl": 4,
           "Owl": 6,
           "Falcon": 0,
           "Crab": 3,
-          "Spider": 3,
+          "Spider": 6,
           "Octopus": 7,
           "Frog": 1,
           "Rat": 1,
@@ -1824,24 +1838,24 @@
           "Armadillo": 1,
           "Squirrel": 0,
           "Dog": 0,
-          "Sheep": 0,
+          "Sheep": 3,
           "Penguin": 0,
           "Badger": 0,
           "Kangaroo": 0,
           "Hedgehog": 0
         },
         "hatchingPotions": {
-          "White": 232,
-          "Red": 171,
-          "Desert": 223,
+          "White": 233,
+          "Red": 174,
+          "Desert": 226,
           "RoyalPurple": 4,
-          "Shade": 158,
-          "Skeleton": 187,
-          "Base": 192,
-          "Golden": 86,
-          "Zombie": 128,
-          "CottonCandyPink": 113,
-          "CottonCandyBlue": 101,
+          "Shade": 161,
+          "Skeleton": 189,
+          "Base": 195,
+          "Golden": 87,
+          "Zombie": 130,
+          "CottonCandyPink": 114,
+          "CottonCandyBlue": 103,
           "Windup": 0,
           "SolarSystem": 3,
           "Fungi": 0,
@@ -1864,15 +1878,15 @@
           "Amber": 3
         },
         "food": {
-          "RottenMeat": 0,
-          "Potatoe": 3,
-          "Chocolate": 0,
-          "Fish": 7,
+          "RottenMeat": 10,
+          "Potatoe": 10,
+          "Chocolate": 5,
+          "Fish": 8,
           "Meat": 0,
-          "Honey": 3,
-          "CottonCandyPink": 7,
-          "Strawberry": 2,
-          "CottonCandyBlue": 3,
+          "Honey": 4,
+          "CottonCandyPink": 8,
+          "Strawberry": 5,
+          "CottonCandyBlue": 7,
           "Pie_Red": 0,
           "Pie_Base": 1,
           "Pie_CottonCandyBlue": 4,
@@ -1883,7 +1897,7 @@
           "Pie_Skeleton": 3,
           "Pie_White": 1,
           "Pie_Zombie": 2,
-          "Milk": 9,
+          "Milk": 11,
           "Saddle": 5,
           "Cake_Base": 0,
           "Cake_CottonCandyBlue": 0,
@@ -2173,12 +2187,12 @@
         "order": "level",
         "orderAscending": "ascending",
         "quest": {
-          "key": "spider",
+          "key": "dolphin",
           "progress": {
-            "up": 14,
+            "up": 17,
             "down": 0,
             "collect": {},
-            "collectedItems": 11
+            "collectedItems": 8
           },
           "completed": null,
           "RSVPNeeded": false
@@ -2220,8 +2234,8 @@
       "stats": {
         "hp": 50,
         "mp": 316,
-        "exp": 1005,
-        "gp": 129022,
+        "exp": 5269,
+        "gp": 132128,
         "lvl": 153,
         "class": "wizard",
         "points": 0,
@@ -2231,9 +2245,9 @@
         "per": 29,
         "buffs": {
           "str": 50,
-          "int": 50,
-          "per": 169,
-          "con": 200,
+          "int": 63,
+          "per": 123,
+          "con": 128,
           "stealth": 0,
           "streaks": false,
           "seafoam": false,
@@ -2249,12 +2263,12 @@
         },
         "toNextLevel": 7520,
         "maxHealth": 50,
-        "maxMP": 316
+        "maxMP": 342
       },
       "inbox": {
         "optOut": false
       },
-      "loginIncentives": 650,
+      "loginIncentives": 657,
       "id": "2f95eae1-e2db-48c2-8d3b-f96db4fb7729"
     },
     {
@@ -2265,8 +2279,8 @@
         },
         "timestamps": {
           "created": "2025-01-06T17:47:12.517Z",
-          "loggedin": "2026-12-12T06:05:12.569Z",
-          "updated": "2026-12-12T18:53:46.332Z"
+          "loggedin": "2026-12-19T07:31:20.791Z",
+          "updated": "2026-12-19T17:25:22.102Z"
         }
       },
       "achievements": {
@@ -2276,9 +2290,9 @@
           "rogue": false,
           "warrior": false
         },
-        "streak": 225,
+        "streak": 228,
         "challenges": [],
-        "perfect": 659,
+        "perfect": 666,
         "quests": {
           "dustbunnies": 6,
           "moon1": 6,
@@ -2290,7 +2304,7 @@
           "dilatoryDistress2": 4,
           "moon3": 3,
           "silver": 1,
-          "axolotl": 1,
+          "axolotl": 2,
           "atom3": 4,
           "evilsanta2": 1,
           "penguin": 2,
@@ -2348,7 +2362,7 @@
           "falcon": 1,
           "crab": 2,
           "fluorite": 3,
-          "spider": 2,
+          "spider": 3,
           "octopus": 3,
           "frog": 1,
           "rat": 1,
@@ -2383,7 +2397,7 @@
           "owl": 2,
           "triceratops": 1,
           "dog": 1,
-          "sheep": 1,
+          "sheep": 2,
           "badger": 1,
           "kangaroo": 1,
           "hedgehog": 1,
@@ -2427,7 +2441,7 @@
         "bugBonanza": true,
         "royallyLoyal": true,
         "freshwaterFriends": true,
-        "questCount": 20,
+        "questCount": 23,
         "birthday": 1
       },
       "backer": {},
@@ -2449,14 +2463,14 @@
             "body": "body_special_aetherAmulet"
           },
           "costume": {
-            "weapon": "weapon_special_winter2027Healer",
-            "armor": "armor_special_winter2027Healer",
-            "head": "head_special_winter2027Healer",
-            "shield": "shield_special_winter2027Healer",
-            "back": "back_base_0",
-            "headAccessory": "headAccessory_base_0",
-            "eyewear": "eyewear_base_0",
-            "body": "body_armoire_karateOrangeBelt"
+            "weapon": "weapon_special_winter2018Healer",
+            "armor": "armor_special_winter2018Healer",
+            "head": "head_special_winter2018Healer",
+            "shield": "shield_special_winter2018Healer",
+            "back": "back_special_snowdriftVeil",
+            "headAccessory": "headAccessory_special_redHeadband",
+            "eyewear": "eyewear_special_greenTopFrame",
+            "body": "body_armoire_karateRedBelt"
           },
           "owned": {
             "headAccessory_special_blackHeadband": true,
@@ -2990,10 +3004,10 @@
           "goodluckReceived": []
         },
         "lastDrop": {
-          "count": 11,
-          "date": "2026-12-12T18:50:59.397Z"
+          "count": 13,
+          "date": "2026-12-19T17:25:21.466Z"
         },
-        "currentPet": "BearCub-Polar",
+        "currentPet": "BearCub-Base",
         "currentMount": "",
         "pets": {
           "Cactus-Golden": 5,
@@ -3147,7 +3161,7 @@
           "Turtle-Desert": 5,
           "Octopus-Golden": 15,
           "Frog-Base": 5,
-          "Dragon-Frost": -1,
+          "Dragon-Frost": 5,
           "Gryphon-Desert": 5,
           "Gryphon-Golden": 5,
           "Gryphon-Red": -1,
@@ -3244,19 +3258,20 @@
           "Hedgehog-Base": 5,
           "Hippo-Base": 5,
           "Sheep-Base": 5,
-          "Squirrel-Base": 5
+          "Squirrel-Base": 5,
+          "BearCub-Jade": 5
         },
         "eggs": {
-          "Cactus": 155,
-          "Wolf": 163,
-          "BearCub": 193,
-          "Dragon": 168,
-          "LionCub": 170,
+          "Cactus": 158,
+          "Wolf": 165,
+          "BearCub": 194,
+          "Dragon": 171,
+          "LionCub": 173,
           "FlyingPig": 182,
-          "TigerCub": 195,
-          "Fox": 185,
+          "TigerCub": 198,
+          "Fox": 189,
           "PandaCub": 190,
-          "Axolotl": 1,
+          "Axolotl": 4,
           "Penguin": 3,
           "Cat": 0,
           "Otter": 3,
@@ -3280,7 +3295,7 @@
           "Parrot": 1,
           "Falcon": 1,
           "Crab": 4,
-          "Spider": 4,
+          "Spider": 7,
           "Octopus": 8,
           "Frog": 0,
           "Rat": 2,
@@ -3309,23 +3324,23 @@
           "Owl": 5,
           "Triceratops": 2,
           "Dog": 1,
-          "Sheep": 2,
+          "Sheep": 5,
           "Badger": 1,
           "Kangaroo": 1,
           "Hedgehog": 2
         },
         "hatchingPotions": {
-          "Base": 182,
+          "Base": 185,
           "Golden": 72,
-          "Skeleton": 175,
+          "Skeleton": 178,
           "RoyalPurple": 14,
-          "Desert": 187,
-          "Red": 141,
-          "White": 217,
-          "Shade": 151,
-          "CottonCandyBlue": 121,
-          "Zombie": 134,
-          "CottonCandyPink": 125,
+          "Desert": 189,
+          "Red": 144,
+          "White": 221,
+          "Shade": 153,
+          "CottonCandyBlue": 123,
+          "Zombie": 136,
+          "CottonCandyPink": 128,
           "Silver": 0,
           "Celestial": 0,
           "Windup": 5,
@@ -3339,10 +3354,10 @@
           "BlackPearl": 4,
           "Vampire": 1,
           "Fluorite": 7,
-          "Frost": 1,
+          "Frost": 0,
           "Onyx": 2,
           "Ember": 0,
-          "Jade": 3,
+          "Jade": 2,
           "Dessert": 2,
           "Alien": 1,
           "VirtualPet": 2,
@@ -3362,16 +3377,16 @@
           "Amber": 3
         },
         "food": {
-          "Honey": 101,
+          "Honey": 103,
           "Meat": 76,
-          "RottenMeat": 230,
-          "CottonCandyPink": 193,
-          "Strawberry": 198,
-          "Chocolate": 170,
-          "CottonCandyBlue": 186,
-          "Milk": 146,
-          "Potatoe": 164,
-          "Fish": 217,
+          "RottenMeat": 233,
+          "CottonCandyPink": 197,
+          "Strawberry": 202,
+          "Chocolate": 173,
+          "CottonCandyBlue": 189,
+          "Milk": 147,
+          "Potatoe": 166,
+          "Fish": 219,
           "Cake_Base": 0,
           "Cake_CottonCandyBlue": 3,
           "Cake_CottonCandyPink": 4,
@@ -3519,7 +3534,7 @@
           "rock": 1,
           "snail": 1,
           "evilsanta": 0,
-          "sabretooth": 0,
+          "sabretooth": 1,
           "yarn": 0,
           "egg": 1,
           "peacock": 0,
@@ -3542,21 +3557,23 @@
           "triceratops": 0,
           "bronze": 1,
           "cow": 1,
-          "sheep": 1,
+          "sheep": 0,
           "hedgehog": 0,
           "dog": 0,
           "kangaroo": 0,
-          "badger": 0
+          "badger": 0,
+          "dolphin": 0,
+          "ghost_stag": 1
         }
       },
       "party": {
         "quest": {
-          "key": "spider",
+          "key": "dolphin",
           "progress": {
-            "up": 23,
+            "up": 25,
             "down": 0,
             "collect": {},
-            "collectedItems": 14
+            "collectedItems": 12
           },
           "completed": null,
           "RSVPNeeded": false
@@ -3581,7 +3598,7 @@
         "costume": true,
         "sleep": false,
         "disableClasses": false,
-        "background": "winter_full_moon",
+        "background": "alpine_slopes",
         "tasks": {
           "groupByChallenge": false,
           "confirmScoreNotes": false,
@@ -3600,9 +3617,9 @@
       "stats": {
         "buffs": {
           "str": 50,
-          "int": 50,
-          "per": 169,
-          "con": 200,
+          "int": 63,
+          "per": 123,
+          "con": 128,
           "stealth": 0,
           "streaks": false,
           "seafoam": false,
@@ -3617,9 +3634,9 @@
           "con": 0
         },
         "hp": 50,
-        "mp": 422,
-        "exp": 2541,
-        "gp": 26259,
+        "mp": 448,
+        "exp": 6971,
+        "gp": 27264,
         "lvl": 161,
         "class": "healer",
         "points": 0,
@@ -3629,12 +3646,12 @@
         "per": 15,
         "toNextLevel": 8230,
         "maxHealth": 50,
-        "maxMP": 422
+        "maxMP": 448
       },
       "inbox": {
         "optOut": false
       },
-      "loginIncentives": 687,
+      "loginIncentives": 694,
       "id": "369c9989-275b-40e2-a089-967362fe14cd"
     },
     {
@@ -3645,8 +3662,8 @@
         },
         "timestamps": {
           "created": "2025-01-02T12:51:26.220Z",
-          "loggedin": "2026-12-12T08:02:42.777Z",
-          "updated": "2026-12-12T08:02:47.202Z"
+          "loggedin": "2026-12-19T04:18:30.435Z",
+          "updated": "2026-12-19T17:40:12.639Z"
         }
       },
       "achievements": {
@@ -3656,9 +3673,9 @@
           "rogue": false,
           "warrior": false
         },
-        "streak": 388,
+        "streak": 392,
         "challenges": [],
-        "perfect": 672,
+        "perfect": 679,
         "quests": {
           "taskwoodsTerror1": 4,
           "taskwoodsTerror2": 3,
@@ -3672,7 +3689,7 @@
           "dilatoryDistress2": 4,
           "moon3": 3,
           "silver": 1,
-          "axolotl": 2,
+          "axolotl": 3,
           "atom3": 4,
           "evilsanta2": 1,
           "penguin": 2,
@@ -3729,7 +3746,7 @@
           "falcon": 1,
           "crab": 2,
           "fluorite": 3,
-          "spider": 2,
+          "spider": 3,
           "octopus": 3,
           "frog": 1,
           "rat": 1,
@@ -3765,7 +3782,7 @@
           "armadillo": 1,
           "squirrel": 1,
           "dog": 1,
-          "sheep": 1,
+          "sheep": 2,
           "badger": 1,
           "kangaroo": 1,
           "hedgehog": 1,
@@ -3798,7 +3815,7 @@
         "royallyLoyal": true,
         "freshwaterFriends": true,
         "birthday": 8,
-        "questCount": 20
+        "questCount": 23
       },
       "backer": {},
       "contributor": {},
@@ -4027,8 +4044,8 @@
           "goodluckReceived": []
         },
         "lastDrop": {
-          "count": 0,
-          "date": "2026-12-11T18:02:04.551Z"
+          "count": 21,
+          "date": "2026-12-19T17:40:12.647Z"
         },
         "currentPet": "",
         "currentMount": "",
@@ -4077,15 +4094,15 @@
         },
         "eggs": {
           "Fox": 254,
-          "FlyingPig": 243,
-          "Cactus": 234,
-          "Dragon": 275,
-          "BearCub": 232,
-          "LionCub": 279,
-          "TigerCub": 229,
-          "Wolf": 231,
-          "PandaCub": 232,
-          "Axolotl": 5,
+          "FlyingPig": 250,
+          "Cactus": 239,
+          "Dragon": 277,
+          "BearCub": 234,
+          "LionCub": 284,
+          "TigerCub": 230,
+          "Wolf": 236,
+          "PandaCub": 235,
+          "Axolotl": 8,
           "Penguin": 6,
           "Cat": 2,
           "Otter": 6,
@@ -4110,7 +4127,7 @@
           "Owl": 9,
           "Falcon": 2,
           "Crab": 6,
-          "Spider": 5,
+          "Spider": 8,
           "Octopus": 9,
           "Frog": 2,
           "Rat": 2,
@@ -4139,22 +4156,22 @@
           "Armadillo": 3,
           "Squirrel": 3,
           "Dog": 3,
-          "Sheep": 3,
+          "Sheep": 6,
           "Badger": 3,
           "Kangaroo": 3,
           "Hedgehog": 3
         },
         "hatchingPotions": {
-          "Golden": 127,
-          "Base": 297,
-          "Skeleton": 240,
-          "CottonCandyPink": 176,
-          "Red": 241,
+          "Golden": 129,
+          "Base": 303,
+          "Skeleton": 242,
+          "CottonCandyPink": 180,
+          "Red": 245,
           "RoyalPurple": 17,
-          "CottonCandyBlue": 163,
-          "White": 297,
-          "Desert": 277,
-          "Shade": 228,
+          "CottonCandyBlue": 165,
+          "White": 302,
+          "Desert": 279,
+          "Shade": 232,
           "Zombie": 157,
           "Silver": 3,
           "Windup": 8,
@@ -4174,16 +4191,16 @@
           "Amber": 3
         },
         "food": {
-          "Strawberry": 263,
-          "Milk": 248,
-          "Meat": 272,
-          "CottonCandyBlue": 267,
-          "Potatoe": 267,
-          "Honey": 302,
-          "Chocolate": 279,
-          "CottonCandyPink": 278,
-          "Fish": 294,
-          "RottenMeat": 275,
+          "Strawberry": 269,
+          "Milk": 257,
+          "Meat": 279,
+          "CottonCandyBlue": 270,
+          "Potatoe": 271,
+          "Honey": 307,
+          "Chocolate": 282,
+          "CottonCandyPink": 284,
+          "Fish": 299,
+          "RottenMeat": 279,
           "Cake_Base": 6,
           "Cake_CottonCandyBlue": 7,
           "Cake_CottonCandyPink": 8,
@@ -4272,12 +4289,12 @@
         "orderAscending": "ascending",
         "quest": {
           "progress": {
-            "up": 0,
+            "up": 52,
             "down": 0,
             "collect": {},
-            "collectedItems": 0
+            "collectedItems": 17
           },
-          "key": "spider",
+          "key": "dolphin",
           "completed": null,
           "RSVPNeeded": false
         }
@@ -4318,9 +4335,9 @@
       "stats": {
         "buffs": {
           "str": 50,
-          "int": 50,
-          "per": 97,
-          "con": 200,
+          "int": 63,
+          "per": 123,
+          "con": 128,
           "stealth": 0,
           "streaks": false,
           "seafoam": false,
@@ -4335,24 +4352,24 @@
           "con": 0
         },
         "hp": 50,
-        "mp": 362,
-        "exp": 4325,
-        "gp": 25356,
-        "lvl": 161,
+        "mp": 388,
+        "exp": 486,
+        "gp": 26270,
+        "lvl": 162,
         "class": "healer",
         "points": 0,
         "str": 1,
         "con": 28,
         "int": 56,
         "per": 15,
-        "toNextLevel": 8230,
+        "toNextLevel": 8320,
         "maxHealth": 50,
-        "maxMP": 362
+        "maxMP": 388
       },
       "inbox": {
         "optOut": false
       },
-      "loginIncentives": 709,
+      "loginIncentives": 716,
       "id": "3724969d-1abb-49a2-a2ee-c32afc04aa6f"
     },
     {
@@ -4702,10 +4719,10 @@
       },
       "stats": {
         "buffs": {
-          "str": 0,
-          "int": 26,
-          "per": 119,
-          "con": 361,
+          "str": 35,
+          "int": 104,
+          "per": 385,
+          "con": 1546,
           "stealth": 0,
           "streaks": false,
           "seafoam": false,
@@ -4720,7 +4737,7 @@
           "con": 0
         },
         "hp": 50,
-        "mp": 162,
+        "mp": 258,
         "exp": 535,
         "gp": 2629,
         "lvl": 47,
@@ -4732,7 +4749,7 @@
         "per": 9,
         "toNextLevel": 1160,
         "maxHealth": 50,
-        "maxMP": 182
+        "maxMP": 338
       },
       "inbox": {
         "optOut": false
@@ -4748,8 +4765,8 @@
         },
         "timestamps": {
           "created": "2026-09-16T23:50:18.820Z",
-          "loggedin": "2026-12-11T23:22:30.015Z",
-          "updated": "2026-12-12T18:45:57.942Z"
+          "loggedin": "2026-12-18T06:02:22.387Z",
+          "updated": "2026-12-18T20:38:50.638Z"
         }
       },
       "achievements": {
@@ -4759,9 +4776,9 @@
           "rogue": false,
           "warrior": false
         },
-        "streak": 12,
+        "streak": 16,
         "challenges": [],
-        "perfect": 70,
+        "perfect": 75,
         "quests": {
           "goldenknight3": 1,
           "vice2": 1,
@@ -4778,7 +4795,7 @@
           "atom2": 1,
           "dog": 1,
           "atom3": 1,
-          "sheep": 1,
+          "sheep": 2,
           "moonstone1": 1,
           "moonstone2": 1,
           "rock": 1,
@@ -4790,7 +4807,9 @@
           "kangaroo": 1,
           "hedgehog": 1,
           "amber": 1,
-          "evilsanta": 1
+          "evilsanta": 1,
+          "spider": 1,
+          "axolotl": 1
         },
         "completedTask": true,
         "hatchedPet": true,
@@ -4800,7 +4819,7 @@
         "purchasedEquipment": true,
         "partyUp": true,
         "partyOn": true,
-        "questCount": 20,
+        "questCount": 23,
         "spookySparkles": 2
       },
       "backer": {},
@@ -4933,7 +4952,12 @@
             "head_armoire_blueFloppyHat": true,
             "head_special_pageHelm": true,
             "weapon_armoire_jesterBaton": true,
-            "weapon_special_pageBanner": true
+            "weapon_special_pageBanner": true,
+            "weapon_armoire_spearOfSpades": true,
+            "armor_armoire_glassblowersCoveralls": true,
+            "weapon_armoire_arcaneScroll": true,
+            "weapon_armoire_pastelRainbowKite": true,
+            "shield_special_diamondStave": true
           }
         },
         "special": {
@@ -4959,8 +4983,8 @@
           "goodluckReceived": []
         },
         "lastDrop": {
-          "count": 1,
-          "date": "2026-12-12T18:45:57.947Z"
+          "count": 0,
+          "date": "2026-12-17T12:40:01.516Z"
         },
         "currentPet": "Phoenix-Base",
         "currentMount": "Hippogriff-Hopeful",
@@ -5060,33 +5084,35 @@
           "Turkey-Base": 5
         },
         "eggs": {
-          "PandaCub": 3,
+          "PandaCub": 4,
           "BearCub": 1,
           "Dragon": 3,
           "Fox": 3,
-          "Cactus": 1,
+          "Cactus": 2,
           "TigerCub": 0,
           "FlyingPig": 3,
-          "Wolf": 1,
+          "Wolf": 2,
           "LionCub": 5,
           "Cheetah": 0,
           "Horse": 0,
           "Raccoon": 0,
           "Dog": 0,
-          "Sheep": 0,
+          "Sheep": 3,
           "Rock": 0,
           "Turtle": 0,
           "Penguin": 3,
           "Badger": 3,
           "Owl": 3,
           "Kangaroo": 3,
-          "Hedgehog": 3
+          "Hedgehog": 3,
+          "Spider": 3,
+          "Axolotl": 3
         },
         "hatchingPotions": {
           "Desert": 3,
           "White": 4,
           "CottonCandyPink": 5,
-          "Base": 1,
+          "Base": 2,
           "RoyalPurple": 3,
           "Red": 2,
           "CottonCandyBlue": 5,
@@ -5100,14 +5126,14 @@
         "food": {
           "Milk": 2,
           "Fish": 1,
-          "Honey": 1,
-          "Chocolate": 0,
-          "Meat": 1,
+          "Honey": 3,
+          "Chocolate": 1,
+          "Meat": 2,
           "CottonCandyPink": 0,
-          "Strawberry": 2,
+          "Strawberry": 3,
           "Potatoe": 2,
           "CottonCandyBlue": 1,
-          "RottenMeat": 5,
+          "RottenMeat": 7,
           "Candy_Base": 3,
           "Candy_CottonCandyBlue": 2,
           "Candy_CottonCandyPink": 1,
@@ -5155,9 +5181,9 @@
       },
       "party": {
         "quest": {
-          "key": "spider",
+          "key": "dolphin",
           "progress": {
-            "up": 5,
+            "up": 4,
             "down": 0,
             "collect": {},
             "collectedItems": 0
@@ -5203,10 +5229,10 @@
       },
       "stats": {
         "buffs": {
-          "str": 23,
-          "int": 23,
-          "per": 142,
-          "con": 309,
+          "str": 58,
+          "int": 36,
+          "per": 144,
+          "con": 248,
           "stealth": 0,
           "streaks": false,
           "seafoam": false,
@@ -5221,24 +5247,24 @@
           "con": 0
         },
         "hp": 50,
-        "mp": 71,
-        "exp": 502,
-        "gp": 440,
-        "lvl": 45,
+        "mp": 172,
+        "exp": 407,
+        "gp": 318,
+        "lvl": 46,
         "class": "healer",
         "points": 0,
         "str": 7,
-        "con": 19,
+        "con": 20,
         "int": 13,
         "per": 6,
-        "toNextLevel": 1100,
+        "toNextLevel": 1130,
         "maxHealth": 50,
-        "maxMP": 182
+        "maxMP": 210
       },
       "inbox": {
         "optOut": false
       },
-      "loginIncentives": 86,
+      "loginIncentives": 92,
       "id": "3ab5f69d-5d4d-49fe-894e-3189066ae484"
     },
     {
@@ -5249,8 +5275,8 @@
         },
         "timestamps": {
           "created": "2024-07-12T13:41:10.818Z",
-          "loggedin": "2026-12-12T12:15:53.305Z",
-          "updated": "2026-12-12T12:16:46.739Z"
+          "loggedin": "2026-12-18T04:10:58.822Z",
+          "updated": "2026-12-18T20:56:55.583Z"
         }
       },
       "achievements": {
@@ -5262,7 +5288,7 @@
         },
         "streak": 16,
         "challenges": [],
-        "perfect": 358,
+        "perfect": 364,
         "quests": {
           "dustbunnies": 3,
           "basilist": 2,
@@ -5298,7 +5324,7 @@
           "pterodactyl": 1,
           "bunny": 1,
           "horse": 1,
-          "sheep": 1,
+          "sheep": 2,
           "moonstone1": 1,
           "moonstone2": 1,
           "rock": 1,
@@ -5309,7 +5335,9 @@
           "kangaroo": 1,
           "hedgehog": 1,
           "amber": 1,
-          "evilsanta": 1
+          "evilsanta": 1,
+          "spider": 1,
+          "axolotl": 1
         },
         "completedTask": true,
         "createdTask": true,
@@ -5334,7 +5362,7 @@
         "goodAsGold": true,
         "snowball": 2,
         "shinySeed": 2,
-        "questCount": 15,
+        "questCount": 18,
         "spookySparkles": 2,
         "royallyLoyal": true
       },
@@ -5605,8 +5633,8 @@
           "goodluckReceived": []
         },
         "lastDrop": {
-          "count": 1,
-          "date": "2026-12-12T12:15:58.700Z"
+          "count": 3,
+          "date": "2026-12-18T19:34:48.367Z"
         },
         "currentPet": "",
         "currentMount": "",
@@ -5619,14 +5647,14 @@
           "LionCub-CottonCandyBlue": 5,
           "BearCub-RoyalPurple": 5,
           "FlyingPig-White": 5,
-          "TigerCub-Desert": 25,
+          "TigerCub-Desert": 30,
           "FlyingPig-RoyalPurple": 5,
           "LionCub-Base": 5,
           "Fox-White": 5,
           "BearCub-CottonCandyPink": 5,
           "Dragon-Shade": 5,
           "PandaCub-Red": 5,
-          "PandaCub-Base": 25,
+          "PandaCub-Base": 35,
           "Dragon-RoyalPurple": 5,
           "PandaCub-Shade": 5,
           "Dragon-Watery": 5,
@@ -5640,7 +5668,7 @@
           "Dragon-Zombie": 5,
           "Dragon-Sunset": 5,
           "LionCub-Zombie": 5,
-          "Wolf-White": 30,
+          "Wolf-White": 40,
           "Fox-Skeleton": 5,
           "PandaCub-RoyalPurple": 5,
           "LionCub-Red": 5,
@@ -5655,7 +5683,7 @@
           "Dragon-Golden": 5,
           "Dragon-Base": 5,
           "LionCub-Turquoise": 5,
-          "PandaCub-CottonCandyPink": 5,
+          "PandaCub-CottonCandyPink": 10,
           "Dragon-Red": 5,
           "BearCub-Base": 5,
           "LionCub-RoyalPurple": 5,
@@ -5676,7 +5704,7 @@
           "TigerCub-White": 5,
           "BearCub-Glow": 5,
           "Wolf-Base": 5,
-          "TigerCub-Red": 30,
+          "TigerCub-Red": 35,
           "LionCub-Desert": 5,
           "FlyingPig-Shadow": 5,
           "BearCub-Skeleton": 5,
@@ -5753,7 +5781,7 @@
           "Rat-Shade": 5,
           "Rat-White": 5,
           "Dragon-IcySnow": 5,
-          "TigerCub-Zombie": 10,
+          "TigerCub-Zombie": 20,
           "PandaCub-Cupid": 5,
           "LionCub-IcySnow": 5,
           "Wolf-Shade": -1,
@@ -5794,7 +5822,7 @@
           "Cactus-Ruby": 5,
           "Fox-Golden": 5,
           "Dragon-Fairy": 5,
-          "TigerCub-Golden": 20,
+          "TigerCub-Golden": 30,
           "Otter-Base": 5,
           "Otter-CottonCandyBlue": 5,
           "Otter-Desert": 5,
@@ -5975,16 +6003,25 @@
           "Wolf-Amber": 5,
           "Hedgehog-Base": 5,
           "Hedgehog-Skeleton": 5,
-          "Hedgehog-Zombie": 5
+          "Hedgehog-Zombie": 5,
+          "Spider-Base": 5,
+          "Spider-Shade": 5,
+          "Spider-White": 5,
+          "Sheep-CottonCandyBlue": 5,
+          "Sheep-CottonCandyPink": 5,
+          "Sheep-Desert": 5,
+          "Axolotl-Base": 5,
+          "Axolotl-Skeleton": 5,
+          "Axolotl-Shade": 5
         },
         "eggs": {
           "FlyingPig": 27,
-          "Wolf": 0,
-          "Dragon": 5,
+          "Wolf": 1,
+          "Dragon": 6,
           "LionCub": 28,
           "Cactus": 34,
           "BearCub": 39,
-          "TigerCub": 5,
+          "TigerCub": 6,
           "Fox": 14,
           "PandaCub": 24,
           "Octopus": 0,
@@ -6007,25 +6044,27 @@
           "Badger": 0,
           "Owl": 0,
           "Kangaroo": 0,
-          "Hedgehog": 0
+          "Hedgehog": 0,
+          "Spider": 0,
+          "Axolotl": 0
         },
         "hatchingPotions": {
           "Red": 22,
-          "CottonCandyBlue": 8,
-          "Skeleton": 15,
+          "CottonCandyBlue": 7,
+          "Skeleton": 17,
           "Desert": 24,
           "RoyalPurple": 8,
-          "White": 33,
+          "White": 32,
           "Base": 22,
-          "CottonCandyPink": 10,
-          "Shade": 12,
+          "CottonCandyPink": 9,
+          "Shade": 10,
           "Moonglow": 0,
           "SandSculpture": 0,
           "Watery": 0,
           "Sunset": 0,
           "Zombie": 12,
           "Turquoise": 0,
-          "Golden": 8,
+          "Golden": 10,
           "AutumnLeaf": 0,
           "Glow": 0,
           "Shadow": 0,
@@ -6077,9 +6116,9 @@
           "Potatoe": 0,
           "Fish": 0,
           "Meat": 0,
-          "CottonCandyPink": 1,
+          "CottonCandyPink": 0,
           "CottonCandyBlue": 0,
-          "RottenMeat": 1,
+          "RottenMeat": 0,
           "Strawberry": 0,
           "Cake_Base": 0,
           "Cake_CottonCandyBlue": 0,
@@ -6091,7 +6130,7 @@
           "Cake_Skeleton": 0,
           "Cake_White": 0,
           "Cake_Zombie": 0,
-          "Milk": 1,
+          "Milk": 0,
           "Saddle": 0,
           "Candy_Base": 0,
           "Candy_CottonCandyBlue": 0,
@@ -6204,7 +6243,7 @@
           "basilist": 9,
           "moon1": 0,
           "moon2": 0,
-          "axolotl": 1,
+          "axolotl": 0,
           "kraken": 1,
           "octopus": 0,
           "atom1": 0,
@@ -6236,12 +6275,12 @@
         "order": "level",
         "orderAscending": "ascending",
         "quest": {
-          "key": "spider",
+          "key": "dolphin",
           "progress": {
-            "up": 4,
+            "up": 7,
             "down": 0,
             "collect": {},
-            "collectedItems": 2
+            "collectedItems": 3
           },
           "completed": null,
           "RSVPNeeded": false
@@ -6282,10 +6321,10 @@
       },
       "stats": {
         "buffs": {
-          "str": 44,
-          "int": 44,
-          "per": 91,
-          "con": 116,
+          "str": 79,
+          "int": 57,
+          "per": 165,
+          "con": 269,
           "stealth": 0,
           "streaks": false,
           "seafoam": false,
@@ -6300,24 +6339,24 @@
           "con": 0
         },
         "hp": 50,
-        "mp": 269,
-        "exp": 2380,
-        "gp": 1531,
-        "lvl": 87,
+        "mp": 314,
+        "exp": 1455,
+        "gp": 1834,
+        "lvl": 88,
         "class": "healer",
         "points": 0,
         "str": 18,
         "con": 32,
-        "int": 19,
+        "int": 20,
         "per": 18,
-        "toNextLevel": 2900,
+        "toNextLevel": 2960,
         "maxHealth": 50,
-        "maxMP": 324
+        "maxMP": 354
       },
       "inbox": {
         "optOut": false
       },
-      "loginIncentives": 504,
+      "loginIncentives": 510,
       "id": "42ce51e7-e459-4966-91bc-23f9f55daa29"
     },
     {
@@ -6328,8 +6367,8 @@
         },
         "timestamps": {
           "created": "2026-05-05T12:25:34.667Z",
-          "loggedin": "2026-12-07T07:36:03.554Z",
-          "updated": "2026-12-07T07:37:31.238Z"
+          "loggedin": "2026-12-18T18:20:37.306Z",
+          "updated": "2026-12-18T18:20:37.306Z"
         }
       },
       "achievements": {
@@ -6499,7 +6538,7 @@
         },
         "lastDrop": {
           "count": 0,
-          "date": "2026-12-07T07:36:03.313Z"
+          "date": "2026-12-18T18:20:36.846Z"
         },
         "currentPet": "TRex-Desert",
         "currentMount": "Gryphon-RoyalPurple",
@@ -6555,9 +6594,9 @@
         },
         "eggs": {
           "TigerCub": 14,
-          "BearCub": 17,
-          "LionCub": 11,
-          "Cactus": 13,
+          "BearCub": 18,
+          "LionCub": 12,
+          "Cactus": 14,
           "Dragon": 5,
           "PandaCub": 14,
           "Fox": 17,
@@ -6587,7 +6626,7 @@
           "Kangaroo": 3
         },
         "hatchingPotions": {
-          "CottonCandyBlue": 6,
+          "CottonCandyBlue": 7,
           "Desert": 13,
           "White": 8,
           "Red": 12,
@@ -6596,20 +6635,20 @@
           "CottonCandyPink": 5,
           "RoyalPurple": 10,
           "Skeleton": 9,
-          "Base": 10,
+          "Base": 11,
           "MossyStone": 2,
-          "Shade": 7,
+          "Shade": 8,
           "Fluorite": 3,
           "BlackPearl": 3,
           "SolarSystem": 3
         },
         "food": {
-          "Honey": 7,
+          "Honey": 8,
           "Meat": 6,
-          "Strawberry": 8,
-          "CottonCandyBlue": 16,
-          "Milk": 15,
-          "Chocolate": 11,
+          "Strawberry": 9,
+          "CottonCandyBlue": 17,
+          "Milk": 16,
+          "Chocolate": 12,
           "CottonCandyPink": 5,
           "Potatoe": 8,
           "RottenMeat": 17,
@@ -6716,10 +6755,10 @@
       },
       "stats": {
         "buffs": {
-          "str": 39,
-          "int": 82,
-          "per": 441,
-          "con": 761,
+          "str": 35,
+          "int": 13,
+          "per": 121,
+          "con": 150,
           "stealth": 0,
           "streaks": false,
           "seafoam": false,
@@ -6734,9 +6773,9 @@
           "con": 0
         },
         "hp": 50,
-        "mp": 298,
-        "exp": 824,
-        "gp": 7213,
+        "mp": 190,
+        "exp": 1090,
+        "gp": 7300,
         "lvl": 60,
         "class": "healer",
         "points": 0,
@@ -6746,12 +6785,12 @@
         "per": 16,
         "toNextLevel": 1640,
         "maxHealth": 50,
-        "maxMP": 338
+        "maxMP": 200
       },
       "inbox": {
         "optOut": false
       },
-      "loginIncentives": 111,
+      "loginIncentives": 113,
       "id": "47968a91-b62b-4e43-9424-0eeaeec292bc"
     },
     {
@@ -6762,8 +6801,8 @@
         },
         "timestamps": {
           "created": "2024-11-26T21:17:20.224Z",
-          "loggedin": "2026-12-12T09:36:36.157Z",
-          "updated": "2026-12-12T09:36:36.157Z"
+          "loggedin": "2026-12-18T11:04:06.017Z",
+          "updated": "2026-12-18T11:04:06.730Z"
         }
       },
       "achievements": {
@@ -6775,7 +6814,7 @@
         },
         "streak": 29,
         "challenges": [],
-        "perfect": 280,
+        "perfect": 282,
         "quests": {
           "atom1": 7,
           "atom3": 5,
@@ -6788,7 +6827,7 @@
           "basilist": 7,
           "moon3": 3,
           "silver": 1,
-          "axolotl": 2,
+          "axolotl": 3,
           "evilsanta2": 1,
           "penguin": 2,
           "evilsanta": 3,
@@ -6845,7 +6884,7 @@
           "falcon": 1,
           "crab": 2,
           "fluorite": 2,
-          "spider": 2,
+          "spider": 3,
           "octopus": 3,
           "rat": 1,
           "onyx": 1,
@@ -6880,7 +6919,7 @@
           "armadillo": 1,
           "squirrel": 1,
           "dog": 1,
-          "sheep": 1,
+          "sheep": 2,
           "rock": 1,
           "badger": 1,
           "kangaroo": 1,
@@ -6928,7 +6967,7 @@
         "triadBingo": true,
         "snowball": 1,
         "seafoam": 1,
-        "questCount": 16,
+        "questCount": 19,
         "mindOverMatter": true,
         "birthday": 1
       },
@@ -7146,7 +7185,7 @@
         },
         "lastDrop": {
           "count": 0,
-          "date": "2026-12-10T20:14:13.475Z"
+          "date": "2026-12-17T20:31:40.912Z"
         },
         "currentPet": "LionCub-Veggie",
         "currentMount": "Otter-Golden",
@@ -7315,13 +7354,13 @@
         "eggs": {
           "LionCub": 34,
           "BearCub": 43,
-          "TigerCub": 55,
+          "TigerCub": 56,
           "PandaCub": 45,
           "Fox": 54,
           "Dragon": 65,
-          "FlyingPig": 41,
+          "FlyingPig": 42,
           "Wolf": 45,
-          "Axolotl": 4,
+          "Axolotl": 7,
           "Cactus": 44,
           "Penguin": 5,
           "Cat": 1,
@@ -7346,7 +7385,7 @@
           "Owl": 6,
           "Falcon": 3,
           "Crab": 6,
-          "Spider": 6,
+          "Spider": 9,
           "Octopus": 9,
           "Rat": 3,
           "Snail": 6,
@@ -7374,7 +7413,7 @@
           "Armadillo": 3,
           "Squirrel": 3,
           "Dog": 3,
-          "Sheep": 3,
+          "Sheep": 6,
           "Rock": 3,
           "Badger": 3,
           "Kangaroo": 3,
@@ -7384,11 +7423,11 @@
           "Skeleton": 53,
           "CottonCandyBlue": 24,
           "RoyalPurple": 13,
-          "Red": 36,
+          "Red": 37,
           "Desert": 61,
-          "White": 75,
+          "White": 76,
           "Shade": 45,
-          "Base": 64,
+          "Base": 65,
           "Zombie": 34,
           "Golden": 28,
           "Silver": 1,
@@ -7591,7 +7630,7 @@
         "order": "level",
         "orderAscending": "ascending",
         "quest": {
-          "key": "spider",
+          "key": "dolphin",
           "progress": {
             "up": 0,
             "down": 0,
@@ -7637,9 +7676,9 @@
       },
       "stats": {
         "buffs": {
-          "str": 0,
-          "int": 0,
-          "per": 47,
+          "str": 35,
+          "int": 13,
+          "per": 121,
           "con": 150,
           "stealth": 0,
           "streaks": false,
@@ -7655,9 +7694,9 @@
           "con": 0
         },
         "hp": 50,
-        "mp": 202,
-        "exp": 2055,
-        "gp": 26568,
+        "mp": 218,
+        "exp": 2915,
+        "gp": 26719,
         "lvl": 116,
         "class": "warrior",
         "points": 0,
@@ -7667,12 +7706,12 @@
         "per": 6,
         "toNextLevel": 4660,
         "maxHealth": 50,
-        "maxMP": 202
+        "maxMP": 228
       },
       "inbox": {
         "optOut": false
       },
-      "loginIncentives": 642,
+      "loginIncentives": 646,
       "id": "6758f3a4-67a3-4dd7-9313-4cbe6885be77"
     },
     {
@@ -7683,8 +7722,8 @@
         },
         "timestamps": {
           "created": "2025-01-01T12:49:31.534Z",
-          "loggedin": "2026-12-09T06:01:28.857Z",
-          "updated": "2026-12-09T06:01:44.035Z"
+          "loggedin": "2026-12-16T07:40:09.338Z",
+          "updated": "2026-12-16T07:40:09.338Z"
         }
       },
       "achievements": {
@@ -7696,7 +7735,7 @@
         },
         "streak": 146,
         "challenges": [],
-        "perfect": 219,
+        "perfect": 220,
         "quests": {
           "atom2": 4,
           "dilatoryDistress1": 3,
@@ -8004,7 +8043,7 @@
         },
         "lastDrop": {
           "count": 0,
-          "date": "2026-12-09T06:01:28.676Z"
+          "date": "2026-12-16T07:40:09.161Z"
         },
         "currentPet": "Gryphon-Desert",
         "currentMount": "Aether-Invisible",
@@ -8042,7 +8081,7 @@
           "BearCub": 93,
           "LionCub": 85,
           "Wolf": 86,
-          "FlyingPig": 68,
+          "FlyingPig": 69,
           "Fox": 71,
           "Dragon": 96,
           "TigerCub": 77,
@@ -8102,7 +8141,7 @@
           "CottonCandyPink": 52,
           "White": 110,
           "CottonCandyBlue": 50,
-          "Skeleton": 79,
+          "Skeleton": 80,
           "Silver": 3,
           "Red": 59,
           "Golden": 54,
@@ -8123,7 +8162,7 @@
           "Meat": 63,
           "CottonCandyPink": 98,
           "Milk": 109,
-          "RottenMeat": 86,
+          "RottenMeat": 87,
           "Fish": 112,
           "CottonCandyBlue": 92,
           "Strawberry": 90,
@@ -8233,10 +8272,10 @@
       },
       "stats": {
         "buffs": {
-          "str": 50,
-          "int": 76,
-          "per": 241,
-          "con": 558,
+          "str": 85,
+          "int": 89,
+          "per": 171,
+          "con": 572,
           "stealth": 0,
           "streaks": false,
           "seafoam": false,
@@ -8252,8 +8291,8 @@
         },
         "hp": 50,
         "mp": 374,
-        "exp": 3088,
-        "gp": 3348,
+        "exp": 3224,
+        "gp": 3397,
         "lvl": 115,
         "class": "wizard",
         "points": 0,
@@ -8263,12 +8302,12 @@
         "per": 23,
         "toNextLevel": 4600,
         "maxHealth": 50,
-        "maxMP": 426
+        "maxMP": 452
       },
       "inbox": {
         "optOut": false
       },
-      "loginIncentives": 376,
+      "loginIncentives": 377,
       "id": "6bae49dd-a971-400d-bacb-62594931c6e2"
     },
     {
@@ -8279,8 +8318,8 @@
         },
         "timestamps": {
           "created": "2024-11-15T10:11:25.762Z",
-          "loggedin": "2026-12-10T20:33:25.978Z",
-          "updated": "2026-12-10T20:37:20.618Z"
+          "loggedin": "2026-12-14T18:22:46.463Z",
+          "updated": "2026-12-14T18:30:50.775Z"
         }
       },
       "achievements": {
@@ -8292,7 +8331,7 @@
         },
         "streak": 6,
         "challenges": [],
-        "perfect": 147,
+        "perfect": 148,
         "quests": {
           "dustbunnies": 2,
           "atom1": 4,
@@ -8315,7 +8354,7 @@
           "vice3": 1,
           "falcon": 1,
           "crab": 1,
-          "spider": 1,
+          "spider": 2,
           "frog": 1,
           "onyx": 1,
           "snail": 1,
@@ -8352,7 +8391,7 @@
         "spookySparkles": 2,
         "seafoam": 1,
         "congrats": 1,
-        "questCount": 5,
+        "questCount": 6,
         "birthday": 1
       },
       "backer": {},
@@ -8507,8 +8546,8 @@
           "goodluckReceived": []
         },
         "lastDrop": {
-          "count": 5,
-          "date": "2026-12-10T20:37:17.657Z"
+          "count": 1,
+          "date": "2026-12-14T18:30:40.763Z"
         },
         "currentPet": "Cactus-Windup",
         "currentMount": "Gryphon-RoyalPurple",
@@ -8623,7 +8662,7 @@
           "Butterfly": 2,
           "Falcon": 0,
           "Crab": 0,
-          "Spider": 0,
+          "Spider": 3,
           "Frog": 0,
           "Snail": 3,
           "Robot": 3,
@@ -8672,7 +8711,7 @@
           "Cake_Skeleton": 3,
           "Cake_White": 3,
           "Cake_Zombie": 5,
-          "Strawberry": 33,
+          "Strawberry": 34,
           "Potatoe": 28,
           "RottenMeat": 32,
           "Pie_Base": 8,
@@ -8720,12 +8759,12 @@
       },
       "party": {
         "quest": {
-          "key": "spider",
+          "key": null,
           "progress": {
-            "up": 22,
+            "up": 2,
             "down": 0,
             "collect": {},
-            "collectedItems": 2
+            "collectedItems": 0
           },
           "completed": null,
           "RSVPNeeded": false
@@ -8768,10 +8807,10 @@
       },
       "stats": {
         "buffs": {
-          "str": 35,
-          "int": 48,
-          "per": 154,
-          "con": 321,
+          "str": 71,
+          "int": 88,
+          "per": 230,
+          "con": 912,
           "stealth": 0,
           "streaks": false,
           "seafoam": false,
@@ -8786,9 +8825,9 @@
           "con": 0
         },
         "hp": 50,
-        "mp": 316,
-        "exp": 162,
-        "gp": 5508,
+        "mp": 366,
+        "exp": 392,
+        "gp": 5545,
         "lvl": 71,
         "class": "healer",
         "points": 1,
@@ -8798,12 +8837,12 @@
         "per": 3,
         "toNextLevel": 2110,
         "maxHealth": 50,
-        "maxMP": 326
+        "maxMP": 406
       },
       "inbox": {
         "optOut": false
       },
-      "loginIncentives": 286,
+      "loginIncentives": 287,
       "id": "6d51e91e-3043-468a-883e-dae0b0f6beca"
     },
     {
@@ -8814,8 +8853,8 @@
         },
         "timestamps": {
           "created": "2025-07-19T08:25:08.795Z",
-          "loggedin": "2026-12-12T12:43:27.182Z",
-          "updated": "2026-12-12T12:43:48.917Z"
+          "loggedin": "2026-12-19T06:52:45.471Z",
+          "updated": "2026-12-19T18:00:20.602Z"
         }
       },
       "achievements": {
@@ -8825,9 +8864,9 @@
           "rogue": false,
           "warrior": false
         },
-        "streak": 215,
+        "streak": 216,
         "challenges": [],
-        "perfect": 484,
+        "perfect": 491,
         "quests": {
           "sloth": 2,
           "treeling": 2,
@@ -8850,7 +8889,7 @@
           "windup": 2,
           "harpy": 1,
           "basilist": 4,
-          "axolotl": 1,
+          "axolotl": 2,
           "owl": 3,
           "vice1": 1,
           "atom1": 2,
@@ -8860,7 +8899,7 @@
           "crab": 2,
           "robot": 3,
           "fluorite": 3,
-          "spider": 1,
+          "spider": 2,
           "octopus": 2,
           "frog": 1,
           "atom3": 1,
@@ -8921,7 +8960,7 @@
           "goldenknight3": 1,
           "mayhemMistiflying1": 1,
           "dog": 1,
-          "sheep": 1,
+          "sheep": 2,
           "turtle": 1,
           "penguin": 1,
           "kangaroo": 1,
@@ -8959,7 +8998,8 @@
         "beastMaster": true,
         "mountMaster": true,
         "redLetterDay": true,
-        "questCount": 17
+        "questCount": 20,
+        "royallyLoyal": true
       },
       "backer": {},
       "contributor": {},
@@ -9133,8 +9173,8 @@
           "goodluckReceived": []
         },
         "lastDrop": {
-          "count": 9,
-          "date": "2026-12-12T12:43:43.228Z"
+          "count": 10,
+          "date": "2026-12-19T18:00:20.609Z"
         },
         "currentPet": "",
         "currentMount": "Gryphon-RoyalPurple",
@@ -9295,17 +9335,17 @@
           "Turkey-Gilded": 5
         },
         "eggs": {
-          "Fox": 131,
+          "Fox": 132,
           "LionCub": 118,
-          "BearCub": 123,
-          "FlyingPig": 119,
+          "BearCub": 126,
+          "FlyingPig": 120,
           "Sloth": 3,
-          "PandaCub": 120,
-          "Cactus": 129,
-          "TigerCub": 112,
+          "PandaCub": 123,
+          "Cactus": 130,
+          "TigerCub": 113,
           "Treeling": 3,
-          "Dragon": 136,
-          "Wolf": 132,
+          "Dragon": 137,
+          "Wolf": 138,
           "Whale": 0,
           "Seahorse": 0,
           "Velociraptor": 3,
@@ -9316,12 +9356,12 @@
           "Pterodactyl": 3,
           "Butterfly": 3,
           "Parrot": 0,
-          "Axolotl": 0,
+          "Axolotl": 3,
           "Owl": 6,
           "Falcon": 3,
           "Crab": 6,
           "Robot": 9,
-          "Spider": 3,
+          "Spider": 6,
           "Octopus": 6,
           "Frog": 3,
           "Rat": 3,
@@ -9351,25 +9391,25 @@
           "Armadillo": 3,
           "Squirrel": 3,
           "Dog": 3,
-          "Sheep": 3,
+          "Sheep": 6,
           "Turtle": 3,
           "Penguin": 3,
           "Kangaroo": 3,
           "Hedgehog": 3
         },
         "hatchingPotions": {
-          "Shade": 107,
-          "Base": 145,
-          "Skeleton": 113,
+          "Shade": 111,
+          "Base": 146,
+          "Skeleton": 114,
           "Desert": 134,
-          "White": 143,
+          "White": 145,
           "RoyalPurple": 11,
-          "Golden": 74,
-          "CottonCandyPink": 71,
+          "Golden": 77,
+          "CottonCandyPink": 72,
           "Turquoise": 0,
-          "Red": 104,
+          "Red": 108,
           "Zombie": 88,
-          "CottonCandyBlue": 89,
+          "CottonCandyBlue": 91,
           "SolarSystem": 8,
           "Windup": 3,
           "Fluorite": 9,
@@ -9383,15 +9423,15 @@
           "Amber": 3
         },
         "food": {
-          "Chocolate": 61,
-          "RottenMeat": 79,
-          "Strawberry": 68,
-          "Meat": 31,
-          "CottonCandyBlue": 48,
-          "Honey": 68,
-          "Milk": 52,
-          "CottonCandyPink": 42,
-          "Fish": 29,
+          "Chocolate": 65,
+          "RottenMeat": 82,
+          "Strawberry": 70,
+          "Meat": 34,
+          "CottonCandyBlue": 50,
+          "Honey": 69,
+          "Milk": 55,
+          "CottonCandyPink": 46,
+          "Fish": 30,
           "Potatoe": 40,
           "Cake_CottonCandyPink": 0,
           "Cake_Zombie": 0,
@@ -9579,7 +9619,7 @@
         "order": "level",
         "orderAscending": "ascending",
         "quest": {
-          "key": "spider",
+          "key": "dolphin",
           "progress": {
             "up": 19,
             "down": 0,
@@ -9626,9 +9666,9 @@
       "stats": {
         "buffs": {
           "str": 50,
-          "int": 50,
-          "per": 50,
-          "con": 50,
+          "int": 63,
+          "per": 123,
+          "con": 128,
           "stealth": 0,
           "streaks": false,
           "seafoam": false,
@@ -9643,9 +9683,9 @@
           "con": 0
         },
         "hp": 50,
-        "mp": 352,
-        "exp": 1367,
-        "gp": 52754,
+        "mp": 378,
+        "exp": 5029,
+        "gp": 54022,
         "lvl": 131,
         "class": "healer",
         "points": 0,
@@ -9655,12 +9695,12 @@
         "per": 14,
         "toNextLevel": 5740,
         "maxHealth": 50,
-        "maxMP": 352
+        "maxMP": 378
       },
       "inbox": {
         "optOut": false
       },
-      "loginIncentives": 493,
+      "loginIncentives": 500,
       "id": "7565e068-7850-4b6d-9930-3d7a8f4628d6"
     },
     {
@@ -9671,8 +9711,8 @@
         },
         "timestamps": {
           "created": "2019-03-24T11:35:04.255Z",
-          "loggedin": "2026-12-11T06:40:40.836Z",
-          "updated": "2026-12-11T20:24:08.048Z"
+          "loggedin": "2026-12-19T08:18:44.220Z",
+          "updated": "2026-12-19T08:18:48.600Z"
         }
       },
       "achievements": {
@@ -9683,7 +9723,7 @@
           "warrior": false
         },
         "challenges": [],
-        "perfect": 509,
+        "perfect": 517,
         "quests": {
           "goldenknight1": 2,
           "goldenknight2": 2,
@@ -9722,7 +9762,7 @@
           "falcon": 1,
           "crab": 2,
           "fluorite": 3,
-          "spider": 2,
+          "spider": 3,
           "octopus": 3,
           "frog": 1,
           "atom3": 2,
@@ -9781,7 +9821,7 @@
           "moonstone2": 2,
           "moonstone3": 2,
           "dog": 1,
-          "sheep": 1,
+          "sheep": 2,
           "penguin": 1,
           "badger": 1,
           "hedgehog": 1,
@@ -9792,7 +9832,7 @@
         "completedTask": true,
         "createdTask": true,
         "hatchedPet": true,
-        "streak": 221,
+        "streak": 222,
         "fedPet": true,
         "purchasedEquipment": true,
         "partyOn": true,
@@ -9806,7 +9846,7 @@
         "bugBonanza": true,
         "freshwaterFriends": true,
         "seafoam": 1,
-        "questCount": 18,
+        "questCount": 20,
         "royallyLoyal": true
       },
       "backer": {},
@@ -10021,14 +10061,14 @@
           "JackOLantern-Glow": 5
         },
         "eggs": {
-          "Wolf": 147,
-          "Fox": 132,
-          "LionCub": 149,
-          "Dragon": 154,
-          "PandaCub": 141,
+          "Wolf": 150,
+          "Fox": 134,
+          "LionCub": 153,
+          "Dragon": 155,
+          "PandaCub": 142,
           "TigerCub": 146,
-          "FlyingPig": 135,
-          "Cactus": 120,
+          "FlyingPig": 140,
+          "Cactus": 126,
           "Turtle": 5,
           "Platypus": 6,
           "Robot": 11,
@@ -10042,13 +10082,13 @@
           "SeaSerpent": 1,
           "Pterodactyl": 6,
           "Butterfly": 6,
-          "BearCub": 116,
+          "BearCub": 121,
           "Parrot": 3,
           "Axolotl": 3,
           "Owl": 6,
           "Falcon": 3,
           "Crab": 6,
-          "Spider": 6,
+          "Spider": 9,
           "Octopus": 9,
           "Frog": 3,
           "Rat": 3,
@@ -10079,25 +10119,25 @@
           "Armadillo": 3,
           "Squirrel": 3,
           "Dog": 3,
-          "Sheep": 3,
+          "Sheep": 6,
           "Penguin": 3,
           "Badger": 3,
           "Hedgehog": 3
         },
         "hatchingPotions": {
-          "Red": 127,
+          "Red": 128,
           "Desert": 176,
           "RoyalPurple": 17,
-          "Base": 165,
-          "CottonCandyPink": 89,
-          "White": 149,
-          "Skeleton": 137,
-          "Shade": 121,
-          "Golden": 82,
+          "Base": 170,
+          "CottonCandyPink": 90,
+          "White": 151,
+          "Skeleton": 141,
+          "Shade": 125,
+          "Golden": 85,
           "PinkMarble": 6,
           "Zombie": 93,
           "Turquoise": 3,
-          "CottonCandyBlue": 97,
+          "CottonCandyBlue": 101,
           "SolarSystem": 12,
           "BlackPearl": 6,
           "Windup": 6,
@@ -10141,16 +10181,16 @@
           "Pie_Skeleton": 12,
           "Pie_White": 9,
           "Pie_Zombie": 12,
-          "Potatoe": 151,
-          "Chocolate": 150,
-          "Meat": 157,
-          "CottonCandyPink": 169,
-          "CottonCandyBlue": 161,
-          "RottenMeat": 179,
+          "Potatoe": 152,
+          "Chocolate": 155,
+          "Meat": 158,
+          "CottonCandyPink": 175,
+          "CottonCandyBlue": 165,
+          "RottenMeat": 181,
           "Fish": 148,
-          "Milk": 148,
-          "Honey": 183,
-          "Strawberry": 152,
+          "Milk": 149,
+          "Honey": 187,
+          "Strawberry": 154,
           "Saddle": 7
         },
         "mounts": {
@@ -10203,20 +10243,20 @@
           "moonstone3": 1
         },
         "lastDrop": {
-          "count": 11,
-          "date": "2026-12-11T20:24:02.253Z"
+          "count": 0,
+          "date": "2026-12-18T20:08:37.801Z"
         },
         "currentMount": "SeaSerpent-Golden",
         "currentPet": ""
       },
       "party": {
         "quest": {
-          "key": "spider",
+          "key": "dolphin",
           "progress": {
-            "up": 32,
+            "up": 0,
             "down": 0,
             "collect": {},
-            "collectedItems": 9
+            "collectedItems": 0
           },
           "completed": null,
           "RSVPNeeded": false
@@ -10258,8 +10298,8 @@
         "buffs": {
           "str": 50,
           "int": 63,
-          "per": 169,
-          "con": 336,
+          "per": 50,
+          "con": 128,
           "stealth": 0,
           "streaks": false,
           "seafoam": false,
@@ -10274,24 +10314,24 @@
           "con": 0
         },
         "hp": 50,
-        "mp": 415,
-        "exp": 1684,
-        "gp": 53741,
-        "lvl": 139,
+        "mp": 343,
+        "exp": 842,
+        "gp": 54948,
+        "lvl": 140,
         "class": "wizard",
         "points": 0,
         "str": 40,
         "con": 10,
         "int": 40,
         "per": 10,
-        "toNextLevel": 6360,
+        "toNextLevel": 6440,
         "maxHealth": 50,
         "maxMP": 434
       },
       "inbox": {
         "optOut": false
       },
-      "loginIncentives": 527,
+      "loginIncentives": 535,
       "profile": {
         "name": "HOODWATCHER"
       },
@@ -10305,8 +10345,8 @@
         },
         "timestamps": {
           "created": "2025-03-13T19:23:08.910Z",
-          "loggedin": "2026-12-12T18:30:38.743Z",
-          "updated": "2026-12-12T18:30:50.398Z"
+          "loggedin": "2026-12-15T11:34:29.536Z",
+          "updated": "2026-12-19T12:52:24.490Z"
         }
       },
       "achievements": {
@@ -10362,7 +10402,7 @@
           "butterfly": 2,
           "windup": 1,
           "harpy": 1,
-          "axolotl": 1,
+          "axolotl": 2,
           "owl": 3,
           "vice1": 1,
           "vice2": 2,
@@ -10402,7 +10442,7 @@
           "trex_undead": 1,
           "hippo": 1,
           "squirrel": 1,
-          "sheep": 1,
+          "sheep": 2,
           "penguin": 1,
           "badger": 1,
           "kangaroo": 1,
@@ -10424,7 +10464,7 @@
         "seafoam": 2,
         "freshwaterFriends": true,
         "congrats": 1,
-        "questCount": 12
+        "questCount": 14
       },
       "backer": {},
       "contributor": {},
@@ -10663,8 +10703,8 @@
           "goodluckReceived": []
         },
         "lastDrop": {
-          "count": 2,
-          "date": "2026-12-12T18:30:48.836Z"
+          "count": 3,
+          "date": "2026-12-19T12:52:24.496Z"
         },
         "currentPet": "",
         "currentMount": "Fox-SolarSystem",
@@ -10698,13 +10738,13 @@
         },
         "eggs": {
           "TigerCub": 53,
-          "PandaCub": 76,
+          "PandaCub": 77,
           "Otter": 6,
           "Cactus": 63,
           "LionCub": 70,
           "Ferret": 3,
           "Wolf": 56,
-          "FlyingPig": 42,
+          "FlyingPig": 43,
           "BearCub": 73,
           "Dragon": 72,
           "Gryphon": 4,
@@ -10723,7 +10763,7 @@
           "Pterodactyl": 3,
           "Butterfly": 6,
           "Parrot": 3,
-          "Axolotl": 2,
+          "Axolotl": 5,
           "Owl": 9,
           "Falcon": 3,
           "Crab": 3,
@@ -10748,7 +10788,7 @@
           "TRex": 3,
           "Hippo": 3,
           "Squirrel": 3,
-          "Sheep": 3,
+          "Sheep": 6,
           "Penguin": 3,
           "Badger": 3,
           "Kangaroo": 3,
@@ -10756,13 +10796,13 @@
         },
         "hatchingPotions": {
           "Zombie": 39,
-          "Base": 70,
+          "Base": 71,
           "White": 66,
           "RoyalPurple": 16,
           "Desert": 56,
           "Red": 41,
           "CottonCandyBlue": 35,
-          "Skeleton": 47,
+          "Skeleton": 48,
           "CottonCandyPink": 42,
           "Shade": 49,
           "SolarSystem": 14,
@@ -10793,10 +10833,10 @@
           "Milk": 72,
           "Chocolate": 68,
           "Meat": 53,
-          "CottonCandyPink": 63,
-          "Potatoe": 29,
+          "CottonCandyPink": 64,
+          "Potatoe": 30,
           "Strawberry": 46,
-          "RottenMeat": 57,
+          "RottenMeat": 60,
           "CottonCandyBlue": 64,
           "Fish": 65,
           "Honey": 59,
@@ -10862,10 +10902,10 @@
         "quest": {
           "key": null,
           "progress": {
-            "up": 50,
+            "up": 63,
             "down": 0,
             "collect": {},
-            "collectedItems": 28
+            "collectedItems": 34
           },
           "completed": null,
           "RSVPNeeded": false
@@ -10908,10 +10948,10 @@
       },
       "stats": {
         "buffs": {
-          "str": 0,
-          "int": 0,
-          "per": 0,
-          "con": 0,
+          "str": 35,
+          "int": 39,
+          "per": 194,
+          "con": 801,
           "stealth": 0,
           "streaks": false,
           "seafoam": false,
@@ -10926,9 +10966,9 @@
           "con": 0
         },
         "hp": 50,
-        "mp": 176,
-        "exp": 2127,
-        "gp": 11207,
+        "mp": 225,
+        "exp": 2758,
+        "gp": 11356,
         "lvl": 94,
         "class": "rogue",
         "points": 0,
@@ -10938,12 +10978,12 @@
         "per": 40,
         "toNextLevel": 3290,
         "maxHealth": 50,
-        "maxMP": 176
+        "maxMP": 254
       },
       "inbox": {
         "optOut": false
       },
-      "loginIncentives": 476,
+      "loginIncentives": 478,
       "id": "85e1644b-d678-4c24-90a7-a19264d3bc58"
     },
     {
@@ -10954,8 +10994,8 @@
         },
         "timestamps": {
           "created": "2022-06-21T13:03:37.168Z",
-          "loggedin": "2026-12-11T21:44:22.667Z",
-          "updated": "2026-12-11T21:44:25.662Z"
+          "loggedin": "2026-12-18T22:27:12.685Z",
+          "updated": "2026-12-18T22:27:15.168Z"
         }
       },
       "achievements": {
@@ -11009,7 +11049,7 @@
           "falcon": 1,
           "crab": 1,
           "fluorite": 3,
-          "spider": 2,
+          "spider": 3,
           "octopus": 3,
           "frog": 1,
           "rock": 1,
@@ -11081,7 +11121,7 @@
         "congrats": 1,
         "freshwaterFriends": true,
         "lostMasterclasser": true,
-        "questCount": 13
+        "questCount": 14
       },
       "backer": {},
       "contributor": {},
@@ -11286,8 +11326,8 @@
           "goodluckReceived": []
         },
         "lastDrop": {
-          "count": 1,
-          "date": "2026-12-11T21:44:24.484Z"
+          "count": 0,
+          "date": "2026-12-17T21:41:30.592Z"
         },
         "pets": {
           "TigerCub-Red": 25,
@@ -11381,7 +11421,7 @@
           "Owl": 9,
           "Falcon": 3,
           "Crab": 3,
-          "Spider": 6,
+          "Spider": 9,
           "Octopus": 9,
           "Frog": 3,
           "Rock": 3,
@@ -11447,12 +11487,12 @@
         },
         "food": {
           "Chocolate": 76,
-          "Milk": 80,
+          "Milk": 81,
           "Honey": 84,
           "Meat": 71,
           "CottonCandyBlue": 83,
           "CottonCandyPink": 77,
-          "RottenMeat": 72,
+          "RottenMeat": 73,
           "Strawberry": 66,
           "Potatoe": 73,
           "Fish": 100,
@@ -11539,12 +11579,12 @@
         "order": "level",
         "orderAscending": "ascending",
         "quest": {
-          "key": "spider",
+          "key": null,
           "progress": {
             "up": 2,
             "down": 0,
             "collect": {},
-            "collectedItems": 2
+            "collectedItems": 1
           },
           "completed": null,
           "RSVPNeeded": false
@@ -11583,9 +11623,9 @@
       "stats": {
         "buffs": {
           "str": 0,
-          "int": 0,
-          "per": 119,
-          "con": 286,
+          "int": 13,
+          "per": 73,
+          "con": 78,
           "stealth": 0,
           "streaks": false,
           "seafoam": false,
@@ -11594,15 +11634,15 @@
           "spookySparkles": false
         },
         "training": {
-          "int": 29.671244451612143,
-          "per": 29.33315814132758,
+          "int": 31.410673437586848,
+          "per": 31.072587127302285,
           "str": 14.05191340925413,
-          "con": -5.116693586968433
+          "con": -6.856122572943137
         },
         "hp": 50,
-        "mp": 234,
-        "exp": 1379,
-        "gp": 16623,
+        "mp": 250,
+        "exp": 1677,
+        "gp": 16676,
         "lvl": 103,
         "class": "warrior",
         "points": 0,
@@ -11612,12 +11652,12 @@
         "per": 26,
         "toNextLevel": 3820,
         "maxHealth": 50,
-        "maxMP": 234
+        "maxMP": 260
       },
       "inbox": {
         "optOut": false
       },
-      "loginIncentives": 766,
+      "loginIncentives": 769,
       "profile": {
         "name": "Aura_Dastler Tv"
       },
@@ -11631,8 +11671,8 @@
         },
         "timestamps": {
           "created": "2026-11-30T11:54:33.881Z",
-          "loggedin": "2026-12-11T09:43:23.648Z",
-          "updated": "2026-12-11T14:05:02.878Z"
+          "loggedin": "2026-12-17T23:43:43.142Z",
+          "updated": "2026-12-18T13:04:41.053Z"
         }
       },
       "achievements": {
@@ -11647,7 +11687,9 @@
         "perfect": 1,
         "quests": {
           "amber": 1,
-          "evilsanta": 1
+          "evilsanta": 1,
+          "spider": 1,
+          "sheep": 1
         },
         "createdTask": true,
         "completedTask": true,
@@ -11658,13 +11700,13 @@
         "joinedChallenge": true,
         "birthday": 1,
         "purchasedEquipment": true,
-        "questCount": 2
+        "questCount": 4
       },
       "backer": {},
       "contributor": {},
       "flags": {
         "verifiedUsername": true,
-        "classSelected": false
+        "classSelected": true
       },
       "items": {
         "gear": {
@@ -11677,7 +11719,7 @@
             "eyewear": "eyewear_special_blackHalfMoon"
           },
           "costume": {
-            "weapon": "weapon_special_winter2027Warrior",
+            "weapon": "weapon_base_0",
             "armor": "armor_special_winter2027Warrior",
             "head": "head_special_bardHat",
             "shield": "shield_base_0",
@@ -11741,23 +11783,27 @@
           "goodluckReceived": []
         },
         "lastDrop": {
-          "count": 5,
-          "date": "2026-12-11T14:05:02.882Z"
+          "count": 3,
+          "date": "2026-12-18T12:19:05.492Z"
         },
         "currentPet": "LionCub-CottonCandyPink",
         "currentMount": "",
         "pets": {
-          "Dragon-Shade": 18,
-          "LionCub-CottonCandyPink": 20,
+          "Dragon-Shade": 28,
+          "LionCub-CottonCandyPink": 25,
           "Cactus-Shade": 5
         },
         "eggs": {
-          "Dragon": 0,
+          "Dragon": 1,
           "LionCub": 0,
           "Cactus": 1,
-          "TigerCub": 1,
+          "TigerCub": 2,
           "Wolf": 1,
-          "Fox": 1
+          "Fox": 1,
+          "PandaCub": 2,
+          "Spider": 3,
+          "Sheep": 3,
+          "BearCub": 1
         },
         "hatchingPotions": {
           "Shade": 0,
@@ -11767,8 +11813,9 @@
           "Red": 1,
           "Base": 1,
           "Amber": 3,
-          "White": 2,
-          "Zombie": 1
+          "White": 3,
+          "Zombie": 1,
+          "Desert": 1
         },
         "food": {
           "Pie_Desert": 0,
@@ -11777,14 +11824,14 @@
           "Pie_Zombie": 0,
           "Milk": 2,
           "Honey": 1,
-          "RottenMeat": 1,
-          "Chocolate": 1,
-          "Meat": 2,
+          "RottenMeat": 2,
+          "Chocolate": 0,
+          "Meat": 4,
           "CottonCandyPink": 0,
-          "Strawberry": 4,
-          "Potatoe": 3,
-          "Fish": 1,
-          "CottonCandyBlue": 1
+          "Strawberry": 6,
+          "Potatoe": 4,
+          "Fish": 2,
+          "CottonCandyBlue": 2
         },
         "mounts": {
           "BearCub-Polar": true
@@ -11796,12 +11843,12 @@
       },
       "party": {
         "quest": {
-          "key": "spider",
+          "key": "dolphin",
           "progress": {
-            "up": 28,
+            "up": 29,
             "down": 0,
             "collect": {},
-            "collectedItems": 4
+            "collectedItems": 7
           },
           "completed": null,
           "RSVPNeeded": false
@@ -11823,9 +11870,9 @@
         "skin": "f5a76e",
         "shirt": "blue",
         "chair": "none",
-        "costume": false,
+        "costume": true,
         "sleep": false,
-        "disableClasses": false,
+        "disableClasses": true,
         "tasks": {
           "groupByChallenge": false,
           "confirmScoreNotes": false,
@@ -11833,7 +11880,7 @@
           "activeFilter": {
             "habit": "all",
             "daily": "due",
-            "todo": "scheduled",
+            "todo": "remaining",
             "reward": "wishlist"
           }
         },
@@ -11844,10 +11891,10 @@
       },
       "stats": {
         "buffs": {
-          "str": 0,
-          "int": 0,
-          "per": 119,
-          "con": 286,
+          "str": 35,
+          "int": 13,
+          "per": 121,
+          "con": 225,
           "stealth": 0,
           "streaks": false,
           "seafoam": false,
@@ -11862,24 +11909,24 @@
           "con": 0
         },
         "hp": 50,
-        "mp": 38,
-        "exp": 222,
-        "gp": 78,
-        "lvl": 8,
+        "mp": 56,
+        "exp": 227,
+        "gp": 291,
+        "lvl": 11,
         "class": "warrior",
-        "points": 8,
-        "str": 0,
+        "points": 1,
+        "str": 10,
         "con": 0,
         "int": 0,
         "per": 0,
-        "toNextLevel": 240,
+        "toNextLevel": 280,
         "maxHealth": 50,
-        "maxMP": 38
+        "maxMP": 66
       },
       "inbox": {
         "optOut": false
       },
-      "loginIncentives": 10,
+      "loginIncentives": 14,
       "id": "9d3ebf92-abe8-477d-821c-17eef231b3d6"
     },
     {
@@ -11890,8 +11937,8 @@
         },
         "timestamps": {
           "created": "2025-10-07T09:21:45.973Z",
-          "loggedin": "2026-12-11T04:51:16.601Z",
-          "updated": "2026-12-11T20:15:24.936Z"
+          "loggedin": "2026-12-18T17:40:43.906Z",
+          "updated": "2026-12-18T17:40:43.906Z"
         }
       },
       "achievements": {
@@ -12081,8 +12128,8 @@
           "goodluckReceived": []
         },
         "lastDrop": {
-          "count": 3,
-          "date": "2026-12-11T20:15:24.942Z"
+          "count": 0,
+          "date": "2026-12-16T08:09:48.097Z"
         },
         "currentPet": "Turkey-Base",
         "currentMount": "",
@@ -12107,10 +12154,10 @@
           "PandaCub": 16,
           "Wolf": 14,
           "Fox": 32,
-          "TigerCub": 12,
+          "TigerCub": 13,
           "Dragon": 14,
           "Yarn": 3,
-          "LionCub": 12,
+          "LionCub": 13,
           "GuineaPig": 3,
           "Penguin": 3,
           "Monkey": 3,
@@ -12118,16 +12165,16 @@
           "Kangaroo": 3
         },
         "hatchingPotions": {
-          "Shade": 12,
+          "Shade": 13,
           "CottonCandyPink": 9,
           "RoyalPurple": 15,
           "Red": 19,
           "White": 22,
           "Base": 18,
-          "Zombie": 10,
+          "Zombie": 12,
           "CottonCandyBlue": 10,
-          "Skeleton": 18,
-          "Desert": 17,
+          "Skeleton": 19,
+          "Desert": 18,
           "Golden": 7,
           "SolarSystem": 3
         },
@@ -12136,11 +12183,11 @@
           "Strawberry": 20,
           "RottenMeat": 21,
           "Chocolate": 25,
-          "Meat": 13,
-          "CottonCandyPink": 17,
+          "Meat": 15,
+          "CottonCandyPink": 19,
           "Milk": 19,
           "Honey": 16,
-          "Potatoe": 18,
+          "Potatoe": 19,
           "Candy_Base": 3,
           "Candy_CottonCandyBlue": 3,
           "Candy_CottonCandyPink": 4,
@@ -12200,10 +12247,10 @@
         "quest": {
           "key": null,
           "progress": {
-            "up": 7,
+            "up": 0,
             "down": 0,
             "collect": {},
-            "collectedItems": 3
+            "collectedItems": 0
           },
           "completed": null,
           "RSVPNeeded": false
@@ -12244,10 +12291,10 @@
       },
       "stats": {
         "buffs": {
-          "str": 0,
+          "str": 35,
           "int": 13,
-          "per": 119,
-          "con": 286,
+          "per": 121,
+          "con": 150,
           "stealth": 0,
           "streaks": false,
           "seafoam": false,
@@ -12262,9 +12309,9 @@
           "con": 0
         },
         "hp": 50,
-        "mp": 112,
-        "exp": 463,
-        "gp": 5163,
+        "mp": 102,
+        "exp": 975,
+        "gp": 5375,
         "lvl": 44,
         "class": "rogue",
         "points": 0,
@@ -12279,7 +12326,7 @@
       "inbox": {
         "optOut": false
       },
-      "loginIncentives": 285,
+      "loginIncentives": 290,
       "id": "9fc588e4-cfaf-4e16-9ce0-2ff8a13d78f8"
     },
     {
@@ -12290,8 +12337,8 @@
         },
         "timestamps": {
           "created": "2019-07-24T08:31:00.973Z",
-          "loggedin": "2026-12-12T10:16:36.595Z",
-          "updated": "2026-12-12T10:24:23.897Z"
+          "loggedin": "2026-12-18T20:52:42.279Z",
+          "updated": "2026-12-18T20:53:02.120Z"
         }
       },
       "achievements": {
@@ -12365,9 +12412,9 @@
           "rock": 2,
           "turtle": 4,
           "mayhemMistiflying3": 3,
-          "sheep": 2,
+          "sheep": 3,
           "dilatoryDistress2": 2,
-          "spider": 3,
+          "spider": 4,
           "ghost_stag": 4,
           "falcon": 4,
           "peacock": 5,
@@ -12396,7 +12443,7 @@
           "hippo": 3,
           "beetle": 4,
           "rat": 3,
-          "axolotl": 1,
+          "axolotl": 2,
           "octopus": 2,
           "lostMasterclasser3": 5,
           "stoikalmCalamity1": 2,
@@ -12468,7 +12515,7 @@
         "rebirths": 1,
         "polarPro": true,
         "plantParent": true,
-        "questCount": 6
+        "questCount": 9
       },
       "backer": {},
       "contributor": {},
@@ -12489,14 +12536,14 @@
             "body": "body_special_aetherAmulet"
           },
           "costume": {
-            "armor": "armor_mystery_202103",
-            "head": "head_mystery_202103",
-            "shield": "shield_base_0",
-            "weapon": "weapon_mystery_202104",
-            "headAccessory": "headAccessory_mystery_202203",
-            "back": "back_mystery_202203",
-            "body": "body_base_0",
-            "eyewear": "eyewear_base_0"
+            "weapon": "weapon_special_winter2027Rogue",
+            "armor": "armor_special_winter2027Rogue",
+            "head": "head_special_winter2027Rogue",
+            "shield": "shield_special_winter2027Rogue",
+            "back": "back_base_0",
+            "headAccessory": "headAccessory_base_0",
+            "eyewear": "eyewear_base_0",
+            "body": "body_base_0"
           },
           "owned": {
             "headAccessory_special_blackHeadband": true,
@@ -12979,7 +13026,11 @@
             "armor_special_fall2026Rogue": true,
             "weapon_special_fall2026Rogue": true,
             "head_special_fall2026Rogue": true,
-            "shield_special_fall2026Rogue": true
+            "shield_special_fall2026Rogue": true,
+            "weapon_special_winter2027Rogue": true,
+            "armor_special_winter2027Rogue": true,
+            "head_special_winter2027Rogue": true,
+            "shield_special_winter2027Rogue": true
           }
         },
         "special": {
@@ -13005,8 +13056,8 @@
           "goodluckReceived": []
         },
         "lastDrop": {
-          "count": 0,
-          "date": "2026-12-11T06:38:22.091Z"
+          "count": 4,
+          "date": "2026-12-18T20:53:02.126Z"
         },
         "pets": {
           "Dragon-RoyalPurple": 5,
@@ -13168,18 +13219,18 @@
           "Gryphon-CottonCandyBlue": 5,
           "Gryphon-Base": 5,
           "TRex-Base": 5,
-          "TRex-Golden": 5,
+          "TRex-Golden": 10,
           "TRex-Shade": 10,
           "Unicorn-Base": 15,
           "Unicorn-CottonCandyPink": 20,
           "Unicorn-Golden": 45,
-          "Wolf-BlackPearl": 30,
+          "Wolf-BlackPearl": 45,
           "Hedgehog-Base": 5,
           "Hedgehog-White": 5,
           "Hedgehog-Red": 5,
-          "Owl-Desert": -1,
+          "Owl-Desert": 5,
           "Owl-Shade": 25,
-          "Owl-Zombie": 20,
+          "Owl-Zombie": 30,
           "Sabretooth-Golden": 5,
           "Sabretooth-Zombie": 5,
           "Sabretooth-Shade": 5,
@@ -13257,7 +13308,7 @@
           "Frog-CottonCandyBlue": 5,
           "Frog-CottonCandyPink": 5,
           "Parrot-Desert": 5,
-          "Parrot-Red": 40,
+          "Parrot-Red": -1,
           "GuineaPig-Skeleton": 5,
           "GuineaPig-Golden": 5,
           "GuineaPig-White": 5,
@@ -13344,8 +13395,8 @@
           "Gryphon-Shade": 5,
           "Squirrel-Base": 5,
           "Squirrel-Desert": 5,
-          "Rooster-Base": 45,
-          "Owl-Base": 5,
+          "Rooster-Base": 5,
+          "Owl-Base": 10,
           "Alligator-Base": -1,
           "Squirrel-White": 5,
           "Slime-Base": 15,
@@ -13360,7 +13411,7 @@
           "Owl-White": 5,
           "Sheep-Desert": 5,
           "Sheep-White": 5,
-          "Penguin-Desert": 10,
+          "Penguin-Desert": 20,
           "Robot-Desert": 5,
           "Sheep-Skeleton": 5,
           "Robot-White": 5,
@@ -13370,7 +13421,7 @@
           "Snail-Desert": 5,
           "Snail-White": 5,
           "Snail-Skeleton": 5,
-          "Penguin-White": 45,
+          "Penguin-White": 5,
           "Seahorse-Desert": 5,
           "Snake-Skeleton": 5,
           "Seahorse-White": 5,
@@ -13382,9 +13433,9 @@
           "Triceratops-Desert": 5,
           "Spider-White": -1,
           "Spider-Skeleton": 5,
-          "Spider-Shade": 15,
-          "Spider-Zombie": -1,
-          "Spider-CottonCandyPink": 10,
+          "Spider-Shade": 25,
+          "Spider-Zombie": 5,
+          "Spider-CottonCandyPink": 15,
           "BearCub-Moonglow": 5,
           "BearCub-Thunderstorm": 10,
           "Cactus-Moonglow": 5,
@@ -13406,7 +13457,7 @@
           "Nudibranch-Base": 5,
           "Nudibranch-CottonCandyPink": 15,
           "Nudibranch-Desert": 5,
-          "Parrot-CottonCandyBlue": 45,
+          "Parrot-CottonCandyBlue": -1,
           "Parrot-Shade": -1,
           "Parrot-Skeleton": -1,
           "Peacock-Zombie": 5,
@@ -13529,24 +13580,24 @@
           "Pterodactyl-CottonCandyBlue": 5,
           "Rat-CottonCandyBlue": 5,
           "Robot-CottonCandyBlue": 5,
-          "Rooster-CottonCandyBlue": 10,
+          "Rooster-CottonCandyBlue": 20,
           "Octopus-CottonCandyPink": -1,
           "Penguin-CottonCandyPink": 35,
           "Pterodactyl-CottonCandyPink": 5,
           "Rat-CottonCandyPink": 5,
-          "Rooster-CottonCandyPink": 30,
+          "Rooster-CottonCandyPink": 45,
           "Horse-Golden": 5,
           "Peacock-Golden": 5,
-          "Penguin-Golden": 30,
+          "Penguin-Golden": 5,
           "Pterodactyl-Golden": 5,
           "Rat-Golden": -1,
           "Penguin-Red": 5,
           "Robot-Red": 5,
-          "Rooster-Red": 10,
+          "Rooster-Red": 20,
           "Sabretooth-Red": 5,
           "Treeling-Red": 10,
           "Penguin-Shade": 5,
-          "Rooster-Shade": 30,
+          "Rooster-Shade": -1,
           "Treeling-Shade": 10,
           "Horse-White": 5,
           "Horse-Zombie": -1,
@@ -13750,7 +13801,7 @@
           "Snail-Shade": 5,
           "Snail-Zombie": 5,
           "Deer-Base": -1,
-          "Rooster-Skeleton": 20,
+          "Rooster-Skeleton": 30,
           "Snail-CottonCandyBlue": 5,
           "Butterfly-Skeleton": -1,
           "Butterfly-Golden": -1,
@@ -13801,7 +13852,7 @@
           "Deer-White": -1,
           "Deer-Desert": -1,
           "Deer-Red": -1,
-          "TRex-White": 5,
+          "TRex-White": 10,
           "TRex-Desert": 5,
           "TRex-Skeleton": 5,
           "Cuttlefish-White": 5,
@@ -13865,10 +13916,10 @@
           "FlyingPig-Windup": 5,
           "TigerCub-Windup": 5,
           "JackOLantern-Glow": 5,
-          "Spider-Base": 35,
-          "Spider-CottonCandyBlue": 10,
+          "Spider-Base": 40,
+          "Spider-CottonCandyBlue": 15,
           "Frog-Golden": 5,
-          "Spider-Golden": -1,
+          "Spider-Golden": 5,
           "Penguin-Skeleton": 5,
           "Pterodactyl-Desert": 5,
           "Pterodactyl-White": 5,
@@ -13959,18 +14010,19 @@
           "Cactus-Dessert": 5,
           "Cactus-VirtualPet": 5,
           "Wolf-Veteran": 5,
-          "Tiger-Veteran": 5
+          "Tiger-Veteran": 5,
+          "Spider-Red": 5
         },
         "eggs": {
-          "Wolf": 118,
+          "Wolf": 119,
           "Dragon": 142,
           "Fox": 123,
           "TigerCub": 124,
-          "Cactus": 127,
+          "Cactus": 129,
           "PandaCub": 106,
-          "FlyingPig": 112,
+          "FlyingPig": 113,
           "BearCub": 126,
-          "LionCub": 109,
+          "LionCub": 110,
           "Seahorse": 0,
           "Snail": 4,
           "Egg": 40,
@@ -13989,7 +14041,7 @@
           "Gryphon": 4,
           "Unicorn": 11,
           "Hedgehog": 4,
-          "Owl": 3,
+          "Owl": 2,
           "SeaSerpent": 5,
           "Whale": 7,
           "Snake": 0,
@@ -14002,7 +14054,7 @@
           "Slime": 1,
           "Rock": 0,
           "Turtle": 2,
-          "Sheep": 0,
+          "Sheep": 3,
           "Spider": 0,
           "Deer": 0,
           "Falcon": 0,
@@ -14010,32 +14062,32 @@
           "Squirrel": 2,
           "Nudibranch": 7,
           "Armadillo": 0,
-          "Rooster": 1,
+          "Rooster": 0,
           "Kangaroo": 6,
           "Triceratops": 0,
           "Robot": 0,
-          "Penguin": 2,
+          "Penguin": 0,
           "Alligator": 0,
           "Badger": 0,
           "Hippo": 0,
           "Beetle": 0,
           "Rat": 0,
-          "Axolotl": 0,
+          "Axolotl": 3,
           "Octopus": 0,
           "Cuttlefish": 0
         },
         "hatchingPotions": {
           "RoyalPurple": 5,
-          "Red": 90,
+          "Red": 89,
           "Zombie": 70,
-          "White": 144,
+          "White": 143,
           "CottonCandyPink": 51,
           "Base": 168,
           "CottonCandyBlue": 36,
-          "Skeleton": 102,
+          "Skeleton": 103,
           "Shade": 103,
-          "Golden": 50,
-          "Desert": 153,
+          "Golden": 48,
+          "Desert": 152,
           "Cupid": 0,
           "RoseQuartz": 0,
           "BlackPearl": 0,
@@ -14091,16 +14143,16 @@
           "Cake_Skeleton": 0,
           "Cake_White": 0,
           "Cake_Zombie": 0,
-          "Honey": 1,
-          "Chocolate": 5,
-          "Meat": 2,
-          "CottonCandyPink": 2,
-          "Potatoe": 0,
-          "RottenMeat": 1,
-          "CottonCandyBlue": 2,
-          "Fish": 2,
-          "Milk": 1,
-          "Strawberry": 3,
+          "Honey": 0,
+          "Chocolate": 0,
+          "Meat": 0,
+          "CottonCandyPink": 0,
+          "Potatoe": 1,
+          "RottenMeat": 0,
+          "CottonCandyBlue": 0,
+          "Fish": 1,
+          "Milk": 0,
+          "Strawberry": 2,
           "Saddle": 0,
           "Candy_Base": 0,
           "Candy_CottonCandyBlue": 0,
@@ -14112,16 +14164,16 @@
           "Candy_Skeleton": 0,
           "Candy_White": 0,
           "Candy_Zombie": 0,
-          "Pie_Base": 1,
-          "Pie_CottonCandyBlue": 2,
-          "Pie_CottonCandyPink": 2,
-          "Pie_Desert": 2,
-          "Pie_Golden": 4,
-          "Pie_Red": 1,
-          "Pie_Shade": 1,
-          "Pie_Skeleton": 2,
-          "Pie_White": 1,
-          "Pie_Zombie": 2
+          "Pie_Base": 0,
+          "Pie_CottonCandyBlue": 0,
+          "Pie_CottonCandyPink": 0,
+          "Pie_Desert": 0,
+          "Pie_Golden": 0,
+          "Pie_Red": 0,
+          "Pie_Shade": 0,
+          "Pie_Skeleton": 0,
+          "Pie_White": 0,
+          "Pie_Zombie": 0
         },
         "mounts": {
           "Orca-Base": true,
@@ -14406,7 +14458,13 @@
           "Owl-Golden": true,
           "Spider-Zombie": true,
           "Parrot-Skeleton": true,
-          "Owl-Desert": true
+          "Owl-Desert": true,
+          "Parrot-Red": true,
+          "Parrot-CottonCandyBlue": true,
+          "Rooster-Base": true,
+          "Rooster-Shade": true,
+          "Penguin-White": true,
+          "Penguin-Golden": true
         },
         "quests": {
           "dustbunnies": 0,
@@ -14457,16 +14515,16 @@
           "sheep": 1
         },
         "currentMount": "",
-        "currentPet": "Tiger-Veteran"
+        "currentPet": ""
       },
       "party": {
         "quest": {
-          "key": "spider",
+          "key": null,
           "progress": {
-            "up": 0,
+            "up": 14,
             "down": 0,
             "collect": {},
-            "collectedItems": 0
+            "collectedItems": 2
           },
           "completed": null,
           "RSVPNeeded": false
@@ -14490,7 +14548,7 @@
           "mirrorGroupTasks": [],
           "activeFilter": {
             "habit": "all",
-            "daily": "all",
+            "daily": "due",
             "todo": "remaining",
             "reward": "all"
           }
@@ -14501,15 +14559,15 @@
         "chair": "none",
         "sleep": false,
         "disableClasses": false,
-        "background": "bioluminescent_waves",
+        "background": "spring_thaw",
         "costume": true
       },
       "stats": {
         "buffs": {
-          "str": 0,
-          "int": 0,
-          "per": 47,
-          "con": 72,
+          "str": 35,
+          "int": 13,
+          "per": 121,
+          "con": 150,
           "stealth": 0,
           "streaks": false,
           "seafoam": false,
@@ -14518,30 +14576,30 @@
           "spookySparkles": false
         },
         "training": {
-          "int": -1,
-          "per": -0.9747,
-          "str": 11.326648560126632,
-          "con": 0.9747
+          "int": 0,
+          "per": 0,
+          "str": 6.395953339099465,
+          "con": 0
         },
         "hp": 50,
-        "mp": 162,
-        "exp": 1392,
-        "gp": 694,
-        "lvl": 82,
+        "mp": 178,
+        "exp": 223,
+        "gp": 412,
+        "lvl": 83,
         "class": "rogue",
         "points": 0,
-        "str": 57,
+        "str": 58,
         "con": 15,
         "int": 0,
         "per": 10,
-        "toNextLevel": 2640,
+        "toNextLevel": 2690,
         "maxHealth": 50,
-        "maxMP": 162
+        "maxMP": 188
       },
       "inbox": {
         "optOut": false
       },
-      "loginIncentives": 892,
+      "loginIncentives": 897,
       "profile": {
         "name": "Adleia"
       },
@@ -14878,10 +14936,10 @@
       },
       "stats": {
         "buffs": {
-          "str": 9,
-          "int": 65,
-          "per": 601,
-          "con": 953,
+          "str": 44,
+          "int": 143,
+          "per": 867,
+          "con": 2138,
           "stealth": 0,
           "streaks": false,
           "seafoam": false,
@@ -14908,7 +14966,7 @@
         "per": 9,
         "toNextLevel": 740,
         "maxHealth": 50,
-        "maxMP": 378
+        "maxMP": 534
       },
       "inbox": {
         "optOut": false
@@ -14924,8 +14982,8 @@
         },
         "timestamps": {
           "created": "2024-06-07T09:55:05.445Z",
-          "loggedin": "2026-12-11T11:03:02.021Z",
-          "updated": "2026-12-11T11:04:44.791Z"
+          "loggedin": "2026-12-19T12:45:15.963Z",
+          "updated": "2026-12-19T12:45:15.963Z"
         }
       },
       "achievements": {
@@ -14937,7 +14995,7 @@
         },
         "streak": 38,
         "challenges": [],
-        "perfect": 451,
+        "perfect": 455,
         "quests": {
           "basilist": 8,
           "moon1": 3,
@@ -14996,12 +15054,12 @@
           "butterfly": 2,
           "blackPearl": 2,
           "harpy": 1,
-          "axolotl": 1,
+          "axolotl": 2,
           "owl": 3,
           "falcon": 1,
           "crab": 2,
           "fluorite": 3,
-          "spider": 2,
+          "spider": 3,
           "octopus": 3,
           "frog": 1,
           "rat": 1,
@@ -15038,7 +15096,8 @@
           "squirrel": 1,
           "horse": 1,
           "dog": 1,
-          "penguin": 1
+          "penguin": 1,
+          "sheep": 1
         },
         "createdTask": true,
         "completedTask": true,
@@ -15061,7 +15120,7 @@
         "bugBonanza": true,
         "freshwaterFriends": true,
         "seafoam": 1,
-        "questCount": 10,
+        "questCount": 13,
         "shinySeed": 1
       },
       "backer": {},
@@ -15251,7 +15310,7 @@
         },
         "lastDrop": {
           "count": 0,
-          "date": "2026-12-10T22:19:31.072Z"
+          "date": "2026-12-19T12:45:15.732Z"
         },
         "currentPet": "",
         "currentMount": "Wolf-Shade",
@@ -15280,10 +15339,10 @@
           "Wolf": 50,
           "Cactus": 47,
           "Dragon": 62,
-          "BearCub": 58,
+          "BearCub": 59,
           "FlyingPig": 47,
           "LionCub": 50,
-          "TigerCub": 50,
+          "TigerCub": 51,
           "Fox": 50,
           "Otter": 6,
           "Ferret": 3,
@@ -15302,11 +15361,11 @@
           "Pterodactyl": 6,
           "Butterfly": 6,
           "Parrot": 3,
-          "Axolotl": 3,
+          "Axolotl": 6,
           "Owl": 9,
           "Falcon": 3,
           "Crab": 6,
-          "Spider": 6,
+          "Spider": 9,
           "Octopus": 8,
           "Frog": 3,
           "Rat": 2,
@@ -15335,17 +15394,18 @@
           "Squirrel": 3,
           "Horse": 3,
           "Dog": 3,
-          "Penguin": 3
+          "Penguin": 3,
+          "Sheep": 3
         },
         "hatchingPotions": {
           "Skeleton": 41,
-          "White": 53,
-          "Golden": 48,
+          "White": 54,
+          "Golden": 49,
           "Base": 55,
-          "Desert": 49,
+          "Desert": 50,
           "RoyalPurple": 18,
           "Shade": 38,
-          "Zombie": 35,
+          "Zombie": 36,
           "CottonCandyBlue": 29,
           "Red": 37,
           "CottonCandyPink": 27,
@@ -15371,10 +15431,10 @@
           "Meat": 55,
           "CottonCandyPink": 58,
           "Potatoe": 66,
-          "Fish": 67,
-          "Milk": 60,
+          "Fish": 69,
+          "Milk": 61,
           "RottenMeat": 40,
-          "Strawberry": 59,
+          "Strawberry": 60,
           "Saddle": 8,
           "Cake_Base": 5,
           "Cake_CottonCandyBlue": 6,
@@ -15452,7 +15512,7 @@
         "order": "level",
         "orderAscending": "ascending",
         "quest": {
-          "key": "spider",
+          "key": "dolphin",
           "progress": {
             "up": 0,
             "down": 0,
@@ -15500,14 +15560,10 @@
         "buffs": {
           "str": 50,
           "int": 50,
-          "per": 169,
-          "con": 336,
+          "per": 50,
+          "con": 50,
           "stealth": 0,
-          "streaks": false,
-          "seafoam": false,
-          "shinySeed": false,
-          "snowball": false,
-          "spookySparkles": false
+          "streaks": false
         },
         "training": {
           "int": 0,
@@ -15516,24 +15572,24 @@
           "con": 0
         },
         "hp": 50,
-        "mp": 522,
-        "exp": 4560,
-        "gp": 20566,
-        "lvl": 118,
+        "mp": 484,
+        "exp": 1422,
+        "gp": 20779,
+        "lvl": 119,
         "class": "wizard",
         "points": 0,
         "str": 10,
         "con": 20,
         "int": 60,
         "per": 10,
-        "toNextLevel": 4800,
+        "toNextLevel": 4870,
         "maxHealth": 50,
         "maxMP": 522
       },
       "inbox": {
         "optOut": false
       },
-      "loginIncentives": 709,
+      "loginIncentives": 714,
       "id": "b2107b32-cd34-4a2b-9ff8-f3cc78f1bc4c"
     },
     {
@@ -16233,7 +16289,7 @@
       },
       "stats": {
         "hp": 50,
-        "mp": 276,
+        "mp": 372,
         "exp": 195,
         "gp": 5790,
         "lvl": 94,
@@ -16244,10 +16300,10 @@
         "int": 8,
         "per": 40,
         "buffs": {
-          "str": 0,
-          "int": 13,
-          "per": 119,
-          "con": 286,
+          "str": 35,
+          "int": 91,
+          "per": 385,
+          "con": 1471,
           "stealth": 0,
           "streaks": false,
           "seafoam": false,
@@ -16263,7 +16319,7 @@
         },
         "toNextLevel": 3290,
         "maxHealth": 50,
-        "maxMP": 286
+        "maxMP": 442
       },
       "inbox": {
         "optOut": false
@@ -16279,8 +16335,8 @@
         },
         "timestamps": {
           "created": "2025-02-09T08:39:14.118Z",
-          "loggedin": "2026-12-11T23:53:51.484Z",
-          "updated": "2026-12-11T23:53:58.800Z"
+          "loggedin": "2026-12-18T17:50:15.460Z",
+          "updated": "2026-12-18T17:50:35.926Z"
         }
       },
       "achievements": {
@@ -16292,7 +16348,7 @@
         },
         "streak": 219,
         "challenges": [],
-        "perfect": 519,
+        "perfect": 525,
         "quests": {
           "dustbunnies": 3,
           "basilist": 4,
@@ -16342,12 +16398,12 @@
           "seaserpent": 1,
           "pterodactyl": 1,
           "butterfly": 2,
-          "axolotl": 1,
+          "axolotl": 2,
           "owl": 2,
           "vice3": 2,
           "falcon": 1,
           "crab": 1,
-          "spider": 1,
+          "spider": 2,
           "octopus": 2,
           "frog": 1,
           "onyx": 1,
@@ -16379,7 +16435,8 @@
           "horse": 2,
           "atom3": 1,
           "rock": 1,
-          "amber": 1
+          "amber": 1,
+          "sheep": 1
         },
         "completedTask": true,
         "createdTask": true,
@@ -16401,7 +16458,7 @@
         "seafoam": 1,
         "bareNecessities": true,
         "royallyLoyal": true,
-        "questCount": 10
+        "questCount": 13
       },
       "backer": {},
       "contributor": {},
@@ -17069,8 +17126,8 @@
           "goodluckReceived": []
         },
         "lastDrop": {
-          "count": 5,
-          "date": "2026-12-11T23:53:58.807Z"
+          "count": 4,
+          "date": "2026-12-18T17:50:35.933Z"
         },
         "currentPet": "Alligator-Base",
         "currentMount": "",
@@ -17119,14 +17176,14 @@
         },
         "eggs": {
           "Cactus": 122,
-          "TigerCub": 150,
+          "TigerCub": 151,
           "PandaCub": 127,
           "LionCub": 147,
-          "Wolf": 133,
-          "Dragon": 140,
+          "Wolf": 134,
+          "Dragon": 141,
           "Fox": 148,
-          "FlyingPig": 127,
-          "BearCub": 129,
+          "FlyingPig": 128,
+          "BearCub": 130,
           "Cat": 2,
           "Otter": 5,
           "Ferret": 2,
@@ -17144,11 +17201,11 @@
           "SeaSerpent": 3,
           "Pterodactyl": 2,
           "Butterfly": 6,
-          "Axolotl": 3,
+          "Axolotl": 6,
           "Owl": 6,
           "Falcon": 3,
           "Crab": 2,
-          "Spider": 3,
+          "Spider": 6,
           "Octopus": 6,
           "Frog": 3,
           "Sabretooth": 3,
@@ -17169,19 +17226,20 @@
           "Armadillo": 3,
           "Monkey": 3,
           "Horse": 6,
-          "Rock": 3
+          "Rock": 3,
+          "Sheep": 3
         },
         "hatchingPotions": {
           "Base": 142,
-          "Zombie": 101,
-          "Shade": 123,
+          "Zombie": 102,
+          "Shade": 124,
           "Desert": 146,
           "RoyalPurple": 16,
           "CottonCandyPink": 70,
-          "White": 135,
+          "White": 136,
           "CottonCandyBlue": 86,
           "Red": 105,
-          "Golden": 96,
+          "Golden": 97,
           "Skeleton": 108,
           "Windup": 5,
           "SolarSystem": 4,
@@ -17199,12 +17257,12 @@
         },
         "food": {
           "Milk": 160,
-          "RottenMeat": 159,
+          "RottenMeat": 160,
           "CottonCandyPink": 149,
-          "Potatoe": 161,
-          "Chocolate": 183,
-          "Meat": 111,
-          "Honey": 160,
+          "Potatoe": 162,
+          "Chocolate": 184,
+          "Meat": 112,
+          "Honey": 161,
           "Fish": 142,
           "Strawberry": 161,
           "CottonCandyBlue": 148,
@@ -17285,12 +17343,12 @@
         "order": "level",
         "orderAscending": "ascending",
         "quest": {
-          "key": "spider",
+          "key": "dolphin",
           "progress": {
-            "up": 14,
+            "up": 12,
             "down": 0,
             "collect": {},
-            "collectedItems": 3
+            "collectedItems": 4
           },
           "completed": null,
           "RSVPNeeded": false
@@ -17331,9 +17389,9 @@
       },
       "stats": {
         "buffs": {
-          "str": 50,
-          "int": 50,
-          "per": 169,
+          "str": 85,
+          "int": 63,
+          "per": 171,
           "con": 200,
           "stealth": 0,
           "streaks": false,
@@ -17349,9 +17407,9 @@
           "con": 0
         },
         "hp": 50,
-        "mp": 314,
-        "exp": 336,
-        "gp": 6807,
+        "mp": 330,
+        "exp": 1760,
+        "gp": 7080,
         "lvl": 128,
         "class": "warrior",
         "points": 0,
@@ -17361,12 +17419,12 @@
         "per": 27,
         "toNextLevel": 5520,
         "maxHealth": 50,
-        "maxMP": 314
+        "maxMP": 340
       },
       "inbox": {
         "optOut": false
       },
-      "loginIncentives": 540,
+      "loginIncentives": 546,
       "id": "b8159701-ae32-4165-b60c-5540cce192c4"
     },
     {
@@ -17377,8 +17435,8 @@
         },
         "timestamps": {
           "created": "2025-07-04T21:44:35.231Z",
-          "loggedin": "2026-11-30T06:01:22.268Z",
-          "updated": "2026-11-30T18:44:31.962Z"
+          "loggedin": "2026-12-15T05:19:38.133Z",
+          "updated": "2026-12-15T05:20:10.520Z"
         }
       },
       "achievements": {
@@ -17410,7 +17468,7 @@
           "butterfly": 2,
           "windup": 1,
           "harpy": 1,
-          "axolotl": 1,
+          "axolotl": 2,
           "atom1": 1,
           "vice3": 1,
           "falcon": 1,
@@ -17458,7 +17516,7 @@
         "habitBirthdays": 1,
         "bareNecessities": true,
         "seafoam": 1,
-        "questCount": 5
+        "questCount": 6
       },
       "backer": {},
       "contributor": {},
@@ -17626,7 +17684,7 @@
           "Pterodactyl": 6,
           "Butterfly": 5,
           "Parrot": 3,
-          "Axolotl": 3,
+          "Axolotl": 6,
           "Fox": 7,
           "Falcon": 3,
           "Crab": 3,
@@ -17783,10 +17841,10 @@
       },
       "stats": {
         "buffs": {
-          "str": 73,
-          "int": 94,
-          "per": 940,
-          "con": 2463,
+          "str": 35,
+          "int": 52,
+          "per": 194,
+          "con": 876,
           "stealth": 0,
           "streaks": false,
           "seafoam": false,
@@ -17801,9 +17859,9 @@
           "con": 0
         },
         "hp": 50,
-        "mp": 236,
-        "exp": 376,
-        "gp": 4829,
+        "mp": 332,
+        "exp": 651,
+        "gp": 4866,
         "lvl": 58,
         "class": "rogue",
         "points": 0,
@@ -17813,12 +17871,12 @@
         "per": 25,
         "toNextLevel": 1560,
         "maxHealth": 50,
-        "maxMP": 344
+        "maxMP": 260
       },
       "inbox": {
         "optOut": false
       },
-      "loginIncentives": 285,
+      "loginIncentives": 286,
       "id": "c30d1d51-a6e0-4c53-a3b4-5947c0cdccb9"
     },
     {
@@ -17829,8 +17887,8 @@
         },
         "timestamps": {
           "created": "2025-03-05T19:23:32.206Z",
-          "loggedin": "2026-12-11T04:47:25.890Z",
-          "updated": "2026-12-11T04:47:25.890Z"
+          "loggedin": "2026-12-18T20:55:43.328Z",
+          "updated": "2026-12-18T20:55:43.328Z"
         }
       },
       "achievements": {
@@ -18735,10 +18793,10 @@
       },
       "stats": {
         "buffs": {
-          "str": 0,
+          "str": 35,
           "int": 13,
-          "per": 119,
-          "con": 286,
+          "per": 121,
+          "con": 150,
           "stealth": 0,
           "streaks": false,
           "seafoam": false,
@@ -18770,7 +18828,7 @@
       "inbox": {
         "optOut": false
       },
-      "loginIncentives": 567,
+      "loginIncentives": 569,
       "id": "c7d2bb98-76f1-4562-9ba4-3fc101fa4f6b"
     },
     {
@@ -18781,8 +18839,8 @@
         },
         "timestamps": {
           "created": "2019-03-17T06:50:12.998Z",
-          "loggedin": "2026-12-11T17:43:01.192Z",
-          "updated": "2026-12-11T17:43:11.346Z"
+          "loggedin": "2026-12-18T08:49:35.046Z",
+          "updated": "2026-12-18T21:49:29.568Z"
         }
       },
       "achievements": {
@@ -18793,7 +18851,7 @@
           "warrior": false
         },
         "challenges": [],
-        "perfect": 543,
+        "perfect": 547,
         "quests": {
           "mayhemMistiflying2": 2,
           "basilist": 6,
@@ -18849,7 +18907,7 @@
           "falcon": 1,
           "crab": 2,
           "fluorite": 3,
-          "spider": 2,
+          "spider": 3,
           "octopus": 3,
           "frog": 1,
           "rat": 1,
@@ -18894,7 +18952,7 @@
           "squirrel": 1,
           "owl": 2,
           "dog": 1,
-          "sheep": 1,
+          "sheep": 2,
           "penguin": 1,
           "badger": 1,
           "kangaroo": 1,
@@ -18902,7 +18960,7 @@
           "amber": 1
         },
         "joinedGuild": true,
-        "streak": 95,
+        "streak": 97,
         "habitBirthdays": 5,
         "habiticaDays": 6,
         "completedTask": true,
@@ -18921,7 +18979,7 @@
         "freshwaterFriends": true,
         "seafoam": 1,
         "royallyLoyal": true,
-        "questCount": 19
+        "questCount": 21
       },
       "backer": {},
       "contributor": {},
@@ -19156,12 +19214,18 @@
             "armor_armoire_dragonKnightsArmor": true,
             "armor_special_turkeyArmorGilded": true,
             "back_special_turkeyTailGilded": true,
-            "head_special_turkeyHelmGilded": true
+            "head_special_turkeyHelmGilded": true,
+            "head_special_winter2027Mage": true,
+            "armor_special_winter2027Mage": true,
+            "weapon_special_winter2027Mage": true,
+            "weapon_special_winter2023Mage": true,
+            "armor_special_winter2023Mage": true,
+            "head_special_winter2023Mage": true
           },
           "equipped": {
-            "weapon": "weapon_special_fall2026Mage",
-            "armor": "armor_special_fall2026Mage",
-            "head": "head_special_fall2026Mage",
+            "weapon": "weapon_special_winter2027Mage",
+            "armor": "armor_special_winter2027Mage",
+            "head": "head_special_winter2027Mage",
             "shield": "shield_base_0",
             "back": "back_special_aetherCloak",
             "headAccessory": "headAccessory_special_blueHeadband",
@@ -19274,11 +19338,11 @@
           "JackOLantern-Glow": 5
         },
         "eggs": {
-          "Wolf": 36,
-          "BearCub": 39,
+          "Wolf": 37,
+          "BearCub": 41,
           "PandaCub": 46,
-          "Fox": 38,
-          "TigerCub": 55,
+          "Fox": 40,
+          "TigerCub": 56,
           "FlyingPig": 51,
           "LionCub": 52,
           "Dragon": 45,
@@ -19302,7 +19366,7 @@
           "Axolotl": 3,
           "Falcon": 3,
           "Crab": 6,
-          "Spider": 6,
+          "Spider": 9,
           "Octopus": 9,
           "Frog": 3,
           "Rat": 3,
@@ -19334,7 +19398,7 @@
           "Squirrel": 3,
           "Owl": 6,
           "Dog": 3,
-          "Sheep": 3,
+          "Sheep": 6,
           "Penguin": 3,
           "Badger": 3,
           "Kangaroo": 3,
@@ -19342,14 +19406,14 @@
         },
         "hatchingPotions": {
           "RoyalPurple": 9,
-          "Base": 58,
+          "Base": 59,
           "Desert": 57,
           "CottonCandyPink": 39,
           "CottonCandyBlue": 28,
           "Skeleton": 48,
-          "Red": 41,
+          "Red": 43,
           "Shade": 42,
-          "Zombie": 39,
+          "Zombie": 40,
           "White": 50,
           "SolarSystem": 7,
           "Fungi": 3,
@@ -19369,15 +19433,15 @@
           "Amber": 3
         },
         "food": {
-          "Chocolate": 45,
+          "Chocolate": 46,
           "CottonCandyPink": 48,
-          "Meat": 39,
+          "Meat": 40,
           "RottenMeat": 81,
           "Milk": 47,
           "Strawberry": 47,
           "CottonCandyBlue": 62,
           "Potatoe": 38,
-          "Fish": 55,
+          "Fish": 56,
           "Honey": 61,
           "Cake_Skeleton": 3,
           "Cake_Base": 2,
@@ -19465,20 +19529,20 @@
           "moonstone1": 1
         },
         "lastDrop": {
-          "count": 1,
-          "date": "2026-12-11T17:43:03.721Z"
+          "count": 3,
+          "date": "2026-12-18T21:46:37.955Z"
         },
         "currentPet": "TigerCub-Onyx",
         "currentMount": ""
       },
       "party": {
         "quest": {
-          "key": "spider",
+          "key": "dolphin",
           "progress": {
-            "up": 2,
+            "up": 3,
             "down": 0,
             "collect": {},
-            "collectedItems": 0
+            "collectedItems": 2
           },
           "completed": null,
           "RSVPNeeded": false
@@ -19521,10 +19585,10 @@
       },
       "stats": {
         "buffs": {
-          "str": 49,
-          "int": 49,
-          "per": 168,
-          "con": 335,
+          "str": 84,
+          "int": 62,
+          "per": 170,
+          "con": 199,
           "stealth": 0,
           "streaks": false,
           "seafoam": false,
@@ -19539,24 +19603,24 @@
           "con": 0
         },
         "hp": 50,
-        "mp": 422,
-        "exp": 3406,
-        "gp": 8255,
-        "lvl": 97,
+        "mp": 426,
+        "exp": 706,
+        "gp": 8154,
+        "lvl": 98,
         "class": "wizard",
         "points": 0,
         "str": 14,
         "con": 14,
-        "int": 41,
+        "int": 42,
         "per": 28,
-        "toNextLevel": 3460,
+        "toNextLevel": 3520,
         "maxHealth": 50,
-        "maxMP": 422
+        "maxMP": 452
       },
       "inbox": {
         "optOut": false
       },
-      "loginIncentives": 593,
+      "loginIncentives": 597,
       "id": "cdfffcdf-a4e5-4caa-b600-2b0339a4e3eb"
     },
     {
@@ -19567,8 +19631,8 @@
         },
         "timestamps": {
           "created": "2026-07-01T23:55:19.129Z",
-          "loggedin": "2026-12-12T09:20:01.758Z",
-          "updated": "2026-12-12T18:30:25.026Z"
+          "loggedin": "2026-12-18T20:51:33.533Z",
+          "updated": "2026-12-18T22:12:09.664Z"
         }
       },
       "achievements": {
@@ -19578,9 +19642,9 @@
           "rogue": false,
           "warrior": true
         },
-        "streak": 43,
+        "streak": 44,
         "challenges": [],
-        "perfect": 85,
+        "perfect": 90,
         "quests": {
           "unicorn": 1,
           "dustbunnies": 1,
@@ -19611,7 +19675,7 @@
           "atom2": 1,
           "dog": 1,
           "atom3": 1,
-          "sheep": 1,
+          "sheep": 2,
           "moonstone2": 1,
           "rock": 1,
           "turtle": 1,
@@ -19621,7 +19685,9 @@
           "kangaroo": 1,
           "hedgehog": 1,
           "amber": 1,
-          "evilsanta": 1
+          "evilsanta": 1,
+          "spider": 1,
+          "axolotl": 1
         },
         "completedTask": true,
         "createdTask": true,
@@ -19640,7 +19706,7 @@
         "shadyCustomer": true,
         "primedForPainting": true,
         "tickledPink": true,
-        "questCount": 20,
+        "questCount": 23,
         "spookySparkles": 1,
         "monsterMagus": true,
         "beastMaster": true,
@@ -19665,10 +19731,10 @@
             "body": "body_armoire_karateGreenBelt"
           },
           "costume": {
-            "weapon": "weapon_special_lunarScythe",
+            "weapon": "weapon_special_winter2027Warrior",
             "armor": "armor_mystery_202611",
             "head": "head_mystery_202611",
-            "shield": "shield_base_0",
+            "shield": "shield_mystery_202612",
             "back": "back_special_foxTail",
             "headAccessory": "headAccessory_special_foxEars",
             "body": "body_armoire_karateBlackBelt"
@@ -19851,7 +19917,15 @@
             "shield_armoire_heraldsMessageScroll": true,
             "weapon_armoire_rancherLasso": true,
             "armor_armoire_shepherdRobes": true,
-            "armor_armoire_ironBlueArcherArmor": true
+            "armor_armoire_ironBlueArcherArmor": true,
+            "weapon_armoire_livelyMatch": true,
+            "head_armoire_fancyFloralHat": true,
+            "weapon_armoire_potionRed": true,
+            "shield_armoire_midnightShield": true,
+            "head_armoire_blueFloppyHat": true,
+            "armor_armoire_duffleCoat": true,
+            "head_armoire_loneCowpokeHat": true,
+            "eyewear_armoire_clownsNose": true
           }
         },
         "special": {
@@ -19878,9 +19952,9 @@
         },
         "lastDrop": {
           "count": 6,
-          "date": "2026-12-12T18:30:25.032Z"
+          "date": "2026-12-18T22:11:34.711Z"
         },
-        "currentPet": "Jackalope-RoyalPurple",
+        "currentPet": "Wolf-White",
         "currentMount": "",
         "pets": {
           "LionCub-Zombie": 14,
@@ -20002,16 +20076,16 @@
           "Turkey-Base": 5
         },
         "eggs": {
-          "Cactus": 15,
-          "LionCub": 23,
-          "PandaCub": 20,
-          "Fox": 16,
+          "Cactus": 16,
+          "LionCub": 24,
+          "PandaCub": 23,
+          "Fox": 18,
           "TigerCub": 14,
-          "Dragon": 14,
+          "Dragon": 15,
           "Unicorn": 0,
-          "Wolf": 17,
-          "FlyingPig": 25,
-          "BearCub": 6,
+          "Wolf": 19,
+          "FlyingPig": 26,
+          "BearCub": 8,
           "Whale": 0,
           "GuineaPig": 0,
           "Penguin": 3,
@@ -20019,41 +20093,43 @@
           "Horse": 6,
           "Raccoon": 3,
           "Dog": 3,
-          "Sheep": 3,
+          "Sheep": 6,
           "Rock": 3,
           "Turtle": 3,
           "Badger": 3,
           "Owl": 3,
           "Kangaroo": 3,
-          "Hedgehog": 3
+          "Hedgehog": 3,
+          "Spider": 3,
+          "Axolotl": 3
         },
         "hatchingPotions": {
           "Zombie": 16,
-          "CottonCandyPink": 12,
-          "CottonCandyBlue": 3,
-          "Desert": 20,
-          "Shade": 16,
-          "Red": 14,
-          "White": 26,
+          "CottonCandyPink": 14,
+          "CottonCandyBlue": 4,
+          "Desert": 25,
+          "Shade": 17,
+          "Red": 15,
+          "White": 27,
           "RoyalPurple": 9,
           "Skeleton": 20,
           "Golden": 19,
-          "Base": 23,
+          "Base": 24,
           "Opal": 0,
           "SolarSystem": 0,
           "Amber": 3
         },
         "food": {
           "CottonCandyBlue": 21,
-          "Strawberry": 22,
-          "Meat": 18,
-          "Honey": 18,
-          "Chocolate": 14,
-          "Fish": 17,
-          "Potatoe": 20,
-          "CottonCandyPink": 23,
-          "Milk": 15,
-          "RottenMeat": 28,
+          "Strawberry": 25,
+          "Meat": 20,
+          "Honey": 19,
+          "Chocolate": 15,
+          "Fish": 19,
+          "Potatoe": 21,
+          "CottonCandyPink": 25,
+          "Milk": 18,
+          "RottenMeat": 31,
           "Cake_Base": 0,
           "Cake_CottonCandyBlue": 1,
           "Cake_CottonCandyPink": 1,
@@ -20162,12 +20238,12 @@
         "order": "level",
         "orderAscending": "ascending",
         "quest": {
-          "key": "spider",
+          "key": "dolphin",
           "progress": {
-            "up": 29,
+            "up": 10,
             "down": 0,
             "collect": {},
-            "collectedItems": 7
+            "collectedItems": 3
           },
           "completed": null,
           "RSVPNeeded": false
@@ -20190,7 +20266,7 @@
         "costume": true,
         "sleep": false,
         "disableClasses": false,
-        "background": "mist_shrouded_mountain",
+        "background": "winter_nocturne",
         "tasks": {
           "groupByChallenge": false,
           "confirmScoreNotes": false,
@@ -20209,10 +20285,10 @@
       },
       "stats": {
         "buffs": {
-          "str": 37,
-          "int": 37,
-          "per": 84,
-          "con": 187,
+          "str": 73,
+          "int": 51,
+          "per": 159,
+          "con": 188,
           "stealth": 0,
           "streaks": false,
           "seafoam": false,
@@ -20227,24 +20303,24 @@
           "con": 0
         },
         "hp": 50,
-        "mp": 438,
-        "exp": 1250,
+        "mp": 358,
+        "exp": 301,
         "gp": 532,
-        "lvl": 73,
+        "lvl": 75,
         "class": "warrior",
         "points": 0,
         "str": 0,
         "con": 0,
         "int": 71,
-        "per": 2,
-        "toNextLevel": 2200,
+        "per": 4,
+        "toNextLevel": 2300,
         "maxHealth": 50,
-        "maxMP": 438
+        "maxMP": 468
       },
       "inbox": {
         "optOut": false
       },
-      "loginIncentives": 160,
+      "loginIncentives": 166,
       "id": "d0c4b910-8891-4b07-a4c4-f3d01d614cfd"
     },
     {
@@ -20255,8 +20331,8 @@
         },
         "timestamps": {
           "created": "2026-11-02T06:21:23.547Z",
-          "loggedin": "2026-12-12T09:46:16.415Z",
-          "updated": "2026-12-12T09:47:14.996Z"
+          "loggedin": "2026-12-19T08:13:35.355Z",
+          "updated": "2026-12-19T08:13:35.355Z"
         }
       },
       "achievements": {
@@ -20279,7 +20355,10 @@
           "kangaroo": 1,
           "hedgehog": 1,
           "amber": 1,
-          "evilsanta": 1
+          "evilsanta": 1,
+          "spider": 1,
+          "sheep": 1,
+          "axolotl": 1
         },
         "createdTask": true,
         "completedTask": true,
@@ -20287,7 +20366,7 @@
         "fedPet": true,
         "purchasedEquipment": true,
         "partyUp": true,
-        "questCount": 10,
+        "questCount": 13,
         "partyOn": true
       },
       "backer": {},
@@ -20302,14 +20381,14 @@
             "weapon": "weapon_special_fall2026Warrior",
             "armor": "armor_special_2",
             "head": "head_rogue_5",
-            "shield": "shield_rogue_2",
+            "shield": "shield_armoire_softOrangePillow",
             "headAccessory": "headAccessory_base_0"
           },
           "costume": {
-            "weapon": "weapon_special_fall2026Warrior",
+            "weapon": "weapon_rogue_0",
             "armor": "armor_special_ski",
-            "head": "head_special_winter2026Warrior",
-            "shield": "shield_base_0"
+            "head": "head_rogue_4",
+            "shield": "shield_rogue_0"
           },
           "owned": {
             "headAccessory_special_blackHeadband": true,
@@ -20370,7 +20449,14 @@
             "head_rogue_4": true,
             "armor_special_ski": true,
             "head_special_winter2026Warrior": true,
-            "head_rogue_5": true
+            "head_rogue_5": true,
+            "armor_special_winter2026Warrior": true,
+            "weapon_special_winter2026Warrior": true,
+            "head_special_winter2025Warrior": true,
+            "armor_rogue_1": true,
+            "armor_rogue_2": true,
+            "armor_rogue_3": true,
+            "armor_rogue_4": true
           }
         },
         "special": {
@@ -20396,8 +20482,8 @@
           "goodluckReceived": []
         },
         "lastDrop": {
-          "count": 1,
-          "date": "2026-12-12T09:47:03.042Z"
+          "count": 0,
+          "date": "2026-12-18T15:09:29.206Z"
         },
         "currentPet": "",
         "currentMount": "",
@@ -20407,46 +20493,49 @@
           "LionCub-Red": 27,
           "FlyingPig-CottonCandyPink": 15,
           "PandaCub-White": 10,
-          "Cactus-Shade": 20,
-          "Wolf-Golden": 20,
+          "Cactus-Shade": 25,
+          "Wolf-Golden": 25,
           "LionCub-Shade": 5,
           "FlyingPig-Skeleton": 5,
-          "Dragon-CottonCandyPink": 20,
+          "Dragon-CottonCandyPink": 25,
           "Turtle-Golden": 15,
           "Turkey-Base": 5,
-          "Wolf-Base": 30,
+          "Wolf-Base": 42,
           "Cactus-CottonCandyBlue": 30,
           "FlyingPig-Zombie": 40,
-          "PandaCub-Desert": 20,
+          "PandaCub-Desert": 22,
           "Turtle-CottonCandyBlue": 5,
           "Turtle-Zombie": 5,
-          "Dragon-Desert": 5
+          "Dragon-Desert": 10
         },
         "eggs": {
-          "PandaCub": 3,
+          "PandaCub": 4,
           "FlyingPig": 2,
           "Fox": 3,
           "LionCub": 2,
           "Cactus": 1,
-          "Wolf": 1,
-          "Dragon": 1,
+          "Wolf": 4,
+          "Dragon": 3,
           "Turtle": 0,
           "Penguin": 3,
           "TigerCub": 1,
           "Badger": 3,
           "Owl": 3,
           "Kangaroo": 3,
-          "Hedgehog": 3
+          "Hedgehog": 3,
+          "Spider": 3,
+          "Sheep": 3,
+          "Axolotl": 3
         },
         "hatchingPotions": {
-          "CottonCandyPink": 2,
+          "CottonCandyPink": 3,
           "White": 2,
           "Zombie": 5,
           "Red": 1,
-          "Shade": 1,
-          "RoyalPurple": 4,
+          "Shade": 2,
+          "RoyalPurple": 5,
           "Golden": 1,
-          "Skeleton": 0,
+          "Skeleton": 1,
           "Base": 0,
           "CottonCandyBlue": 0,
           "Desert": 1,
@@ -20456,16 +20545,16 @@
           "Amber": 3
         },
         "food": {
-          "CottonCandyPink": 1,
+          "CottonCandyPink": 0,
           "CottonCandyBlue": 0,
-          "Meat": 1,
-          "Chocolate": 1,
-          "Honey": 1,
+          "Meat": 0,
+          "Chocolate": 0,
+          "Honey": 0,
           "Strawberry": 0,
           "Milk": 0,
-          "Potatoe": 1,
+          "Potatoe": 0,
           "RottenMeat": 0,
-          "Fish": 3,
+          "Fish": 2,
           "Pie_Base": 0,
           "Pie_CottonCandyBlue": 0,
           "Pie_CottonCandyPink": 0,
@@ -20473,7 +20562,7 @@
           "Pie_Golden": 0,
           "Pie_Red": 0,
           "Pie_Shade": 0,
-          "Pie_Skeleton": 2,
+          "Pie_Skeleton": 1,
           "Pie_White": 0,
           "Pie_Zombie": 0
         },
@@ -20493,9 +20582,9 @@
         "order": "level",
         "orderAscending": "ascending",
         "quest": {
-          "key": "spider",
+          "key": "dolphin",
           "progress": {
-            "up": 2,
+            "up": 0,
             "down": 0,
             "collect": {},
             "collectedItems": 0
@@ -20539,10 +20628,10 @@
       },
       "stats": {
         "buffs": {
-          "str": 12,
-          "int": 12,
-          "per": 59,
-          "con": 162,
+          "str": 0,
+          "int": 13,
+          "per": 0,
+          "con": 78,
           "stealth": 0,
           "streaks": false,
           "seafoam": false,
@@ -20557,24 +20646,24 @@
           "con": 0
         },
         "hp": 50,
-        "mp": 123,
-        "exp": 305,
-        "gp": 151,
-        "lvl": 23,
+        "mp": 144,
+        "exp": 439,
+        "gp": 133,
+        "lvl": 25,
         "class": "rogue",
         "points": 0,
-        "str": 7,
+        "str": 8,
         "con": 3,
-        "int": 3,
+        "int": 4,
         "per": 10,
-        "toNextLevel": 500,
+        "toNextLevel": 550,
         "maxHealth": 50,
-        "maxMP": 132
+        "maxMP": 154
       },
       "inbox": {
         "optOut": false
       },
-      "loginIncentives": 40,
+      "loginIncentives": 47,
       "id": "e511a3fb-149c-4f82-a9b9-f67bc8aaf7f1"
     },
     {
@@ -20585,8 +20674,8 @@
         },
         "timestamps": {
           "created": "2026-11-09T19:54:31.949Z",
-          "loggedin": "2026-12-12T12:30:49.054Z",
-          "updated": "2026-12-12T12:31:49.122Z"
+          "loggedin": "2026-12-18T19:28:57.898Z",
+          "updated": "2026-12-18T21:43:30.742Z"
         }
       },
       "achievements": {
@@ -20598,7 +20687,7 @@
         },
         "streak": 3,
         "challenges": [],
-        "perfect": 26,
+        "perfect": 29,
         "quests": {
           "moonstone3": 1,
           "penguin": 1,
@@ -20607,7 +20696,10 @@
           "kangaroo": 1,
           "hedgehog": 1,
           "amber": 1,
-          "evilsanta": 1
+          "evilsanta": 1,
+          "spider": 1,
+          "sheep": 1,
+          "axolotl": 1
         },
         "createdTask": true,
         "completedTask": true,
@@ -20616,7 +20708,7 @@
         "purchasedEquipment": true,
         "partyUp": true,
         "partyOn": true,
-        "questCount": 8,
+        "questCount": 11,
         "joinedChallenge": true
       },
       "backer": {},
@@ -20709,8 +20801,8 @@
           "goodluckReceived": []
         },
         "lastDrop": {
-          "count": 1,
-          "date": "2026-12-12T12:31:13.754Z"
+          "count": 0,
+          "date": "2026-12-17T22:00:47.855Z"
         },
         "currentPet": "Wolf-Shade",
         "currentMount": "BearCub-Polar",
@@ -20741,7 +20833,8 @@
           "Dragon-RoyalPurple": 5,
           "Cactus-Skeleton": 5,
           "Hedgehog-White": 5,
-          "Hedgehog-Zombie": 5
+          "Hedgehog-Zombie": 5,
+          "Kangaroo-Base": 5
         },
         "eggs": {
           "Wolf": 0,
@@ -20754,15 +20847,18 @@
           "Badger": 0,
           "Owl": 0,
           "BearCub": 0,
-          "Kangaroo": 3,
+          "Kangaroo": 2,
           "Hedgehog": 1,
-          "Fox": 0
+          "Fox": 0,
+          "Spider": 3,
+          "Sheep": 3,
+          "Axolotl": 3
         },
         "hatchingPotions": {
           "White": 0,
           "Zombie": 0,
           "Golden": 0,
-          "RoyalPurple": 1,
+          "RoyalPurple": 2,
           "CottonCandyPink": 0,
           "CottonCandyBlue": 0,
           "Base": 0,
@@ -20776,7 +20872,7 @@
           "Chocolate": 0,
           "Potatoe": 0,
           "Meat": 0,
-          "CottonCandyPink": 0,
+          "CottonCandyPink": 1,
           "Strawberry": 1,
           "Honey": 2,
           "CottonCandyBlue": 1,
@@ -20806,9 +20902,9 @@
       },
       "party": {
         "quest": {
-          "key": "spider",
+          "key": "dolphin",
           "progress": {
-            "up": 5,
+            "up": 8,
             "down": 0,
             "collect": {},
             "collectedItems": 0
@@ -20854,10 +20950,10 @@
       },
       "stats": {
         "buffs": {
-          "str": 11,
-          "int": 11,
-          "per": 58,
-          "con": 11,
+          "str": 47,
+          "int": 25,
+          "per": 133,
+          "con": 162,
           "stealth": 0,
           "streaks": false,
           "seafoam": false,
@@ -20872,24 +20968,24 @@
           "con": 0
         },
         "hp": 50,
-        "mp": 13,
-        "exp": 421,
-        "gp": 1179,
-        "lvl": 22,
+        "mp": 46,
+        "exp": 126,
+        "gp": 1429,
+        "lvl": 25,
         "class": "rogue",
         "points": 0,
         "str": 8,
-        "con": 2,
+        "con": 3,
         "int": 3,
-        "per": 9,
-        "toNextLevel": 480,
+        "per": 11,
+        "toNextLevel": 550,
         "maxHealth": 50,
-        "maxMP": 140
+        "maxMP": 170
       },
       "inbox": {
         "optOut": false
       },
-      "loginIncentives": 33,
+      "loginIncentives": 38,
       "id": "ea7d6f50-c170-4ab7-844d-674d1accdce8"
     },
     {
@@ -20900,8 +20996,8 @@
         },
         "timestamps": {
           "created": "2025-09-08T08:42:31.232Z",
-          "loggedin": "2026-12-11T09:23:13.538Z",
-          "updated": "2026-12-11T09:36:18.837Z"
+          "loggedin": "2026-12-18T05:51:13.858Z",
+          "updated": "2026-12-18T15:09:19.032Z"
         }
       },
       "achievements": {
@@ -20918,7 +21014,7 @@
           "windup": 2,
           "harpy": 1,
           "basilist": 3,
-          "axolotl": 1,
+          "axolotl": 2,
           "owl": 2,
           "solarSystem": 1,
           "vice1": 1,
@@ -20929,7 +21025,7 @@
           "crab": 1,
           "robot": 3,
           "fluorite": 2,
-          "spider": 1,
+          "spider": 2,
           "octopus": 2,
           "frog": 1,
           "unicorn": 2,
@@ -20982,7 +21078,8 @@
           "turtle": 1,
           "moonstone3": 1,
           "penguin": 1,
-          "kangaroo": 1
+          "kangaroo": 1,
+          "sheep": 1
         },
         "completedTask": true,
         "createdTask": true,
@@ -20999,7 +21096,7 @@
         "freshwaterFriends": true,
         "habiticaDays": 1,
         "birthday": 1,
-        "questCount": 10
+        "questCount": 13
       },
       "backer": {},
       "contributor": {},
@@ -21196,7 +21293,9 @@
             "weapon_armoire_gardenersWateringCan": true,
             "weapon_armoire_corsairsBlade": true,
             "shield_armoire_softGreenPillow": true,
-            "shield_armoire_medievalLaundry": true
+            "shield_armoire_medievalLaundry": true,
+            "weapon_armoire_orangeKite": true,
+            "weapon_armoire_scepterOfDiamonds": true
           }
         },
         "special": {
@@ -21224,8 +21323,8 @@
           "goodluckReceived": []
         },
         "lastDrop": {
-          "count": 0,
-          "date": "2026-12-10T09:06:42.520Z"
+          "count": 1,
+          "date": "2026-12-18T05:51:16.121Z"
         },
         "currentPet": "Cheetah-Base",
         "currentMount": "Monkey-Desert",
@@ -21331,20 +21430,20 @@
         "eggs": {
           "Fox": 35,
           "TigerCub": 34,
-          "BearCub": 28,
+          "BearCub": 29,
           "LionCub": 23,
           "Cactus": 38,
-          "Wolf": 35,
+          "Wolf": 37,
           "FlyingPig": 35,
           "Parrot": 1,
-          "Axolotl": 0,
+          "Axolotl": 3,
           "Owl": 3,
-          "Dragon": 30,
+          "Dragon": 31,
           "PandaCub": 37,
           "Falcon": 2,
           "Crab": 1,
           "Robot": 6,
-          "Spider": 0,
+          "Spider": 3,
           "Octopus": 5,
           "Frog": 1,
           "Unicorn": 3,
@@ -21373,7 +21472,8 @@
           "Horse": 3,
           "Turtle": 4,
           "Penguin": 3,
-          "Kangaroo": 3
+          "Kangaroo": 3,
+          "Sheep": 3
         },
         "hatchingPotions": {
           "Base": 27,
@@ -21386,7 +21486,7 @@
           "CottonCandyBlue": 9,
           "Zombie": 20,
           "SolarSystem": 0,
-          "White": 38,
+          "White": 39,
           "Golden": 15,
           "Fluorite": 3,
           "CottonCandyPink": 13,
@@ -21399,7 +21499,7 @@
         },
         "food": {
           "CottonCandyPink": 37,
-          "Milk": 35,
+          "Milk": 36,
           "Chocolate": 35,
           "Strawberry": 24,
           "CottonCandyBlue": 32,
@@ -21482,12 +21582,12 @@
       },
       "party": {
         "quest": {
-          "key": "spider",
+          "key": "dolphin",
           "progress": {
-            "up": 8,
+            "up": 4,
             "down": 0,
             "collect": {},
-            "collectedItems": 2
+            "collectedItems": 1
           },
           "completed": null,
           "RSVPNeeded": false
@@ -21531,10 +21631,10 @@
       },
       "stats": {
         "buffs": {
-          "str": 0,
-          "int": 0,
-          "per": 119,
-          "con": 286,
+          "str": 35,
+          "int": 13,
+          "per": 121,
+          "con": 225,
           "stealth": 0,
           "streaks": false,
           "seafoam": false,
@@ -21549,24 +21649,24 @@
           "con": 0
         },
         "hp": 50,
-        "mp": 168,
-        "exp": 1762,
-        "gp": 94,
-        "lvl": 80,
+        "mp": 185,
+        "exp": 139,
+        "gp": 57,
+        "lvl": 81,
         "class": "warrior",
         "points": 0,
         "str": 26,
         "con": 8,
-        "int": 23,
+        "int": 24,
         "per": 23,
-        "toNextLevel": 2540,
+        "toNextLevel": 2590,
         "maxHealth": 50,
-        "maxMP": 168
+        "maxMP": 196
       },
       "inbox": {
         "optOut": false
       },
-      "loginIncentives": 435,
+      "loginIncentives": 440,
       "id": "eef709a8-3d8e-4faf-ba6a-92daff9e3759"
     }
   ]

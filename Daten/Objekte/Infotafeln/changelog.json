@@ -1,6 +1,12 @@
 {
     "eintraege": [
 		{
+            "version": "0.468",
+            "datum": "2026-12-26",
+            "titel": "Beleuchtung bei Nacht",
+            "text": "Objekte und Avatare werden Nachts nun von den vorhandenen Lichtquellen aufgehellt"
+        },
+		{
             "version": "0.466",
             "datum": "2026-12-06",
             "titel": "Wild am Sonntag 27 veröffentlicht",

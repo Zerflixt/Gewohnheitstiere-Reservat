@@ -61,17 +61,19 @@
 
         let helligkeit = 1;
 
-        if (
-            karte === "strand_nord" &&
-            typeof window.reservatTageszeitBestimmen === "function" &&
-            window.reservatTageszeitBestimmen() === "nacht"
-        ) {
 
-            helligkeit = 0.35;
+		if (
+			["strand_nord", "hafen", "buecherei", "vor_tiertreff"].includes(karte) &&
+			typeof window.reservatTageszeitBestimmen === "function" &&
+			window.reservatTageszeitBestimmen() === "nacht"
+		) {
 
-        }
+			helligkeit = 0.35;
 
-        /* Ende Grundhelligkeit Nordstrand */
+		}
+
+		/* Ende Grundhelligkeit Außenkarten */
+
 
         /* -----------------------------------------
            Disco-Beleuchtung berücksichtigen

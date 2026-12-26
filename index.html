@@ -2442,7 +2442,7 @@ cursor: pointer;
 TESTVERSION
 ========================================================= */
 
-window.multiplayerTestVersion = "0.466";
+window.multiplayerTestVersion = "0.468";
 
 /* Ende Testversion */
 /* =========================================================
@@ -2543,7 +2543,7 @@ ZENTRALE BELEUCHTUNGSSTEUERUNG LADEN
 
 window.reservatBeleuchtungGeladen =
     importScripts(
-        "Daten/Systeme/ReservatBeleuchtung.js?v=1"
+        "Daten/Systeme/ReservatBeleuchtung.js?v=2"
     );
 
 /* Ende zentrale Beleuchtungssteuerung laden */
@@ -3324,6 +3324,37 @@ function () {
 
 			/* Ende Beleuchtung Nordstrand-Infotafel */
 
+            /* -----------------------------------
+               Positionsabhängige NPC-Beleuchtung
+               ----------------------------------- */
+
+            if (sonderfeld.typ === "npc_dialog") {
+
+                const npcHelligkeit =
+                    window.reservatBeleuchtung
+                        .lichtquellenHelligkeitBestimmen(
+                            position.karte,
+                            x,
+                            y
+                        );
+
+                grafik.style.filter =
+                    "brightness(" + npcHelligkeit + ")";
+
+            }
+
+            /* Ende positionsabhängige NPC-Beleuchtung */
+
+
+            /* -----------------------------------
+               Grundbeleuchtung dauerhaft merken
+               ----------------------------------- */
+
+            grafik.dataset.grundFilter =
+                grafik.style.filter || "none";
+
+            /* Ende Grundbeleuchtung merken */
+
 			grafik.style.pointerEvents =
 				"none";
 
@@ -3605,35 +3636,16 @@ const npcGrafiken =
 
 /* Zuerst alle Hervorhebungen zurücksetzen */
 
+
 npcGrafiken.forEach(
     function (grafik) {
 
-        /* Zeitungskiste nachts abdunkeln */
-
-        if (
-            grafik.alt === "zeitungskiste" &&
-            window.reservatTageszeitBestimmen() === "nacht"
-        ) {
-
-            grafik.style.filter = "brightness(0.3)";
-
-        } else if (grafik.alt === "memory_rangliste") {
-
-            grafik.style.filter =
-                "brightness(" +
-                window.reservatBeleuchtung.helligkeitBestimmen(
-                    window.aktuelleSpielerPosition.karte
-                ) +
-                ")";
-
-        } else {
-
-            grafik.style.filter = "none";
-
-        }
+        grafik.style.filter =
+            grafik.dataset.grundFilter || "none";
 
     }
 );
+
 
 
 /* Prüfen, ob ein benachbartes Objekt aktiv ist */
@@ -3669,43 +3681,23 @@ if (
             ) {
 
 
-			/* -----------------------------------
-			   Grundbeleuchtung bei Hervorhebung erhalten
 
-			   Zeitungskiste: bisherige Nachtabdunklung
-			   Ruhmestafel: zentrale Beleuchtungssteuerung
-			   Andere Objekte: unverändert
-			   ----------------------------------- */
 
-			let grundFilter = "";
+            /* -----------------------------------
+               Grundbeleuchtung bei Hervorhebung erhalten
+               ----------------------------------- */
 
-			if (
-				grafik.alt === "zeitungskiste" &&
-				window.reservatTageszeitBestimmen() === "nacht"
-			) {
+            const grundFilter =
+                grafik.dataset.grundFilter || "none";
 
-				grundFilter = "brightness(0.3) ";
+            grafik.style.filter =
+                (grundFilter === "none" ? "" : grundFilter + " ") +
+                "drop-shadow(0 0 6px white) " +
+                "drop-shadow(0 0 10px white)";
 
-			} else if (grafik.alt === "memory_rangliste") {
+            /* Ende Grundbeleuchtung bei Hervorhebung */
 
-				const helligkeit =
-					window.reservatBeleuchtung.helligkeitBestimmen(
-						window.aktuelleSpielerPosition.karte
-					);
 
-				grundFilter =
-					"brightness(" + helligkeit + ") ";
-
-			}
-
-			/* Hervorhebung zusätzlich anwenden */
-
-			grafik.style.filter =
-				grundFilter +
-				"drop-shadow(0 0 6px white) " +
-				"drop-shadow(0 0 10px white)";
-
-			/* Ende Grundbeleuchtung bei Hervorhebung */
 
 
             }

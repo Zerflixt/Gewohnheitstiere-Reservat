@@ -386,30 +386,11 @@ function memoryAbbruchDialogAnzeigen() {
 
 function memoryZeitraeumeErmitteln() {
 
-    /* Aktuelles Datum in Deutschland */
+    /* Aktuelles Datum aus der zentralen Kalenderfunktion */
 
-    const teile = new Intl.DateTimeFormat(
-        "en-GB",
-        {
-            timeZone: "Europe/Berlin",
-            year: "numeric",
-            month: "2-digit",
-            day: "2-digit"
-        }
-    ).formatToParts(new Date());
+    const datum = window.reservatKalenderdatumErmitteln();
 
-    const wert = function (typ) {
-        return teile.find(
-            teil => teil.type === typ
-        ).value;
-    };
-
-    const jahr = Number(wert("year"));
-    const monat = wert("month");
-    const tag = wert("day");
-
-    const datum =
-        jahr + "-" + monat + "-" + tag;
+    const [jahr, monat, tag] = datum.split("-");
 
     /* ISO-Kalenderwoche: Montag bis Sonntag */
 
@@ -560,6 +541,10 @@ async function memoryAlleBestwerteSpeichern(
     versuche,
     spielzeit
 ) {
+
+    /* Auf zentrale Kalenderfunktion warten */
+
+    await window.reservatTageszeitGeladen;
 
     /* Deutsche Kalenderzeiträume bestimmen */
 

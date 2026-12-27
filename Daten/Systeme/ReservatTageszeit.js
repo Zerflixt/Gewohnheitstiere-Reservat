@@ -1,7 +1,40 @@
 /* =========================================================
 RESERVAT - ZENTRALE TAGESZEITSTEUERUNG
 ========================================================= */
+/* =========================================================
+RESERVAT - ZENTRALES KALENDERDATUM
+========================================================= */
 
+window.reservatKalenderdatumErmitteln =
+function (zeitpunkt = new Date()) {
+
+    /* Deutsche Kalenderbestandteile ermitteln */
+
+    const teile = new Intl.DateTimeFormat(
+        "en-GB",
+        {
+            timeZone: "Europe/Berlin",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+        }
+    ).formatToParts(zeitpunkt);
+
+    const wert = function (typ) {
+        return teile.find(
+            teil => teil.type === typ
+        ).value;
+    };
+
+    /* Datum im Format YYYY-MM-DD zurückgeben */
+
+    return wert("year") + "-" +
+           wert("month") + "-" +
+           wert("day");
+
+}; /* Ende reservatKalenderdatumErmitteln */
+
+/* Ende zentrales Kalenderdatum */
 window.reservatTageszeitBestimmen =
 function () {
 

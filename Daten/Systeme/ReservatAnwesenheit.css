@@ -1,0 +1,275 @@
+/* =========================================================
+   RESERVAT – ANWESENHEITSMELDUNG
+   Darstellung über dem Reservat-Spielfeld
+   ========================================================= */
+
+
+/* Dialogebene über dem Spielfeld */
+
+#reservatAnwesenheitsOverlay {
+
+    position: absolute;
+    inset: 0;
+
+    z-index: 1200;
+
+    container-type: inline-size;
+
+    background-image:
+        url("../Grafiken/Reservat_Anwesenheit.webp");
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+
+    pointer-events: auto;
+    overflow: hidden;
+
+}
+
+/* Ende Dialogebene Anwesenheitsmeldung */
+/* =========================================================
+   Gemeinsame Gestaltung der Meldungstexte
+   ========================================================= */
+
+#reservatAnwesenheitName,
+#reservatAnwesenheitBegruessung,
+#reservatAnwesenheitEinleitung,
+#reservatAnwesenheitTage,
+#reservatAnwesenheitAbschluss,
+#reservatAnwesenheitBonusTitel,
+#reservatAnwesenheitBonus,
+#reservatAnwesenheitAnerkennung,
+#reservatAnwesenheitCountdown {
+
+    position: absolute;
+
+    font-family: Georgia, serif;
+
+    color: #f8e7b5;
+
+    text-align: center;
+
+    line-height: 1.2;
+
+    text-shadow: 1px 2px 3px #000;
+
+    pointer-events: none;
+
+    box-sizing: border-box;
+
+}
+
+/* Ende gemeinsame Gestaltung der Meldungstexte */
+/* =========================================================
+   Individuelle Gestaltung der Meldungstexte
+   ========================================================= */
+
+
+/* Persönlicher Spielername */
+
+#reservatAnwesenheitName {
+
+    top: 8%;
+    left: 20%;
+    width: 60%;
+
+    font-size: 4.8cqw;
+    font-weight: bold;
+    color: #f5ce78;
+
+    white-space: nowrap;
+
+}
+
+
+/* Begrüßung */
+
+#reservatAnwesenheitBegruessung {
+
+    top: 15%;
+    left: 25%;
+    width: 50%;
+
+    font-size: 3.2cqw;
+
+}
+
+
+/* Einleitung der Anwesenheitsinformation */
+
+#reservatAnwesenheitEinleitung {
+
+    top: 22%;
+    left: 25%;
+    width: 50%;
+
+    font-size: 3cqw;
+
+}
+
+
+/* Anzahl der Anwesenheitstage */
+
+#reservatAnwesenheitTage {
+
+    top: 27%;
+    left: 25%;
+    width: 50%;
+
+    font-size: 4.2cqw;
+    font-weight: bold;
+    color: #f5ce78;
+
+    white-space: nowrap;
+
+}
+
+
+/* Abschluss der Anwesenheitsinformation */
+
+#reservatAnwesenheitAbschluss {
+
+    top: 33%;
+    left: 25%;
+    width: 50%;
+
+    font-size: 3cqw;
+
+}
+
+
+/* Gemeinsame Zeile für den Anwesenheitsbonus */
+
+#reservatAnwesenheitBonusZeile {
+
+    position: absolute;
+
+    top: 38%;
+    left: 32%;
+    width: 48%;
+
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+
+    gap: 1.5cqw;
+
+    white-space: nowrap;
+
+    pointer-events: none;
+
+}
+
+
+/* Überschrift des Anwesenheitsbonus */
+
+#reservatAnwesenheitBonusTitel {
+
+    position: static;
+
+    font-size: 2.8cqw;
+
+}
+
+
+/* Höhe des Anwesenheitsbonus */
+
+#reservatAnwesenheitBonus {
+
+    position: static;
+
+    font-size: 4.8cqw;
+    font-weight: bold;
+    color: #a8e68c;
+
+}
+
+/* Dynamischer Anerkennungstext */
+
+#reservatAnwesenheitAnerkennung {
+
+    top: 45%;
+    left: 32%;
+    width: 48%;
+
+    font-size: 2.8cqw;
+    font-style: italic;
+
+}
+
+
+/* Countdown */
+
+#reservatAnwesenheitCountdown {
+
+    bottom: 3%;
+    left: 20%;
+    width: 60%;
+
+    font-size: 2.4cqw;
+
+}
+
+/* Ende individuelle Gestaltung der Meldungstexte */
+/* =========================================================
+   Grafikbutton der Anwesenheitsmeldung
+   ========================================================= */
+
+#reservatAnwesenheitButton {
+
+    position: absolute;
+
+    left: 32%;
+    bottom: 10%;
+
+    width: 36%;
+    height: 14%;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    background: transparent;
+    box-shadow: none;
+
+    cursor: pointer;
+    touch-action: manipulation;
+
+}
+
+
+#reservatAnwesenheitButton img {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    pointer-events: none;
+
+}
+
+
+/* Standardmäßige Button-Effekte unterdrücken */
+
+#reservatAnwesenheitOverlay #reservatAnwesenheitButton,
+#reservatAnwesenheitOverlay #reservatAnwesenheitButton:hover,
+#reservatAnwesenheitOverlay #reservatAnwesenheitButton:focus,
+#reservatAnwesenheitOverlay #reservatAnwesenheitButton:active {
+
+    background: transparent;
+    background-color: transparent;
+
+    border: none;
+    box-shadow: none;
+
+    transform: none;
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+/* Ende Grafikbutton der Anwesenheitsmeldung */

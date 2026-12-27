@@ -2442,7 +2442,7 @@ cursor: pointer;
 TESTVERSION
 ========================================================= */
 
-window.multiplayerTestVersion = "0.468";
+window.multiplayerTestVersion = "0.47";
 
 /* Ende Testversion */
 /* =========================================================
@@ -2513,7 +2513,7 @@ MEMORY - JAVASCRIPT LADEN
 
 window.memoryJavascriptGeladen =
     importScripts(
-        "Daten/memory/MemoryJavascript.js?v=8"
+        "Daten/memory/MemoryJavascript.js?v=9"
     );
 
 /* Ende Memory - JavaScript laden */
@@ -2533,10 +2533,30 @@ ZENTRALE TAGESZEITSTEUERUNG LADEN
 
 window.reservatTageszeitGeladen =
     importScripts(
-        "Daten/Systeme/ReservatTageszeit.js?v=3"
+        "Daten/Systeme/ReservatTageszeit.js?v=4"
     );
 
 /* Ende zentrale Tageszeitsteuerung laden */
+/* =========================================================
+RESERVAT - ANWESENHEITSTRACKER LADEN
+========================================================= */
+
+window.reservatAnwesenheitGeladen =
+    importScripts(
+        "Daten/Systeme/ReservatAnwesenheit.js?v=2"
+    );
+
+/* Ende Anwesenheitstracker laden */
+/* =========================================================
+RESERVAT - ANWESENHEITS-STYLESHEET LADEN
+========================================================= */
+
+window.reservatAnwesenheitCssGeladen =
+    importStyles(
+        "Daten/Systeme/ReservatAnwesenheit.css?v=1"
+    );
+
+/* Ende Anwesenheits-Stylesheet laden */
 /* =========================================================
 ZENTRALE BELEUCHTUNGSSTEUERUNG LADEN
 ========================================================= */
@@ -3793,6 +3813,17 @@ SONDERFELD-AKTION AUSFÜHREN
 ========================================================= */
 window.sonderfeldAktionAusfuehren =
 async function () {
+	/* Sonderfeldaktion während Anwesenheitsmeldung sperren */
+
+    if (
+        window.reservatAnwesenheitMeldungIstAktiv?.()
+    ) {
+
+        return;
+
+    }
+
+    /* Ende Aktionssperre Anwesenheitsmeldung */
     /* -----------------------------------
     Offenen NPC-Dialog berücksichtigen
 
@@ -13442,7 +13473,17 @@ async function (deltaX, deltaY) {
     }
 
     /* Ende Reservat-Bewegung gesperrt */
+    /* Bewegung während Anwesenheitsmeldung sperren */
 
+    if (
+        window.reservatAnwesenheitMeldungIstAktiv?.()
+    ) {
+
+        return;
+
+    }
+
+    /* Ende Bewegungssperre Anwesenheitsmeldung */
     /* -----------------------------------
     Offene Spielfeld-Dialoge berücksichtigen
 

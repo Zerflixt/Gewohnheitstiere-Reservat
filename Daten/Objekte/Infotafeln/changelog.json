@@ -1,6 +1,12 @@
 {
     "eintraege": [
 		{
+            "version": "0.47",
+            "datum": "2026-12-27",
+            "titel": "Anwesenheitstracker",
+            "text": "Eine Info über die Anwesenheit im Reservat in den letzten 7 Tagen. Vorbereitung für einen Bonus für später"
+        },
+		{
             "version": "0.468",
             "datum": "2026-12-26",
             "titel": "Beleuchtung bei Nacht",

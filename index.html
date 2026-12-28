@@ -957,8 +957,8 @@ Gleiche Größe und Positionierung wie Zeitung
 ========================================================= */
 
 #spielerkarteButton {
-    width: 64px;
-    height: 64px;
+    width: 90%;
+    height: 90%;
 
     margin: 0;
     padding: 0;
@@ -2729,7 +2729,7 @@ cursor: pointer;
 TESTVERSION
 ========================================================= */
 
-window.multiplayerTestVersion = "0.473";
+window.multiplayerTestVersion = "0.474";
 
 /* Ende Testversion */
 /* =========================================================
@@ -16801,7 +16801,22 @@ function (zielPassage) {
 
     &lt;!-- Erste Reihe --&gt;
     &lt;div id=&quot;hudFeld1&quot; class=&quot;hudFeld&quot;&gt;&lt;/div&gt;
-    &lt;div id=&quot;hudFeld2&quot; class=&quot;hudFeld&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;hudFeld2&quot; class=&quot;hudFeld&quot;&gt;
+
+    &lt;button
+        id=&quot;spielerkarteButton&quot;
+        class=&quot;inventarTaste&quot;
+        type=&quot;button&quot;
+        title=&quot;Eigene Spielerkarte ansehen&quot;
+        aria-label=&quot;Eigene Spielerkarte ansehen&quot;
+    &gt;
+        &lt;img
+            src=&quot;Daten/Icons/SpielkartenIcon.png&quot;
+            alt=&quot;&quot;
+        &gt;
+    &lt;/button&gt;
+
+	&lt;/div&gt;
     &lt;div id=&quot;hudFeld3&quot; class=&quot;hudFeld&quot;&gt;
 
     &lt;!-- Rucksacksymbol --&gt;
@@ -16888,25 +16903,7 @@ function (zielPassage) {
 
 		&lt;!-- Ende dynamischer Zeitungsschnellzugriff --&gt;
 
-            &lt;!-- -----------------------------------
-                 Spielerkarte öffnen
-                 Funktion wird später ergänzt
-                 ----------------------------------- --&gt;
 
-            &lt;button
-                id=&quot;spielerkarteButton&quot;
-                class=&quot;inventarTaste&quot;
-                type=&quot;button&quot;
-                title=&quot;Eigene Spielerkarte ansehen&quot;
-                aria-label=&quot;Eigene Spielerkarte ansehen&quot;
-            &gt;
-                &lt;img
-                    src=&quot;Daten/Icons/SpielkartenIcon.png&quot;
-                    alt=&quot;&quot;
-                &gt;
-            &lt;/button&gt;
-
-            &lt;!-- Ende Spielerkarte öffnen --&gt;
 
         &lt;/div&gt;
 

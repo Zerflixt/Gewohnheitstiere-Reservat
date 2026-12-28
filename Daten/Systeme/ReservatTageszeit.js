@@ -35,6 +35,32 @@ function (zeitpunkt = new Date()) {
 }; /* Ende reservatKalenderdatumErmitteln */
 
 /* Ende zentrales Kalenderdatum */
+/* -----------------------------------
+Kalenderwechsel ueberwachen
+----------------------------------- */
+
+window.reservatLetztesKalenderdatum =
+    window.reservatKalenderdatumErmitteln();
+
+window.reservatKalenderwechselPruefen =
+function () {
+
+    const neuesDatum =
+        window.reservatKalenderdatumErmitteln();
+
+    if (
+        neuesDatum ===
+        window.reservatLetztesKalenderdatum
+    ) {
+        return;
+    }
+
+    window.reservatLetztesKalenderdatum =
+        neuesDatum;
+
+    window.reservatAnwesenheitssterneAktualisieren?.();
+
+}; /* Ende Kalenderwechsel ueberwachen */
 window.reservatTageszeitBestimmen =
 function () {
 
@@ -76,7 +102,11 @@ window.reservatLetzteTageszeit =
 
 window.reservatTageszeitPruefen =
 function () {
+    /* Kalenderwechsel pruefen */
 
+    window.reservatKalenderwechselPruefen();
+
+    /* Ende Kalenderwechsel pruefen */
     /* -----------------------------------
     Aktuelle Tageszeit ermitteln
     ----------------------------------- */
@@ -169,4 +199,22 @@ window.reservatTageszeitIntervall =
     );
 
 /* Ende Tageszeitwechsel überwachen */
+/* -----------------------------------
+Kalenderwechsel bei Browser-Rueckkehr
+----------------------------------- */
+
+document.addEventListener(
+    "visibilitychange",
+    function () {
+
+        if (document.visibilityState === "visible") {
+
+            window.reservatKalenderwechselPruefen();
+
+        }
+
+    }
+);
+
+/* Ende Kalenderwechsel bei Browser-Rueckkehr */
 /* Ende zentrale Tageszeitsteuerung */

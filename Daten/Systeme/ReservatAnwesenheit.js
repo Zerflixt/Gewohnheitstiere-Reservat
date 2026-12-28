@@ -117,31 +117,185 @@ RESERVAT - ANWESENHEITSTRACKER
 
         const anwesenheit = snapshot.val() || {};
 
-        let anzahl = 0;
+const tage =
+    window.reservatAnwesenheitTagesstatusErmitteln(
+        anwesenheit,
+        datum
+    );
 
-        /* Kalendertage unabhängig von Sommerzeit abzählen */
-
-        const kalendertag =
-            new Date(datum + "T00:00:00Z");
-
-        for (let i = 0; i < 7; i++) {
-
-            const tag =
-                kalendertag.toISOString().slice(0, 10);
-
-            if (anwesenheit[tag] === true) {
-                anzahl++;
-            }
-
-            kalendertag.setUTCDate(
-                kalendertag.getUTCDate() - 1
-            );
-
-        }
-
-        return anzahl;
+return tage.filter(tag => tag === true).length;
 
     }; /* Ende reservatAnwesenheitAuswerten */
+	/* -----------------------------------
+Anwesenheitsstatus der letzten 7 Tage
+----------------------------------- */
+
+window.reservatAnwesenheitTagesstatusErmitteln =
+function (anwesenheit, datum) {
+
+    const tage = [];
+
+    const kalendertag =
+        new Date(datum + "T00:00:00Z");
+
+    kalendertag.setUTCDate(
+        kalendertag.getUTCDate() - 6
+    );
+
+    for (let i = 0; i < 7; i++) {
+
+        const tag =
+            kalendertag.toISOString().slice(0, 10);
+
+        tage.push(anwesenheit[tag] === true);
+
+        kalendertag.setUTCDate(
+            kalendertag.getUTCDate() + 1
+        );
+
+    }
+
+    return tage;
+
+}; /* Ende Anwesenheitstagesstatus ermitteln */
+/* -----------------------------------
+Anwesenheitssterne im HUD aktualisieren
+----------------------------------- */
+
+window.reservatAnwesenheitssterneDarstellen =
+function (tage) {
+
+    const sterne =
+        document.querySelectorAll(
+            "#hudAnwesenheit .hudAnwesenheitsStern"
+        );
+
+    if (sterne.length !== 7 || tage.length !== 7) {
+        return;
+    }
+
+    const magisch =
+        tage.every(tag => tag === true);
+
+    const grafik = magisch
+        ? "Daten/Grafiken/HUD_Stern_Magisch.webp"
+        : "Daten/Grafiken/HUD_Stern_Normal.webp";
+
+    sterne.forEach(function (stern, index) {
+
+        stern.classList.toggle("aktiv", tage[index]);
+        stern.classList.toggle("magisch", magisch);
+
+        if (stern.getAttribute("src") !== grafik) {
+            stern.setAttribute("src", grafik);
+        }
+
+        stern.alt = tage[index]
+            ? "Anwesend"
+            : "Nicht anwesend";
+
+    });
+
+}; /* Ende Anwesenheitssterne darstellen */
+/* -----------------------------------
+Lokaler Anwesenheitsdatenbestand
+----------------------------------- */
+
+let hudAnwesenheitsDaten = null;
+let hudAnwesenheitsUid = null;
+
+window.reservatAnwesenheitssterneAktualisieren =
+function () {
+
+    const uid =
+        window.firebaseAuth?.currentUser?.uid;
+
+    if (
+        !uid ||
+        uid !== hudAnwesenheitsUid ||
+        !hudAnwesenheitsDaten
+    ) {
+        return;
+    }
+
+    const datum =
+        window.reservatKalenderdatumErmitteln(
+            new Date()
+        );
+
+    const tage =
+        window.reservatAnwesenheitTagesstatusErmitteln(
+            hudAnwesenheitsDaten,
+            datum
+        );
+
+    window.reservatAnwesenheitssterneDarstellen(tage);
+
+}; /* Ende Anwesenheitssterne aktualisieren */
+/* -----------------------------------
+Anwesenheitslistener starten
+----------------------------------- */
+
+window.reservatAnwesenheitslistenerStarten =
+async function () {
+
+    const user = window.firebaseAuth?.currentUser;
+
+    if (!user) return;
+
+    try {
+
+        await Promise.all([
+            window.reservatListenerGeladen,
+            window.reservatTageszeitGeladen,
+            window.firebaseBereit
+        ]);
+
+        if (
+            window.firebaseAuth?.currentUser?.uid !== user.uid
+        ) {
+            return;
+        }
+
+        const anwesenheitRef =
+            window.firebaseRef(
+                window.firebaseDatabase,
+                "spieler/" + user.uid +
+                "/extern/taten/anwesenheit"
+            );
+
+        window.reservatListener.starten(
+            "hudAnwesenheit",
+            anwesenheitRef,
+            function (snapshot) {
+
+                if (
+                    window.firebaseAuth?.currentUser?.uid !== user.uid
+                ) {
+                    return;
+                }
+
+                hudAnwesenheitsUid = user.uid;
+                hudAnwesenheitsDaten = snapshot.val() || {};
+
+                window.reservatAnwesenheitssterneAktualisieren();
+
+            },
+            "sitzung"
+        );
+
+        window.reservatAnwesenheitssterneAktualisieren();
+
+    } catch (fehler) {
+
+        console.error(
+            "Anwesenheitslistener konnte nicht gestartet werden:",
+            fehler
+        );
+
+    }
+
+}; /* Ende Anwesenheitslistener starten */
 	    /* -----------------------------------
     Anwesenheitsbonus berechnen
     ----------------------------------- */
@@ -1015,6 +1169,93 @@ RESERVAT - ANWESENHEITSTRACKER
         return true;
 
     } /* Ende Anwesenheitsdialog einblenden */
+	/* -----------------------------------
+Anwesenheitsdialog manuell aufrufen
+----------------------------------- */
+
+window.reservatAnwesenheitsdialogManuellOeffnen =
+async function () {
+
+    if (
+        anwesenheitsAnzeigeWirdVorbereitet ||
+        !anwesenheitsAnzeigeIstMoeglich()
+    ) {
+        return;
+    }
+
+    const uid = window.firebaseAuth.currentUser.uid;
+
+    if (
+        hudAnwesenheitsUid !== uid ||
+        !hudAnwesenheitsDaten
+    ) {
+        return;
+    }
+
+    anwesenheitsAnzeigeWirdVorbereitet = true;
+
+    try {
+
+        await window.reservatAnwesenheitCssGeladen;
+        await anwesenheitsGrafikenLaden();
+
+        if (
+            !anwesenheitsAnzeigeIstMoeglich() ||
+            window.firebaseAuth?.currentUser?.uid !== uid
+        ) {
+            return;
+        }
+
+        const datum =
+            window.reservatKalenderdatumErmitteln(
+                new Date()
+            );
+
+        const tage =
+            window.reservatAnwesenheitTagesstatusErmitteln(
+                hudAnwesenheitsDaten,
+                datum
+            );
+
+        const anzahl =
+            tage.filter(tag => tag === true).length;
+
+        if (anzahl === 0) return;
+
+        const vorbereitung =
+            anwesenheitsDialogVorbereiten(anzahl);
+
+        anwesenheitsDialogEinblenden(vorbereitung);
+
+    } catch (fehler) {
+
+        console.error(
+            "Anwesenheitsdialog konnte nicht geöffnet werden:",
+            fehler
+        );
+
+    } finally {
+
+        anwesenheitsAnzeigeWirdVorbereitet = false;
+
+    }
+
+}; /* Ende manueller Anwesenheitsdialog */
+/* -----------------------------------
+Anwesenheitssterne anklicken
+----------------------------------- */
+
+$(document).on(
+    "click.reservatAnwesenheit",
+    "#hudAnwesenheit .hudAnwesenheitsStern",
+    function () {
+
+        window.reservatAnwesenheitsdialogManuellOeffnen();
+
+    }
+);
+
+/* Ende Anwesenheitssterne anklicken */
 	    /* -----------------------------------
     Vorgemerkte Anwesenheitsmeldungen verarbeiten
     ----------------------------------- */

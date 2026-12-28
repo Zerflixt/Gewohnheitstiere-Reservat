@@ -1,6 +1,18 @@
 {
     "eintraege": [
 		{
+            "version": "0.473",
+            "datum": "2026-12-28",
+            "titel": "Rucksack hinzu UI umbau gestartet",
+            "text": "das UI wird umgebaut es gibt einen neuen 9 felder bereich in dem zunächst ein rucksack für die zeitungen drin ist "
+        },
+		{
+            "version": "0.472",
+            "datum": "2026-12-28",
+            "titel": "Bugfix Eventlistener und Avataraktualisierung",
+            "text": "Es gab einen verborgenen Bug der dazu führen konnte dass reste vom avatar nicht sauber nach bewegung entfernt wurden"
+        },
+		{
             "version": "0.47",
             "datum": "2026-12-27",
             "titel": "Anwesenheitstracker",

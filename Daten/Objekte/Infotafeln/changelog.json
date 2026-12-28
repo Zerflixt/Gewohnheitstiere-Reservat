@@ -1,6 +1,12 @@
 {
     "eintraege": [
 		{
+            "version": "0.475",
+            "datum": "2026-12-28",
+            "titel": "Anwesenheitssterne",
+            "text": "Die Sterne zeigen an wie oft man in den letzten 7 Tagen im Reservat war. Draufklicken für details zum Bonus"
+        },
+		{
             "version": "0.474",
             "datum": "2026-12-28",
             "titel": "Spielerkarte im neuen UI wieder eingeblendet",

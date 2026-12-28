@@ -257,7 +257,41 @@ Text der Status- / Ereigniszeile
     line-height: 18px;
 }
 
+/* -----------------------------------
+Versionsnummer in der Ereigniszeile
+----------------------------------- */
 
+#ereigniszeile {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#ereigniszeile > #schnappschussTest {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#ereigniszeile > #testversion {
+    position: static;
+
+    flex: 0 0 auto;
+    margin-left: auto;
+    padding: 0;
+
+    background: transparent;
+    color: #999;
+
+    font-size: 9px;
+    line-height: 12px;
+    text-align: right;
+    white-space: nowrap;
+
+    pointer-events: none;
+}
+
+/* Ende Versionsnummer in der Ereigniszeile */
 /* Ende Status- / Ereigniszeile */
 
 
@@ -383,10 +417,10 @@ box-sizing: border-box;
     display: grid;
 
 grid-template-columns:
-    64px 64px 64px;
+    repeat(3, minmax(0, 1fr));
 
 grid-template-rows:
-    64px 64px 64px;
+    repeat(3, minmax(0, 1fr));
 
 width: 192px;
 height: 192px;
@@ -1062,18 +1096,18 @@ Karte links - Bewegungssteuerung rechts
 
         box-sizing: border-box;
 
-        /* Abstand vom rechten und unteren Displayrand */
-        padding-right: 16px;
-        padding-bottom: 16px;
+		/* Abstand vom rechten und unteren Displayrand */
+		padding-right: 0;
+		padding-bottom: 16px;
     }
 
 /* -----------------------------------
 Steuerkreuz im Querformat
-unten links an der Karte
+unten rechts am Bedienbereich
 ----------------------------------- */
 
 #bewegungssteuerung {
-    margin: auto auto 0 0;
+    margin: auto 0 0 auto;
 }
 /* -----------------------------------
 Inventar im Querformat
@@ -1089,6 +1123,259 @@ Rechts neben dem Steuerkreuz
 /* Ende Inventar im Querformat */
 
 }/* ENDE HANDY QUERFORMAT */
+/* =========================================================
+RESERVAT - GEMEINSAMES HUD-LAYOUT
+========================================================= */
+
+#spielsteuerung {
+    display: grid;
+
+    grid-template-columns: repeat(2, min(192px, calc((100% - 4px) / 2)));
+    grid-template-rows: auto;
+
+    align-content: end;
+    justify-content: space-between;
+
+    column-gap: 4px;
+}
+
+#reservatHud {
+    grid-column: 1;
+    grid-row: 1;
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+
+    gap: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+
+    min-width: 0;
+    min-height: 0;
+
+    box-sizing: border-box;
+    overflow: hidden;
+
+    /* Temporärer Rahmen für Layouttests */
+    border: 1px solid #4488cc;
+}
+
+#spielsteuerung > #bewegungssteuerung {
+    grid-column: 2;
+    grid-row: 1;
+
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+
+    margin: 0;
+}
+/* -----------------------------------
+Einzelfelder des Spieler-HUD
+----------------------------------- */
+
+.hudFeld {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 0;
+
+    box-sizing: border-box;
+    overflow: hidden;
+
+    /* Temporäre Hilfslinien für Layouttests */
+    border: 1px dashed #555;
+}
+
+/* Ende Einzelfelder des Spieler-HUD */
+
+/* Alten Schnellzugriff vorübergehend ausblenden */
+#inventarSchnellzugriff {
+    display: none;
+}
+/* -----------------------------------
+HUD bei senkrechter Spielanordnung
+----------------------------------- */
+
+@media (orientation: portrait), (height > 700px) {
+
+    #spielsteuerung {
+        align-content: start;
+    }
+
+}
+
+/* Ende HUD-Position im Hochformat */
+/* =========================================================
+RESERVAT - ANWESENHEITSLEISTE
+========================================================= */
+
+#hudAnwesenheit {
+    grid-column: 1 / -1;
+    grid-row: 2;
+
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+
+    width: 100%;
+    min-width: 0;
+
+    align-items: center;
+    justify-items: center;
+
+    box-sizing: border-box;
+    container-type: inline-size;
+}
+
+.hudAnwesenheitsStern {
+    font-size: clamp(16px, 9cqw, 32px);
+    line-height: 1;
+
+    color: #d4ad4b;
+}
+
+/* Anwesenheitsleiste im Querformat */
+
+@media (orientation: landscape) and (max-height: 700px) {
+    #spielsteuerung > #hudAnwesenheit {
+        grid-row: 1;
+    }
+
+    #spielsteuerung > #reservatHud,
+    #spielsteuerung > #bewegungssteuerung {
+        grid-row: 2;
+    }
+
+}
+
+/* Ende Anwesenheitsleiste */
+/* -----------------------------------
+Höhenbegrenzung des HUD im Querformat
+----------------------------------- */
+
+@media (orientation: landscape) and (max-height: 700px) {
+
+    #spielbereich {
+        grid-template-rows: auto auto minmax(0, 1fr);
+    }
+
+    #spielsteuerung {
+        container-type: size;
+
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto auto;
+
+        align-content: end;
+    }
+
+    #spielsteuerung > #reservatHud,
+    #spielsteuerung > #bewegungssteuerung {
+
+        width: min(
+            192px,
+            calc((100cqw - 4px) / 2),
+            max(0px, calc(100cqh - 8px))
+        );
+
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+    #spielsteuerung > #reservatHud {
+        justify-self: start;
+    }
+
+    #spielsteuerung > #bewegungssteuerung {
+        justify-self: end;
+    }
+
+    #spielsteuerung > #hudAnwesenheit {
+
+        --quadratGroesse: min(
+            192px,
+            calc((100cqw - 4px) / 2),
+            max(0px, calc(100cqh - 8px))
+        );
+
+        --sternGroesse: clamp(
+            8px,
+            calc(100cqh - var(--quadratGroesse)),
+            32px
+        );
+
+        container-type: normal;
+    }
+
+    #hudAnwesenheit .hudAnwesenheitsStern {
+        font-size: min(var(--sternGroesse), 9cqw);
+    }
+
+}
+
+/* Ende Höhenbegrenzung des HUD */
+/* -----------------------------------
+Proportionale Steuerkreuz-Skalierung
+----------------------------------- */
+
+#bewegungssteuerung {
+    container-type: inline-size;
+}
+
+#bewegungssteuerung .bewegungstaste,
+#bewegungssteuerung .ordenTaste {
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+}
+
+#bewegungssteuerung .bewegungstaste {
+    transform: translate(-1cqw, -1cqw);
+    line-height: normal;
+}
+
+#bewegungssteuerung .bewegungstaste img,
+#bewegungssteuerung .aktionstaste img {
+    width: 22.34cqw;
+    height: 22.34cqw;
+}
+
+#bewegungssteuerung .aktionstaste {
+    width: 25.53cqw;
+    height: 25.53cqw;
+
+    transform: translate(3.19cqw, 3.19cqw);
+}
+
+#bewegungssteuerung .ordenTaste img {
+    max-width: 36.17cqw;
+    max-height: 36.17cqw;
+}
+
+#bewegungssteuerung .orden-resilienz {
+    transform: translate(4.26cqw, 4.26cqw);
+}
+
+#bewegungssteuerung .orden-mega {
+    transform: translate(-6.38cqw, 4.26cqw);
+}
+
+#bewegungssteuerung .orden-ratefuchs {
+    transform: translate(4.26cqw, -5.32cqw);
+}
+
+#bewegungssteuerung .orden-steigerung {
+    transform: translate(-6.38cqw, -5.32cqw);
+}
+
+/* Ende proportionale Steuerkreuz-Skalierung */
+/* Ende gemeinsames HUD-Layout */
 /* =========================================================
 RESERVAT - ZOOM-EBENE
 ========================================================= */
@@ -2442,7 +2729,7 @@ cursor: pointer;
 TESTVERSION
 ========================================================= */
 
-window.multiplayerTestVersion = "0.47";
+window.multiplayerTestVersion = "0.473";
 
 /* Ende Testversion */
 /* =========================================================
@@ -2558,6 +2845,37 @@ window.reservatAnwesenheitCssGeladen =
 
 /* Ende Anwesenheits-Stylesheet laden */
 /* =========================================================
+RESERVAT - LISTENER-VERWALTUNG LADEN
+========================================================= */
+
+window.reservatListenerGeladen =
+    importScripts(
+        "Daten/Systeme/ReservatListener.js?v=1"
+    );
+
+/* Ende Reservat - Listener-Verwaltung laden */
+/* =========================================================
+SPIELERINVENTAR - JAVASCRIPT LADEN
+========================================================= */
+
+window.spielerInventarGeladen =
+    importScripts(
+        "Daten/Systeme/SpielerInventar.js?v=2"
+    );
+
+/* Ende Spielerinventar - JavaScript laden */
+
+/* =========================================================
+SPIELERINVENTAR - STYLESHEET LADEN
+========================================================= */
+
+window.spielerInventarCssGeladen =
+    importStyles(
+        "Daten/Systeme/SpielerInventar.css?v=1"
+    );
+
+/* Ende Spielerinventar - Stylesheet laden */
+/* =========================================================
 ZENTRALE BELEUCHTUNGSSTEUERUNG LADEN
 ========================================================= */
 
@@ -2616,7 +2934,7 @@ INVENTARVERWALTUNG LADEN
 
 window.inventarverwaltungGeladen =
     importScripts(
-        "Daten/Inventar/Inventarverwaltung.js?v=3"
+        "Daten/Inventar/Inventarverwaltung.js?v=4"
     );
 
 /* Ende Inventarverwaltung laden */
@@ -9565,7 +9883,23 @@ if (spielsteuerung) {
 
 window.firebaseVerbindungBeobachten =
 function () {
+    /* -----------------------------------
+    Mehrfachstart des Verbindungslisteners
+    verhindern
+    ----------------------------------- */
 
+    if (window.firebaseVerbindungListenerGestartet === true) {
+
+        window.verbindungssperreAktualisieren();
+        window.firebaseVerbindungsanzeigeAktualisieren();
+
+        return;
+
+    }
+
+    window.firebaseVerbindungListenerGestartet = true;
+
+    /* Ende Mehrfachstart verhindern */
     const verbindungRef =
         window.firebaseRef(
             window.firebaseDatabase,
@@ -10337,7 +10671,24 @@ function () {
     if (!user) {
         return;
     }/* Ende Benutzer-Prüfung */
+    /* -----------------------------------
+    Mehrfachstart des Orden-Listeners
+    verhindern
+    ----------------------------------- */
 
+    if (window.ordenListenerGestartet === true) {
+
+        window.ordenAnzeigeAktualisieren(
+            window.eigeneOrden
+        );
+
+        return;
+
+    }
+
+    window.ordenListenerGestartet = true;
+
+    /* Ende Mehrfachstart verhindern */
 
 	const ordenRef =
 		window.firebaseRef(
@@ -10633,7 +10984,12 @@ async function () {
         /* -----------------------------------
         Firebase-Benutzer abmelden
         ----------------------------------- */
+        /* Zentral verwaltete Listener beenden */
 
+        window.spielerInventarListenerBeenden?.();
+        window.reservatListener?.alleBeenden();
+
+        /* Ende zentral verwaltete Listener beenden */
         await window.firebaseSignOut(
             window.firebaseAuth
         );
@@ -11476,14 +11832,95 @@ async function (spieler) {
     return canvas;
 };
 
+/* =========================================================
+MULTIPLAYER - LISTENER VERWALTEN
+========================================================= */
 
+window.reservatMultiplayerListenerStopps = [];
+window.reservatMultiplayerLauf = null;
+
+window.reservatMultiplayerBeenden =
+function () {
+
+    window.reservatMultiplayerLauf = null;
+
+    for (const beenden of
+        window.reservatMultiplayerListenerStopps.splice(0)) {
+
+        beenden();
+
+    }
+
+    clearInterval(window.idlePruefIntervall);
+    window.idlePruefIntervall = null;
+
+}; /* Ende reservatMultiplayerBeenden */
+
+
+/* Beim Passagenwechsel aufräumen */
+
+$(document).on(
+    ":passageinit",
+    function () {
+
+        window.reservatMultiplayerBeenden();
+
+    }
+);
+
+/* Ende Multiplayer - Listener verwalten */
 /* -----------------------------------
 Schnappschuss laden + Zerflixt finden
 ----------------------------------- */
 
 window.schnappschussTestenUndAvatarZeigen =
 async function () {
+    /* Neuen Multiplayer-Ladevorgang beginnen */
 
+    window.reservatMultiplayerBeenden();
+
+    const multiplayerLauf = {};
+
+    window.reservatMultiplayerLauf =
+        multiplayerLauf;
+
+    const multiplayerLaufAktuell =
+        () =>
+            window.reservatMultiplayerLauf ===
+                multiplayerLauf &&
+            SugarCube.State.passage === "Spielfeld";
+
+    /* Ende Multiplayer-Ladevorgang beginnen */
+	    /* Multiplayer-Listener kontrolliert starten */
+
+    const multiplayerListenerStarten =
+        function (ref, callback) {
+
+            if (!multiplayerLaufAktuell()) {
+                return;
+            }
+
+            const beenden =
+                window.firebaseOnValue(
+                    ref,
+                    function (snapshot) {
+
+                        if (!multiplayerLaufAktuell()) {
+                            return;
+                        }
+
+                        return callback(snapshot);
+
+                    }
+                );
+
+            window.reservatMultiplayerListenerStopps.push(
+                beenden
+            );
+
+        };
+
+    /* Ende Multiplayer-Listener kontrolliert starten */
     const ausgabe =
         document.getElementById(
             "schnappschussTest"
@@ -11514,7 +11951,9 @@ async function () {
 
         const schnappschuss =
             await antwort.json();
-
+		if (!multiplayerLaufAktuell()) {
+			return;
+		}
         /* -----------------------------------
         Schnappschuss global bereitstellen
 
@@ -11612,7 +12051,9 @@ const eigenerUserSnapshot =
     await window.firebaseGet(
         eigenerUserRef
     );
-
+if (!multiplayerLaufAktuell()) {
+    return;
+}
 if (!eigenerUserSnapshot.exists()) {
 
     throw new Error(
@@ -11760,6 +12201,9 @@ async function avatarFuerUidLaden(uid) {
                     await window.firebaseGet(
                         userRef
                     );
+					if (!multiplayerLaufAktuell()) {
+						return;
+					}
 
                 if (!userSnapshot.exists()) {
 
@@ -11809,6 +12253,9 @@ async function avatarFuerUidLaden(uid) {
                     await window.zeichneHabiticaAvatar(
                         spieler
                     );
+					if (!multiplayerLaufAktuell()) {
+						return;
+					}
 
                                 avatarNachUid[
                     uid
@@ -11838,7 +12285,9 @@ async function avatarFuerUidLaden(uid) {
 
                 const zzzCanvas =
                     await window.zeichneHabiticaZzz();
-
+if (!multiplayerLaufAktuell()) {
+    return;
+}
                 window.zzzNachUid[
                     uid
                 ] = zzzCanvas;
@@ -12204,12 +12653,17 @@ function () {
 Idle-Prüfung für Test starten
 ----------------------------------- */
 
+/* Vorheriges Prüfintervall beenden */
+
+clearInterval(window.idlePruefIntervall);
+
+/* Neues Prüfintervall starten */
+
 window.idlePruefIntervall =
     setInterval(
         window.idleZustaendePruefen,
         2 * 1000
     );
-
 /* Ende Idle-Prüfintervall */
 
 /* =========================================================
@@ -12220,7 +12674,9 @@ const eigenerAvatarCanvas =
     await window.zeichneHabiticaAvatar(
         eigenerSpieler
     );
-
+if (!multiplayerLaufAktuell()) {
+    return;
+}
 avatarNachUid[
     firebaseUser.uid
 ] = eigenerAvatarCanvas;
@@ -12248,7 +12704,9 @@ vorbereiten
 
 const eigenesZzzCanvas =
     await window.zeichneHabiticaZzz();
-
+if (!multiplayerLaufAktuell()) {
+    return;
+}
 window.zzzNachUid[
     firebaseUser.uid
 ] = eigenesZzzCanvas;
@@ -12284,7 +12742,7 @@ const presenceRef =
     );
 
 
-window.firebaseOnValue(
+multiplayerListenerStarten(
 
     presenceRef,
 
@@ -12352,7 +12810,7 @@ const activityRef =
         "realtime/activity"
     );
 
-window.firebaseOnValue(
+multiplayerListenerStarten(
 
     activityRef,
 
@@ -12401,7 +12859,7 @@ const positionsRef =
     );
 
 
-window.firebaseOnValue(
+multiplayerListenerStarten(
 
     positionsRef,
 
@@ -12592,7 +13050,18 @@ window.kontextAktionAktualisieren();
                 vorherigePosition.y !== eigenePosition.y;
 
             if (positionGeaendert) {
+                /* Inventarposition aktualisieren */
 
+                if (
+                    typeof window.spielerInventarPositionAktualisieren ===
+                    "function"
+                ) {
+
+                    window.spielerInventarPositionAktualisieren();
+
+                }
+
+                /* Ende Inventarposition aktualisieren */
                 const soundKarte =
                     eigenePosition.karte;
 
@@ -12608,7 +13077,9 @@ window.kontextAktionAktualisieren();
                     function () {
 
                         /* Veraltete Position ignorieren */
-
+if (!multiplayerLaufAktuell()) {
+    return;
+}
                         const aktuell =
                             window.aktuelleSpielerPosition;
 
@@ -15831,7 +16302,10 @@ function () {
         return;
     }
 
+/* Alte Avatar-Referenzen verwerfen */
 
+window.avatarNachUid = {};
+window.zzzNachUid = {};
     spielfeld.innerHTML = "";
 	/* -----------------------------------
 Zoom-Ebene für die Spielwelt erzeugen
@@ -16196,9 +16670,7 @@ function (zielPassage) {
 
 &lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="2" name="Spielfeld" tags="" position="925,400" size="100,100">&lt;&lt;nobr&gt;&gt;
 
-&lt;div id=&quot;testversion&quot;&gt;
-    &lt;&lt;print window.multiplayerTestVersion&gt;&gt;
-&lt;/div&gt;
+
 
 
 &lt;!-- =====================================================
@@ -16303,11 +16775,17 @@ function (zielPassage) {
          Status- / Ereigniszeile
          ----------------------------------- --&gt;
 
-    &lt;div id=&quot;ereigniszeile&quot;&gt;
-        &lt;p id=&quot;schnappschussTest&quot;&gt;
-            Schnappschuss wird geprüft …
-        &lt;/p&gt;
+&lt;div id=&quot;ereigniszeile&quot;&gt;
+    &lt;p id=&quot;schnappschussTest&quot;&gt;
+        Schnappschuss wird geprüft …
+    &lt;/p&gt;
+
+    &lt;!-- Versionsanzeige --&gt;
+    &lt;div id=&quot;testversion&quot;&gt;
+        &lt;&lt;print window.multiplayerTestVersion&gt;&gt;
     &lt;/div&gt;
+    &lt;!-- Ende Versionsanzeige --&gt;
+&lt;/div&gt;
     &lt;!-- =================================================
          SPIELFELD / KARTE
          ================================================= --&gt;
@@ -16315,7 +16793,54 @@ function (zielPassage) {
 &lt;/div&gt;
 
     &lt;div id=&quot;spielsteuerung&quot;&gt;
+        &lt;!-- =========================================
+             RESERVAT - SPIELER-HUD
+             ========================================= --&gt;
 
+&lt;div id=&quot;reservatHud&quot;&gt;
+
+    &lt;!-- Erste Reihe --&gt;
+    &lt;div id=&quot;hudFeld1&quot; class=&quot;hudFeld&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;hudFeld2&quot; class=&quot;hudFeld&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;hudFeld3&quot; class=&quot;hudFeld&quot;&gt;
+
+    &lt;!-- Rucksacksymbol --&gt;
+    &lt;img id=&quot;hudRucksack&quot;
+         src=&quot;Daten/Grafiken/HUD_Rucksack.webp&quot;
+         alt=&quot;Rucksack&quot;&gt;
+
+	&lt;/div&gt;
+
+    &lt;!-- Zweite Reihe --&gt;
+    &lt;div id=&quot;hudFeld4&quot; class=&quot;hudFeld&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;hudFeld5&quot; class=&quot;hudFeld&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;hudFeld6&quot; class=&quot;hudFeld&quot;&gt;&lt;/div&gt;
+
+    &lt;!-- Dritte Reihe --&gt;
+    &lt;div id=&quot;hudFeld7&quot; class=&quot;hudFeld&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;hudFeld8&quot; class=&quot;hudFeld&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;hudFeld9&quot; class=&quot;hudFeld&quot;&gt;&lt;/div&gt;
+
+&lt;/div&gt;
+
+        &lt;!-- Ende Spieler-HUD --&gt;
+		&lt;!-- =========================================
+     RESERVAT - ANWESENHEITSLEISTE
+     ========================================= --&gt;
+
+&lt;div id=&quot;hudAnwesenheit&quot;&gt;
+
+    &lt;span class=&quot;hudAnwesenheitsStern&quot;&gt;★&lt;/span&gt;
+    &lt;span class=&quot;hudAnwesenheitsStern&quot;&gt;★&lt;/span&gt;
+    &lt;span class=&quot;hudAnwesenheitsStern&quot;&gt;★&lt;/span&gt;
+    &lt;span class=&quot;hudAnwesenheitsStern&quot;&gt;★&lt;/span&gt;
+    &lt;span class=&quot;hudAnwesenheitsStern&quot;&gt;★&lt;/span&gt;
+    &lt;span class=&quot;hudAnwesenheitsStern&quot;&gt;★&lt;/span&gt;
+    &lt;span class=&quot;hudAnwesenheitsStern&quot;&gt;★&lt;/span&gt;
+
+&lt;/div&gt;
+
+&lt;!-- Ende Anwesenheitsleiste --&gt;
         &lt;!-- =========================================
              INVENTAR-SCHNELLZUGRIFF
 

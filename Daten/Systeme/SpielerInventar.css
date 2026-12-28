@@ -1,0 +1,141 @@
+/* =========================================================
+SPIELERINVENTAR - RUCKSACKSYMBOL IM HUD
+========================================================= */
+
+#hudRucksack {
+    display: block;
+
+    width: 90%;
+    height: 90%;
+
+    object-fit: contain;
+
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Ende Rucksacksymbol im Spieler-HUD */
+/* =========================================================
+SPIELERINVENTAR - INVENTARFENSTER
+========================================================= */
+
+#spielerInventarFenster {
+    position: absolute;
+
+    top: 2%;
+    left: 1%;
+
+    height: 96%;
+    aspect-ratio: 256 / 872;
+
+    box-sizing: border-box;
+
+    background-image: url("../Grafiken/HUD_Inventar_10.webp");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+    z-index: 100;
+
+    opacity: 1;
+    transition: opacity 200ms ease;
+
+    pointer-events: auto;
+
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+/* Inventar auf der rechten Spielfeldseite */
+
+#spielerInventarFenster.inventarRechts {
+    left: auto;
+    right: 1%;
+}
+
+/* Ende rechte Inventarposition */
+/* Passives Inventar */
+
+#spielerInventarFenster.inventarPassiv {
+    opacity: 0.25;
+}
+
+/* Geschlossenes Inventar */
+
+#spielerInventarFenster[hidden] {
+    display: none;
+}
+
+/* Ende Inventarfenster */
+/* =========================================================
+SPIELERINVENTAR - BEDIENBEREICH UND INVENTARRASTER
+========================================================= */
+
+#spielerInventarBedienbereich {
+    position: absolute;
+
+    top: 4.5%;
+    left: 7%;
+    width: 86%;
+    height: 6.5%;
+
+    box-sizing: border-box;
+    border: 1px dashed #cccccc;
+}
+
+#spielerInventarRaster {
+    position: absolute;
+
+    top: 12%;
+    left: 6.5%;
+    width: 87%;
+    height: 85%;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+
+    gap: 0;
+
+    box-sizing: border-box;
+    border: 1px solid #4488cc;
+}
+
+.spielerInventarFeld {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 0;
+
+    box-sizing: border-box;
+    border: 1px dashed #cccccc;
+
+    overflow: hidden;
+}
+
+/* Ende Bedienbereich und Inventarraster */
+/* =========================================================
+SPIELERINVENTAR - GEGENSTANDSGRAFIKEN
+========================================================= */
+
+.spielerInventarGegenstand {
+    display: block;
+
+    width: 90%;
+    height: 90%;
+
+    object-fit: contain;
+
+    cursor: pointer;
+
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Ende Spielerinventar - Gegenstandsgrafiken */

@@ -1,6 +1,12 @@
 {
     "eintraege": [
 		{
+            "version": "0.474",
+            "datum": "2026-12-28",
+            "titel": "Spielerkarte im neuen UI wieder eingeblendet",
+            "text": "Die Spielerkarte war durch den Umbau verschwunden - ist jetzt wieder da."
+        },
+		{
             "version": "0.473",
             "datum": "2026-12-28",
             "titel": "Rucksack hinzu UI umbau gestartet",

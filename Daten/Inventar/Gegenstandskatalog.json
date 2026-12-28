@@ -1,0 +1,50 @@
+{
+    "zeitung_24": {
+        "name": "Wild am Sonntag – Ausgabe 24",
+        "kategorie": "zeitungen",
+        "ausgabe": 24,
+        "grafik": null,
+        "stapelbar": false,
+        "maxStapel": 1,
+        "benutzbar": true,
+        "verbrauchbar": false,
+        "aktion": "zeitungLesen",
+        "url": "https://zerflixt.github.io/Wild-am-Sonntag-24/?quelle=reservat"
+    },
+    "zeitung_25": {
+        "name": "Wild am Sonntag – Ausgabe 25",
+        "kategorie": "zeitungen",
+        "ausgabe": 25,
+        "grafik": "Daten/Icons/icon-wild-am-sonntag.png",
+        "stapelbar": false,
+        "maxStapel": 1,
+        "benutzbar": true,
+        "verbrauchbar": false,
+        "aktion": "zeitungLesen",
+        "url": "https://zerflixt.github.io/Wild-am-Sonntag-25/"
+    },
+    "zeitung_26": {
+        "name": "Wild am Sonntag – Ausgabe 26",
+        "kategorie": "zeitungen",
+        "ausgabe": 26,
+        "grafik": "Daten/Icons/icon-wild-am-sonntag26.png",
+        "stapelbar": false,
+        "maxStapel": 1,
+        "benutzbar": true,
+        "verbrauchbar": false,
+        "aktion": "zeitungLesen",
+        "url": "https://zerflixt.github.io/Wild-am-Sonntag-26/"
+    },
+    "zeitung_27": {
+        "name": "Wild am Sonntag – Ausgabe 27",
+        "kategorie": "zeitungen",
+        "ausgabe": 27,
+        "grafik": "Daten/Icons/icon-wild-am-sonntag27.png",
+        "stapelbar": false,
+        "maxStapel": 1,
+        "benutzbar": true,
+        "verbrauchbar": false,
+        "aktion": "zeitungLesen",
+        "url": "https://zerflixt.github.io/Wild-am-Sonntag-27/"
+    }
+}

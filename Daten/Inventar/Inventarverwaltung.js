@@ -2,7 +2,115 @@
 /* =========================================================
 INVENTARVERWALTUNG
 ========================================================= */
+/* =========================================================
+INVENTAR - GEGENSTANDSKATALOG LADEN
+========================================================= */
 
+window.inventarGegenstandskatalogLadevorgang = null;
+
+window.inventarGegenstandskatalogLaden = function () {
+
+    if (!window.inventarGegenstandskatalogLadevorgang) {
+
+        window.inventarGegenstandskatalogLadevorgang =
+            fetch(
+                "Daten/Inventar/Gegenstandskatalog.json",
+                { cache: "no-cache" }
+            )
+            .then(function (antwort) {
+
+                if (!antwort.ok) {
+                    throw new Error("HTTP " + antwort.status);
+                }
+
+                return antwort.json();
+
+            })
+            .catch(function (fehler) {
+
+                console.error(
+                    "Gegenstandskatalog konnte nicht geladen werden:",
+                    fehler
+                );
+
+                window.inventarGegenstandskatalogLadevorgang = null;
+
+                return null;
+
+            });
+
+    }
+
+    return window.inventarGegenstandskatalogLadevorgang;
+
+};
+
+/* Ende Inventar - Gegenstandskatalog laden */
+/* =========================================================
+INVENTAR - VORHANDENE GEGENSTAENDE AUSLESEN
+========================================================= */
+
+window.inventarGegenstaendeAuslesen = async function (inventarSnapshot = null) {
+
+    const user = window.firebaseAuth?.currentUser;
+
+    if (!user) return null;
+
+    try {
+
+        const katalog =
+            await window.inventarGegenstandskatalogLaden();
+
+        if (!katalog) return null;
+
+        const inventarRef = window.firebaseRef(
+            window.firebaseDatabase,
+            "spieler/" + user.uid + "/intern/inventar"
+        );
+
+        const snapshot =
+            inventarSnapshot ?? await window.firebaseGet(inventarRef);
+
+        if (window.firebaseAuth?.currentUser?.uid !== user.uid) {
+            return null;
+        }
+
+        const inventar = snapshot.val() || {};
+
+        const gegenstaende = [];
+
+        for (const [id, definition] of Object.entries(katalog)) {
+
+            const besitz =
+                inventar[definition.kategorie]?.[definition.ausgabe];
+
+            if (besitz == null) continue;
+
+            gegenstaende.push({
+                id: id,
+                menge: 1,
+                definition: definition,
+                besitz: besitz
+            });
+
+        }
+
+        return gegenstaende;
+
+    } catch (fehler) {
+
+        console.error(
+            "Inventar konnte nicht ausgelesen werden:",
+            fehler
+        );
+
+        return null;
+
+    }
+
+};
+
+/* Ende Inventar - vorhandene Gegenstaende auslesen */
 /* =========================================================
 INVENTAR - GEGENSTANDSBESITZ PRÜFEN
 

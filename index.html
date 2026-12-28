@@ -1233,12 +1233,56 @@ RESERVAT - ANWESENHEITSLEISTE
 }
 
 .hudAnwesenheitsStern {
-    font-size: clamp(16px, 9cqw, 32px);
-    line-height: 1;
+    display: block;
 
-    color: #d4ad4b;
+    width: clamp(16px, 9cqw, 32px);
+    max-width: 100%;
+    height: auto;
+
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+
+    pointer-events: auto;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+/* Anwesenheitssterne - Darstellungszustaende */
+
+.hudAnwesenheitsStern {
+    filter: grayscale(1);
+    opacity: 0.45;
 }
 
+.hudAnwesenheitsStern.aktiv {
+    filter: none;
+    opacity: 1;
+}
+
+.hudAnwesenheitsStern.magisch {
+    filter: none;
+    opacity: 1;
+
+    animation: hudSternPulsieren 6s ease-in-out infinite;
+}
+
+@keyframes hudSternPulsieren {
+    0%, 100% {
+        filter: brightness(1);
+    }
+
+    50% {
+        filter: brightness(1.2);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hudAnwesenheitsStern.magisch {
+        animation: none;
+    }
+}
+
+/* Ende Anwesenheitssterne - Darstellungszustaende */
 /* Anwesenheitsleiste im Querformat */
 
 @media (orientation: landscape) and (max-height: 700px) {
@@ -1311,9 +1355,9 @@ Höhenbegrenzung des HUD im Querformat
         container-type: normal;
     }
 
-    #hudAnwesenheit .hudAnwesenheitsStern {
-        font-size: min(var(--sternGroesse), 9cqw);
-    }
+	#hudAnwesenheit .hudAnwesenheitsStern {
+		width: min(var(--sternGroesse), 9cqw);
+	}
 
 }
 
@@ -2729,7 +2773,7 @@ cursor: pointer;
 TESTVERSION
 ========================================================= */
 
-window.multiplayerTestVersion = "0.474";
+window.multiplayerTestVersion = "0.475";
 
 /* Ende Testversion */
 /* =========================================================
@@ -2820,7 +2864,7 @@ ZENTRALE TAGESZEITSTEUERUNG LADEN
 
 window.reservatTageszeitGeladen =
     importScripts(
-        "Daten/Systeme/ReservatTageszeit.js?v=4"
+        "Daten/Systeme/ReservatTageszeit.js?v=5"
     );
 
 /* Ende zentrale Tageszeitsteuerung laden */
@@ -2830,7 +2874,7 @@ RESERVAT - ANWESENHEITSTRACKER LADEN
 
 window.reservatAnwesenheitGeladen =
     importScripts(
-        "Daten/Systeme/ReservatAnwesenheit.js?v=2"
+        "Daten/Systeme/ReservatAnwesenheit.js?v=4"
     );
 
 /* Ende Anwesenheitstracker laden */
@@ -16845,13 +16889,13 @@ function (zielPassage) {
 
 &lt;div id=&quot;hudAnwesenheit&quot;&gt;
 
-    &lt;span class=&quot;hudAnwesenheitsStern&quot;&gt;★&lt;/span&gt;
-    &lt;span class=&quot;hudAnwesenheitsStern&quot;&gt;★&lt;/span&gt;
-    &lt;span class=&quot;hudAnwesenheitsStern&quot;&gt;★&lt;/span&gt;
-    &lt;span class=&quot;hudAnwesenheitsStern&quot;&gt;★&lt;/span&gt;
-    &lt;span class=&quot;hudAnwesenheitsStern&quot;&gt;★&lt;/span&gt;
-    &lt;span class=&quot;hudAnwesenheitsStern&quot;&gt;★&lt;/span&gt;
-    &lt;span class=&quot;hudAnwesenheitsStern&quot;&gt;★&lt;/span&gt;
+    &lt;img class=&quot;hudAnwesenheitsStern&quot; src=&quot;Daten/Grafiken/HUD_Stern_Normal.webp&quot; alt=&quot;&quot;&gt;
+    &lt;img class=&quot;hudAnwesenheitsStern&quot; src=&quot;Daten/Grafiken/HUD_Stern_Normal.webp&quot; alt=&quot;&quot;&gt;
+    &lt;img class=&quot;hudAnwesenheitsStern&quot; src=&quot;Daten/Grafiken/HUD_Stern_Normal.webp&quot; alt=&quot;&quot;&gt;
+    &lt;img class=&quot;hudAnwesenheitsStern&quot; src=&quot;Daten/Grafiken/HUD_Stern_Normal.webp&quot; alt=&quot;&quot;&gt;
+    &lt;img class=&quot;hudAnwesenheitsStern&quot; src=&quot;Daten/Grafiken/HUD_Stern_Normal.webp&quot; alt=&quot;&quot;&gt;
+    &lt;img class=&quot;hudAnwesenheitsStern&quot; src=&quot;Daten/Grafiken/HUD_Stern_Normal.webp&quot; alt=&quot;&quot;&gt;
+    &lt;img class=&quot;hudAnwesenheitsStern&quot; src=&quot;Daten/Grafiken/HUD_Stern_Normal.webp&quot; alt=&quot;&quot;&gt;
 
 &lt;/div&gt;
 
@@ -17074,6 +17118,7 @@ function (zielPassage) {
     &lt;&lt;run window.schnappschussTestenUndAvatarZeigen()&gt;&gt;
     &lt;&lt;run window.zeitung25SymbolAktualisieren()&gt;&gt;
 	&lt;&lt;run window.zeitungAktuellSymbolAktualisieren()&gt;&gt;
+	&lt;&lt;run window.reservatAnwesenheitGeladen.then(() =&gt; window.reservatAnwesenheitslistenerStarten())&gt;&gt;
 &lt;&lt;/done&gt;&gt;
 
 

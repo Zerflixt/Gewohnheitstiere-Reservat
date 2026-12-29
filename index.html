@@ -2773,7 +2773,7 @@ cursor: pointer;
 TESTVERSION
 ========================================================= */
 
-window.multiplayerTestVersion = "0.476";
+window.multiplayerTestVersion = "0.477";
 
 /* Ende Testversion */
 /* =========================================================
@@ -11363,48 +11363,73 @@ async function () {
         return true;
     }
 
+    if (window.githubSpriteListeLadevorgang) {
+        return window.githubSpriteListeLadevorgang;
+    }
+
     const adresse =
         "https://api.github.com/repos/HabitRPG/habitica-images/git/trees/main?recursive=1";
 
-    try {
+    const controller = new AbortController();
 
-        const antwort =
-            await fetch(adresse);
+    const timer = setTimeout(function () {
+        controller.abort();
+    }, 10000);
 
-        if (!antwort.ok) {
+    const ladevorgang = (async function () {
 
-            throw new Error(
-                "GitHub HTTP-Fehler: " +
-                antwort.status
+        try {
+
+            const antwort = await fetch(adresse, {
+                signal: controller.signal
+            });
+
+            if (!antwort.ok) {
+                throw new Error(
+                    "GitHub HTTP-Fehler: " + antwort.status
+                );
+            }
+
+            const daten = await antwort.json();
+
+            window.githubSpriteListe = daten.tree.filter(
+                eintrag =>
+                    eintrag.type === "blob" &&
+                    eintrag.path.endsWith(".png")
             );
+
+            return true;
+
+        } catch (fehler) {
+
+            console.warn(
+                "GitHub-Sprite-Liste nicht verfügbar:",
+                fehler
+            );
+
+            return false;
+
+        } finally {
+
+            clearTimeout(timer);
+
         }
 
-        const daten =
-            await antwort.json();
+    })();
 
-        window.githubSpriteListe =
-            daten.tree.filter(
-                function (eintrag) {
+    window.githubSpriteListeLadevorgang = ladevorgang;
 
-                    return (
-                        eintrag.type === "blob" &&
-                        eintrag.path.endsWith(".png")
-                    );
-                }
-            );
+    try {
 
-        return true;
+        return await ladevorgang;
 
-    } catch (fehler) {
+    } finally {
 
-        console.error(
-            "GitHub-Sprite-Liste konnte nicht geladen werden:",
-            fehler
-        );
+        window.githubSpriteListeLadevorgang = null;
 
-        return false;
     }
-};
+
+}; /* Ende GitHub-Sprite-Liste laden */
 
 
 /* -----------------------------------
@@ -11730,151 +11755,219 @@ Avatar auf Canvas zeichnen
 /* -----------------------------------
 Habitica-Zzz auf eigenes Canvas zeichnen
 ----------------------------------- */
+/* =========================================================
+AVATAR - GRAFIK MIT ZEITBEGRENZUNG LADEN
+========================================================= */
 
+window.reservatAvatarBildLaden =
+function (adresse, wartezeit = 5000) {
+
+    return new Promise(function (resolve, reject) {
+
+        const bild = new Image();
+
+        if (adresse.startsWith("https://")) {
+            bild.crossOrigin = "anonymous";
+        }
+
+        function abschliessen(fehler) {
+
+            clearTimeout(timer);
+
+            bild.onload = null;
+            bild.onerror = null;
+
+            if (fehler) {
+                reject(fehler);
+            } else {
+                resolve(bild);
+            }
+
+        }
+
+        const timer = setTimeout(function () {
+
+            abschliessen(
+                new Error("Grafik-Ladezeit überschritten: " + adresse)
+            );
+
+        }, wartezeit);
+
+        bild.onload = function () {
+            abschliessen();
+        };
+
+        bild.onerror = function () {
+
+            abschliessen(
+                new Error("Grafik konnte nicht geladen werden: " + adresse)
+            );
+
+        };
+
+        bild.src = adresse;
+
+    });
+
+};
+
+/* Ende Avatar - Grafik mit Zeitbegrenzung laden */
 window.zeichneHabiticaZzz =
 async function () {
 
-    /* -----------------------------------
-    Zzz-Datei über vorhandene
-    GitHub-Sprite-Suche finden
-    ----------------------------------- */
-
-    const adresse =
-        window.findeGitHubSpriteAdresse({
-            dateiname: "zzz.png"
-        });
-
-
-    /* -----------------------------------
-    Zzz-Bild laden
-    ----------------------------------- */
-
-    const bild =
-        new Image();
-
-    bild.crossOrigin =
-        "anonymous";
-
-    await new Promise(
-        function (resolve, reject) {
-
-            bild.onload =
-                resolve;
-
-            bild.onerror =
-                reject;
-
-            bild.src =
-                adresse;
-
-        } /* Ende Bild-Ladevorgang */
-    );
-
-
-    /* -----------------------------------
-    Gleiches Koordinatensystem wie Avatar
-    ----------------------------------- */
-
-    const canvas =
-        document.createElement(
-            "canvas"
-        );
+    const canvas = document.createElement("canvas");
 
     canvas.width = 141;
     canvas.height = 147;
 
+    try {
 
-    /* -----------------------------------
-    Zzz exakt wie im erfolgreichen Test
-    bei 0,0 zeichnen
-    ----------------------------------- */
+        const bild = await window.reservatAvatarBildLaden(
+            "Daten/Grafiken/AvatarFallback/zzz.png"
+        );
 
-    const context =
-        canvas.getContext("2d");
+        canvas.getContext("2d").drawImage(bild, 0, 0);
 
-    context.drawImage(
-        bild,
-        0,
-        0
-    );
+    } catch (fehler) {
 
+        console.warn("Zzz-Grafik nicht verfügbar:", fehler);
+
+    }
 
     return canvas;
 
 }; /* Ende zeichneHabiticaZzz */
-window.zeichneHabiticaAvatar =
-async function (spieler) {
+/* =========================================================
+AVATAR - ERSATZAVATAR ZEICHNEN
+========================================================= */
 
-    const erfolgreich =
-        await window.ladeGitHubSpriteListe();
+window.zeichneHabiticaErsatzavatar =
+async function () {
 
-    if (!erfolgreich) {
-
-        throw new Error(
-            "GitHub-Sprites konnten nicht geladen werden."
-        );
-    }
-
-
-    const bauplan =
-        window.baueHabiticaAvatar(
-            spieler
-        );
-
-
-    const canvas =
-        document.createElement(
-            "canvas"
-        );
+    const canvas = document.createElement("canvas");
 
     canvas.width = 141;
     canvas.height = 147;
 
+    const context = canvas.getContext("2d");
 
-    const context =
-        canvas.getContext("2d");
+    try {
 
-
-    for (const eintrag of bauplan) {
-
-        const bild =
-            new Image();
-
-        bild.crossOrigin =
-            "anonymous";
-
-
-        const adresse =
-            window.findeGitHubSpriteAdresse(
-                eintrag
-            );
-
-
-        await new Promise(
-            function (resolve, reject) {
-
-                bild.onload =
-                    resolve;
-
-                bild.onerror =
-                    reject;
-
-                bild.src =
-                    adresse;
-            }
+        const bild = await window.reservatAvatarBildLaden(
+            "Daten/Grafiken/AvatarFallback/ghost.png"
         );
 
+        context.drawImage(bild, 0, 0);
 
-        context.drawImage(
-            bild,
-            0,
-            0
+    } catch (fehler) {
+
+        console.warn(
+            "Gespenster-Grafik nicht verfügbar:",
+            fehler
         );
+
+		/* Notfallgespenst ohne externe Grafik */
+
+		context.fillStyle = "#eeeeee";
+		context.beginPath();
+		context.arc(70, 65, 30, Math.PI, 0);
+		context.lineTo(100, 105);
+		context.lineTo(85, 95);
+		context.lineTo(70, 105);
+		context.lineTo(55, 95);
+		context.lineTo(40, 105);
+		context.closePath();
+		context.fill();
+
+		context.fillStyle = "#333333";
+		context.fillRect(55, 58, 8, 12);
+		context.fillRect(77, 58, 8, 12);
+
+		/* Ende Notfallgespenst */
+
     }
 
-
     return canvas;
-};
+
+}; /* Ende Ersatzavatar zeichnen */
+window.zeichneHabiticaAvatar =
+async function (spieler) {
+
+    const ladeende = performance.now() + 10000;
+
+    function restzeitErmitteln() {
+
+        const restzeit = ladeende - performance.now();
+
+        if (restzeit <= 0) {
+
+            throw new Error(
+                "Avatar-Gesamtladezeit überschritten."
+            );
+
+        }
+
+        return restzeit;
+
+    }
+
+    try {
+
+        const erfolgreich =
+            await window.ladeGitHubSpriteListe();
+
+        restzeitErmitteln();
+
+        if (!erfolgreich) {
+
+            throw new Error(
+                "GitHub-Sprites konnten nicht geladen werden."
+            );
+
+        }
+
+        const bauplan =
+            window.baueHabiticaAvatar(spieler);
+
+        const canvas = document.createElement("canvas");
+
+        canvas.width = 141;
+        canvas.height = 147;
+
+        const context = canvas.getContext("2d");
+
+        for (const eintrag of bauplan) {
+
+            const adresse =
+                window.findeGitHubSpriteAdresse(eintrag);
+
+            const bild =
+                await window.reservatAvatarBildLaden(
+                    adresse,
+                    Math.min(5000, restzeitErmitteln())
+                );
+
+            restzeitErmitteln();
+
+            context.drawImage(bild, 0, 0);
+
+        }
+
+        return canvas;
+
+    } catch (fehler) {
+
+        console.warn(
+            "Originalavatar nicht verfügbar:",
+            spieler?.profile?.name,
+            fehler
+        );
+
+        return await window.zeichneHabiticaErsatzavatar();
+
+    }
+
+}; /* Ende Habitica-Avatar zeichnen */
 
 /* =========================================================
 MULTIPLAYER - LISTENER VERWALTEN
@@ -11882,6 +11975,7 @@ MULTIPLAYER - LISTENER VERWALTEN
 
 window.reservatMultiplayerListenerStopps = [];
 window.reservatMultiplayerLauf = null;
+window.reservatPositionsLadeTimer = null;
 
 window.reservatMultiplayerBeenden =
 function () {
@@ -11897,7 +11991,12 @@ function () {
 
     clearInterval(window.idlePruefIntervall);
     window.idlePruefIntervall = null;
+/* Positionsladezeit beenden */
 
+clearTimeout(window.reservatPositionsLadeTimer);
+window.reservatPositionsLadeTimer = null;
+
+/* Ende Positionsladezeit beenden */
 }; /* Ende reservatMultiplayerBeenden */
 
 
@@ -11918,7 +12017,7 @@ Schnappschuss laden + Zerflixt finden
 ----------------------------------- */
 
 window.schnappschussTestenUndAvatarZeigen =
-async function () {
+async function (wiederholungsversuch = false) {
     /* Neuen Multiplayer-Ladevorgang beginnen */
 
     window.reservatMultiplayerBeenden();
@@ -11935,36 +12034,79 @@ async function () {
             SugarCube.State.passage === "Spielfeld";
 
     /* Ende Multiplayer-Ladevorgang beginnen */
-	    /* Multiplayer-Listener kontrolliert starten */
+/* Multiplayer-Listener kontrolliert starten */
 
-    const multiplayerListenerStarten =
-        function (ref, callback) {
+const multiplayerListenerFehler = function (fehler) {
 
-            if (!multiplayerLaufAktuell()) {
-                return;
-            }
+    if (!multiplayerLaufAktuell()) {
+        return;
+    }
 
-            const beenden =
-                window.firebaseOnValue(
-                    ref,
-                    function (snapshot) {
+    if (window.reservatPositionsLadeTimer !== null) {
 
-                        if (!multiplayerLaufAktuell()) {
-                            return;
-                        }
+        ladefehlerBehandeln(fehler);
 
-                        return callback(snapshot);
+    } else {
+
+        console.error(
+            "Multiplayer-Listener-Fehler im laufenden Spiel:",
+            fehler
+        );
+
+    }
+
+};
+
+const multiplayerListenerStarten =
+    function (ref, callback) {
+
+        if (!multiplayerLaufAktuell()) {
+            return;
+        }
+
+        const beenden =
+            window.firebaseOnValue(
+                ref,
+
+                async function (snapshot) {
+
+                    if (!multiplayerLaufAktuell()) {
+                        return;
+                    }
+
+                    try {
+
+                        await callback(snapshot);
+
+                    } catch (fehler) {
+
+                        multiplayerListenerFehler(fehler);
 
                     }
-                );
 
-            window.reservatMultiplayerListenerStopps.push(
-                beenden
+                },
+
+                function (fehler) {
+
+                    multiplayerListenerFehler(fehler);
+
+                }
             );
 
-        };
+        if (!multiplayerLaufAktuell()) {
 
-    /* Ende Multiplayer-Listener kontrolliert starten */
+            beenden();
+            return;
+
+        }
+
+        window.reservatMultiplayerListenerStopps.push(
+            beenden
+        );
+
+    };
+
+/* Ende Multiplayer-Listener kontrolliert starten */
     const ausgabe =
         document.getElementById(
             "schnappschussTest"
@@ -11974,27 +12116,147 @@ async function () {
         document.getElementById(
             "avatarTest"
         );
+/* =========================================================
+MULTIPLAYER - LADEFEHLER UND WIEDERHOLUNG
+========================================================= */
 
+const ladefehlerBehandeln = function (fehler) {
 
-    try {
+    if (!multiplayerLaufAktuell()) {
+        return;
+    }
 
-		const antwort =
-			await fetch(
-				"Daten/Schnappschuss_aktuell.json",
-				{ cache: "no-store" }
-			);
+    const ladephase = ausgabe?.textContent || "Reservat";
 
+    console.error(
+        "Reservat-Ladefehler:",
+        ladephase,
+        fehler
+    );
 
-        if (!antwort.ok) {
+    window.reservatMultiplayerBeenden();
 
-            throw new Error(
-                "Schnappschuss konnte nicht geladen werden."
-            );
+    if (!wiederholungsversuch) {
+
+        if (ausgabe) {
+
+            ausgabe.textContent =
+                "Ladefehler - neuer Versuch in 3 Sekunden ...";
+
         }
 
+        /* Kennung für die Wartezeit setzen */
 
-        const schnappschuss =
-            await antwort.json();
+        const warteLauf = {};
+
+        window.reservatMultiplayerLauf = warteLauf;
+
+        setTimeout(function () {
+
+            if (
+                window.reservatMultiplayerLauf !== warteLauf ||
+                SugarCube.State.passage !== "Spielfeld" ||
+                !window.firebaseAuth?.currentUser
+            ) {
+                return;
+            }
+
+            window.schnappschussTestenUndAvatarZeigen(true);
+
+        }, 3000);
+
+} else {
+
+    if (ausgabe) {
+
+        ausgabe.textContent =
+            "Ladefehler: " + ladephase + " ";
+
+        /* Schaltfläche für manuellen Ladeversuch */
+
+        const erneutTaste =
+            document.createElement("button");
+
+        erneutTaste.type = "button";
+
+        erneutTaste.textContent =
+            "Erneut versuchen";
+
+        erneutTaste.addEventListener(
+            "click",
+            function (ereignis) {
+
+                ereignis.stopPropagation();
+
+                if (
+                    SugarCube.State.passage !== "Spielfeld" ||
+                    !window.firebaseAuth?.currentUser ||
+                    window.reservatMultiplayerLauf !== null
+                ) {
+                    return;
+                }
+
+                erneutTaste.disabled = true;
+
+                window.schnappschussTestenUndAvatarZeigen();
+
+            },
+            { once: true }
+        );
+
+        ausgabe.appendChild(erneutTaste);
+
+        /* Ende Schaltfläche für manuellen Ladeversuch */
+
+    }
+
+}
+
+}; /* Ende Ladefehler behandeln */
+
+    try {
+		ausgabe.textContent = "Schnappschuss wird geladen ...";
+		/* Schnappschuss mit Zeitbegrenzung laden */
+
+		const schnappschussController =
+			new AbortController();
+
+		const schnappschussTimer =
+			setTimeout(function () {
+				schnappschussController.abort();
+			}, 15000);
+
+		let schnappschuss;
+
+		try {
+
+			const antwort =
+				await fetch(
+					"Daten/Schnappschuss_aktuell.json",
+					{
+						cache: "no-store",
+						signal: schnappschussController.signal
+					}
+				);
+
+			if (!antwort.ok) {
+
+				throw new Error(
+					"Schnappschuss konnte nicht geladen werden."
+				);
+
+			}
+
+			schnappschuss =
+				await antwort.json();
+
+		} finally {
+
+			clearTimeout(schnappschussTimer);
+
+		}
+
+		/* Ende Schnappschuss mit Zeitbegrenzung laden */
 		if (!multiplayerLaufAktuell()) {
 			return;
 		}
@@ -12090,11 +12352,39 @@ const eigenerUserRef =
         window.firebaseDatabase,
         "users/" + firebaseUser.uid
     );
+ausgabe.textContent = "Spielerdaten werden geladen ...";
+/* Eigene Spielerdaten mit Zeitbegrenzung laden */
 
-const eigenerUserSnapshot =
-    await window.firebaseGet(
-        eigenerUserRef
-    );
+let eigenerUserTimer;
+let eigenerUserSnapshot;
+
+try {
+
+    eigenerUserSnapshot =
+        await Promise.race([
+            window.firebaseGet(eigenerUserRef),
+
+            new Promise(function (resolve, reject) {
+
+                eigenerUserTimer =
+                    setTimeout(function () {
+
+                        reject(new Error(
+                            "Firebase-Spielerdaten: Ladezeit überschritten."
+                        ));
+
+                    }, 15000);
+
+            })
+        ]);
+
+} finally {
+
+    clearTimeout(eigenerUserTimer);
+
+}
+
+/* Ende eigene Spielerdaten mit Zeitbegrenzung laden */
 if (!multiplayerLaufAktuell()) {
     return;
 }
@@ -12717,7 +13007,7 @@ window.idlePruefIntervall =
 /* =========================================================
 EIGENEN AVATAR BAUEN
 ========================================================= */
-
+ausgabe.textContent = "Avatar wird geladen ...";
 const eigenerAvatarCanvas =
     await window.zeichneHabiticaAvatar(
         eigenerSpieler
@@ -12771,7 +13061,7 @@ Statusmeldung
 if (ausgabe) {
 
     ausgabe.textContent =
-        "? Multiplayer-Spieler geladen";
+        "Spielerposition wird geladen ...";
 }
 
 
@@ -12782,7 +13072,20 @@ if (avatarPlatz) {
 /* -----------------------------------
 Presence aller Spieler beobachten
 ----------------------------------- */
+/* Positionsladezeit überwachen */
 
+window.reservatPositionsLadeTimer =
+    setTimeout(function () {
+
+        ladefehlerBehandeln(
+            new Error(
+                "Spielerposition: Ladezeit überschritten."
+            )
+        );
+
+    }, 15000);
+
+/* Ende Positionsladezeit überwachen */
 const presenceRef =
     window.firebaseRef(
         window.firebaseDatabase,
@@ -13242,7 +13545,12 @@ if (
         } /* Ende Ladebildschirm vorhanden */
 
         /* Ende Ladebildschirm entfernen */
+		/* Positionsladevorgang erfolgreich abgeschlossen */
 
+		clearTimeout(window.reservatPositionsLadeTimer);
+		window.reservatPositionsLadeTimer = null;
+
+		/* Ende Positionsladevorgang erfolgreich abgeschlossen */
 
         /* -----------------------------------
         Bereits geladene Avatare aktualisieren
@@ -13285,20 +13593,13 @@ if (
 );
 
 /* Ende alle Positionen beobachten */
+
     } catch (fehler) {
 
-        console.error(
-            "Avatar konnte nicht geladen werden:",
-            fehler
-        );
+        ladefehlerBehandeln(fehler);
 
-
-        if (avatarPlatz) {
-
-            avatarPlatz.textContent =
-                "? Avatar konnte nicht geladen werden.";
-        }
     }
+
 };
 
 /* Ende Schnappschuss + Habitica-Avatar */

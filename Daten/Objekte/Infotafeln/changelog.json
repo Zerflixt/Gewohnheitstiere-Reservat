@@ -1,6 +1,12 @@
 {
     "eintraege": [
 		{
+            "version": "0.477",
+            "datum": "2026-12-29",
+            "titel": "Robustheitsupdate",
+            "text": "Da ein unbestimmter Ladefehler bei Haferkeks Probleme gemacht hat habe ich den gesamten Ladenprozess robuster gemacht. Diverse Fallbacks eingebaut und die einzelnen Ladeschritte die hängen bleiben können mit timern und Wiederholungsmöglichkeit versehen."
+        },
+		{
             "version": "0.476",
             "datum": "2026-12-29",
             "titel": "Klassensymbole statt Sterne",

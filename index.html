@@ -2773,7 +2773,7 @@ cursor: pointer;
 TESTVERSION
 ========================================================= */
 
-window.multiplayerTestVersion = "0.475";
+window.multiplayerTestVersion = "0.476";
 
 /* Ende Testversion */
 /* =========================================================
@@ -2874,7 +2874,7 @@ RESERVAT - ANWESENHEITSTRACKER LADEN
 
 window.reservatAnwesenheitGeladen =
     importScripts(
-        "Daten/Systeme/ReservatAnwesenheit.js?v=4"
+        "Daten/Systeme/ReservatAnwesenheit.js?v=5"
     );
 
 /* Ende Anwesenheitstracker laden */
@@ -12147,7 +12147,11 @@ window.spielerkartenEigenerSpieler =
 
 /* Ende eigenen Spieler bereitstellen */
 
+/* Anwesenheitssymbole an Habitica-Klasse anpassen */
 
+window.reservatAnwesenheitssterneAktualisieren?.();
+
+/* Ende Anwesenheitssymbole anpassen */
 
 /* -----------------------------------
 Avatare beider Spieler bauen

@@ -1,6 +1,12 @@
 {
     "eintraege": [
 		{
+            "version": "0.476",
+            "datum": "2026-12-29",
+            "titel": "Klassensymbole statt Sterne",
+            "text": "Um einen ersten Bezug zur Habitica Klasse zu bringen werden statt Sterne jetzt zu den Klassen passende Symbole verwendet"
+        },
+		{
             "version": "0.475",
             "datum": "2026-12-28",
             "titel": "Anwesenheitssterne",

@@ -177,9 +177,28 @@ function (tage) {
     const magisch =
         tage.every(tag => tag === true);
 
-    const grafik = magisch
-        ? "Daten/Grafiken/HUD_Stern_Magisch.webp"
-        : "Daten/Grafiken/HUD_Stern_Normal.webp";
+/* Klassensymbol anhand des Schnappschusses bestimmen */
+
+const klasse =
+    window.spielerkartenEigenerSpieler?.stats?.class;
+
+const klassennamen = {
+    warrior: "Krieger",
+    healer: "Heiler",
+    wizard: "Magier",
+    rogue: "Schurke"
+};
+
+const klassenname = klassennamen[klasse];
+const variante = magisch ? "Magisch" : "Normal";
+
+const grafik = klassenname
+    ? "Daten/Grafiken/HUD_Klassensymbole/HUD_" +
+      klassenname + "_" + variante + ".webp"
+    : "Daten/Grafiken/HUD_Stern_" +
+      variante + ".webp";
+
+/* Ende Klassensymbol bestimmen */
 
     sterne.forEach(function (stern, index) {
 

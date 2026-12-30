@@ -1362,6 +1362,69 @@ Höhenbegrenzung des HUD im Querformat
 }
 
 /* Ende Höhenbegrenzung des HUD */
+/* =========================================================
+HOCHFORMAT - DYNAMISCHE HUD-HOEHENBEGRENZUNG
+========================================================= */
+
+@media (orientation: portrait) {
+
+#spielbereich {
+    height: 100dvh;
+    min-height: 0;
+    container-type: size;
+}
+
+#spielfeld {
+    flex-shrink: 0;
+
+    width: min(
+        100%,
+        max(0px, calc(100cqh - 247px))
+    );
+
+    align-self: center;
+}
+
+    #spielsteuerung {
+
+        flex: 1 1 0px;
+        min-height: 0;
+		padding-bottom: 0;
+
+        container-type: size;
+
+        grid-template-columns:
+            minmax(0, 1fr) minmax(0, 1fr);
+
+        grid-template-rows: auto auto;
+
+        align-content: start;
+    }
+
+    #spielsteuerung > #reservatHud,
+    #spielsteuerung > #bewegungssteuerung {
+
+        width: min(
+            192px,
+            calc((100cqw - 4px) / 2),
+            max(0px, calc(100cqh - 32px))
+        );
+
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+    #spielsteuerung > #reservatHud {
+        justify-self: start;
+    }
+
+    #spielsteuerung > #bewegungssteuerung {
+        justify-self: end;
+    }
+
+}
+
+/* Ende dynamische HUD-Hoehenbegrenzung */
 /* -----------------------------------
 Proportionale Steuerkreuz-Skalierung
 ----------------------------------- */
@@ -2773,7 +2836,7 @@ cursor: pointer;
 TESTVERSION
 ========================================================= */
 
-window.multiplayerTestVersion = "0.477";
+window.multiplayerTestVersion = "0.478";
 
 /* Ende Testversion */
 /* =========================================================
@@ -15544,12 +15607,31 @@ function (canvas, x, y) {
         canvas.avatarGrenzen;
 
 
-    /* -----------------------------------
-       Einheitliche Avatar-Skalierung
-       ----------------------------------- */
+/* -----------------------------------
+   Dynamische Avatar-Skalierung
+   ----------------------------------- */
 
-    const faktor =
-        57.5 / canvas.height;
+let spielfeldSkalierung = 1;
+
+if (window.matchMedia("(orientation: portrait)").matches) {
+
+    const spielbereich =
+        document.getElementById("spielbereich");
+
+    if (spielbereich && spielbereich.clientWidth > 4) {
+
+        const normaleSpielfeldBreite =
+            spielbereich.clientWidth - 4;
+
+        spielfeldSkalierung = Math.min(
+            1,
+            spielfeld.clientWidth / normaleSpielfeldBreite
+        );
+    }
+}
+
+const faktor =
+    (57.5 * spielfeldSkalierung) / canvas.height;
 
     const canvasBreite =
         canvas.width * faktor;

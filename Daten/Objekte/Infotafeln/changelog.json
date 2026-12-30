@@ -3,8 +3,8 @@
 		{
             "version": "0.478",
             "datum": "2026-12-30",
-            "titel": "Robustheitsupdate",
-            "text": "Da ein unbestimmter Ladefehler bei Haferkeks Probleme gemacht hat habe ich den gesamten Ladenprozess robuster gemacht. Diverse Fallbacks eingebaut und die einzelnen Ladeschritte die hängen bleiben können mit timern und Wiederholungsmöglichkeit versehen."
+            "titel": "Display Auto-Zoom",
+            "text": "Auf einem Screenshot von Haferkeks ist mir aufgefallen dass der browser seines smartphones überraschend viel sichtfläche klaut und dadurch die neuen  symbole nicht mehr sichtbar waren. Das hat  mich veranlasst eine bessere Prüfung der verfügbaren sichtbaren Höhe einzubauen und Teile des Reservats entsprechend zu zoomen."
         },
 	
 		{

@@ -1,0 +1,2605 @@
+{
+  "version": 1,
+  "npc": "kapitaen",
+  "name": "Kapitän",
+  "gespraechspauseMinuten": 30,
+  "gespraechsthemen": {
+    "traudel": {
+      "gespraechspauseMinuten": 1440
+    }
+  },
+  "grafiken": {
+    "muerrisch": "NPC_Kapitaen_Muerrisch.webp",
+    "niedergeschlagen": "NPC_Kapitaen_Niedergeschlagen.webp",
+    "erzaehlend": "NPC_Kapitaen_Erzaehlend.webp",
+    "pfeife": "NPC_Kapitaen_Pfeife.webp"
+  },
+  "start": "begruessung",
+  "dialoge": {
+    "begruessung": {
+      "varianten": [
+        {
+          "grafik": "niedergeschlagen",
+          "text": "Lasst mich ein wenig allein. Seit niemand mehr nach Valoria fährt, ist mir nicht nach Gesellschaft.",
+          "antworten": [
+            {
+              "text": "Verzeiht, ich lasse Euch allein.",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": true
+            }
+          },
+          "prioritaet": 100
+        },
+        {
+          "grafik": "muerrisch",
+          "text": "Ihr Gewohnheitstiere seid doch angeblich so fleißige Gesellen. Gibt es nicht irgendwo ein paar wilde Staubmäuse zu fangen?",
+          "antworten": [
+            {
+              "text": "Schon gut, ich bin ja schon weg!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": true
+            }
+          },
+          "prioritaet": 100
+        },
+        {
+          "grafik": "muerrisch",
+          "text": "Ich habe mich doch gerade erst mit {letzterAndererGespraechspartner} unterhalten! Gönnt einem alten Seebären ein wenig Ruhe!",
+          "antworten": [
+            {
+              "text": "Natürlich, Kapitän. Bis später!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": true
+            },
+            "letzterAndererGespraechspartner": {},
+            "minutenSeitAnderemGespraech": {
+              "kleinerAls": 30
+            }
+          },
+          "prioritaet": 100
+        },
+        {
+          "grafik": "niedergeschlagen",
+          "text": "Verzeiht, Euer Majestät. Seit niemand mehr nach Valoria fährt, ist mir nicht nach Gesellschaft.",
+          "antworten": [
+            {
+              "text": "Nun gut. Ich gewähre Euch etwas Ruhe. Bis bald!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": true
+            },
+            "spielername": {
+              "gleich": "Anna-Nas"
+            }
+          },
+          "prioritaet": 110
+        },
+        {
+          "grafik": "muerrisch",
+          "text": "Habt Ihr nicht irgendwo eine Herde zu hüten? Meine Mannschaft durfte früher auch nicht den ganzen Tag am Hafen herumlungern!",
+          "antworten": [
+            {
+              "text": "Na gut, dann kümmere ich mich mal um meine Schäfchen!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": true
+            },
+            "spielername": {
+              "gleich": "Zerflixt"
+            }
+          },
+          "prioritaet": 110
+        },
+        {
+          "grafik": "niedergeschlagen",
+          "text": "Nicht jetzt, Zerflixt. Es gibt Tage, da möchte selbst ein alter Seebär einfach nur seine Ruhe haben.",
+          "antworten": [
+            {
+              "text": "Verstehe ich, Kapitän. Wir sprechen uns später.",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": true
+            },
+            "spielername": {
+              "gleich": "Zerflixt"
+            }
+          },
+          "prioritaet": 110
+        },
+        {
+          "grafik": "pfeife",
+          "text": "Herr Geschichtsschreiber, lasst mir noch ein wenig Zeit, meine Erinnerungen zu ordnen. Große Abenteuer wollen sorgfältig erzählt werden!",
+          "antworten": [
+            {
+              "text": "Natürlich, Kapitän. Ich komme später wieder.",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": true
+            },
+            "spielername": {
+              "gleich": "HOODWATCHER"
+            }
+          },
+          "prioritaet": 110
+        },
+        {
+          "grafik": "muerrisch",
+          "text": "Ihr wollt doch nicht etwa jede meiner Geschichten auf ihren Wahrheitsgehalt überprüfen? Ein wenig dichterische Freiheit muss erlaubt sein!",
+          "antworten": [
+            {
+              "text": "Keine Sorge, Euer Ruf ist bei mir sicher. Bis bald!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": true
+            },
+            "spielername": {
+              "gleich": "HOODWATCHER"
+            }
+          },
+          "prioritaet": 110
+        },
+        {
+          "grafik": "muerrisch",
+          "text": "Habt Ihr nicht ein Königreich zu regieren, Euer Majestät?",
+          "antworten": [
+            {
+              "text": "Ganz recht! Erst baue ich einen Kerker. Bis bald!",
+              "weiter": null
+            },
+            {
+              "text": "Achtet auf Euren Ton, Kapitän!",
+              "weiter": "entschuldigung"
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": true
+            },
+            "spielername": {
+              "gleich": "Anna-Nas"
+            }
+          },
+          "prioritaet": 110
+        },
+        {
+          "grafik": "pfeife",
+          "text": "Euer Majestät! Welch seltene Ehre! Verzeiht, dass ich Euch keinen königlichen Empfang bereiten kann.",
+          "antworten": [
+            {
+              "text": "Sagt mir, Kapitän, wie steht es um Euer Schiff?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Habt Ihr etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "gleich": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Habt Ihr inzwischen etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "groesserAls": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Ich wollte nach dem Rechten sehen. Macht's gut!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "spielername": {
+              "gleich": "Anna-Nas"
+            }
+          },
+          "prioritaet": 50,
+          "aktion": "spielernameMerken"
+        },
+        {
+          "grafik": "niedergeschlagen",
+          "text": "Meine Königin! Einst beförderte ich Eure Untertanen über die Meere. Und nun seht mich an …",
+          "antworten": [
+            {
+              "text": "Was ist denn mit Eurem Schiff geschehen?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Habt Ihr etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "gleich": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Habt Ihr inzwischen etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "groesserAls": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Ich hoffe, Eure Lage bessert sich. Macht's gut!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "spielername": {
+              "gleich": "Anna-Nas"
+            }
+          },
+          "prioritaet": 50,
+          "aktion": "spielernameMerken"
+        },
+        {
+          "grafik": "erzaehlend",
+          "text": "Ah, Euer Majestät! Hätte ich gewusst, dass Ihr mich besucht, hätte ich die königliche Flagge gehisst!",
+          "antworten": [
+            {
+              "text": "Das ehrt Euch! Wie steht es eigentlich um Euer Schiff?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Habt Ihr etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "gleich": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Habt Ihr inzwischen etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "groesserAls": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Nicht nötig, Kapitän! Ich muss leider weiter.",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "spielername": {
+              "gleich": "Anna-Nas"
+            }
+          },
+          "prioritaet": 50,
+          "aktion": "spielernameMerken"
+        },
+        {
+          "grafik": "pfeife",
+          "text": "Ah, Euer Majestät! Ihr duftet heute wieder ganz wunderbar nach Vanille. Welch eine Wohltat zwischen all dem Fischgeruch hier im Hafen!",
+          "antworten": [
+            {
+              "text": "Feine Nase, Kapitän! Ihr riecht wohl mein Badewasser.",
+              "weiter": "vanille"
+            },
+            {
+              "text": "Sagt mir, Kapitän, wie steht es um Euer Schiff?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Ihr alter Schmeichler! Ich muss leider weiter.",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "spielername": {
+              "gleich": "Anna-Nas"
+            }
+          },
+          "prioritaet": 50,
+          "aktion": "spielernameMerken"
+        },
+        {
+          "grafik": "erzaehlend",
+          "text": "Hey, Euch kenne ich doch! Moment, ich hab's gleich … Zerflixt, Hüter der Herde! Es ist mir eine Ehre!",
+          "antworten": [
+            {
+              "text": "Ganz meinerseits! Warum seid Ihr nicht auf Eurem Schiff?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Freut mich, Kapitän! Wisst Ihr, wo Traudel steckt?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "gleich": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Habt Ihr inzwischen etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "groesserAls": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Schön, Euch wiederzusehen! Leider muss ich weiter.",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "spielername": {
+              "gleich": "Zerflixt"
+            },
+            "npcErstgespraech": {
+              "gleich": true
+            }
+          },
+          "prioritaet": 50,
+          "aktion": "spielernameMerken"
+        },
+        {
+          "grafik": "pfeife",
+          "text": "Ah, der Hüter der Herde! Wie ich sehe, habt Ihr Eure Schäfchen noch beisammen!",
+          "antworten": [
+            {
+              "text": "Ja, bislang schon! Wie steht es um Euer Schiff?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Sagt mal, wisst Ihr, wo Traudel steckt?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "gleich": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Habt Ihr inzwischen etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "groesserAls": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Auf mich wartet die Herde. Bis bald, Kapitän!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "spielername": {
+              "gleich": "Zerflixt"
+            },
+            "npcErstgespraech": {
+              "gleich": false
+            }
+          },
+          "prioritaet": 50,
+          "aktion": "spielernameMerken"
+        },
+        {
+          "grafik": "erzaehlend",
+          "text": "Zerflixt! Ein Kapitän und ein Hüter der Herde haben einiges gemeinsam. Wir müssen beide aufpassen, dass uns niemand über Bord geht!",
+          "antworten": [
+            {
+              "text": "Wohl wahr! Warum liegt Euer Schiff eigentlich still?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Sagt mal, wisst Ihr, wo Traudel steckt?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "gleich": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Habt Ihr inzwischen etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "groesserAls": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Dann halte ich mal nach meinen Schäfchen Ausschau. Bis bald!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "spielername": {
+              "gleich": "Zerflixt"
+            },
+            "npcErstgespraech": {
+              "gleich": false
+            }
+          },
+          "prioritaet": 50,
+          "aktion": "spielernameMerken"
+        },
+        {
+          "grafik": "niedergeschlagen",
+          "text": "Ach, Zerflixt! Ihr habt wenigstens noch eine Herde zu hüten. Ich hingegen habe nicht einmal mehr Passagiere.",
+          "antworten": [
+            {
+              "text": "Wie ist es dazu gekommen, Kapitän?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Wisst Ihr wenigstens, wo Traudel steckt?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "gleich": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Habt Ihr inzwischen etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "groesserAls": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Gebt die Hoffnung nicht auf! Ich muss leider weiter.",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "spielername": {
+              "gleich": "Zerflixt"
+            },
+            "npcErstgespraech": {
+              "gleich": false
+            }
+          },
+          "prioritaet": 50,
+          "aktion": "spielernameMerken"
+        },
+        {
+          "grafik": "erzaehlend",
+          "text": "Ah, Herr Geschichtsschreiber! Habt Ihr Feder und Tinte dabei? Meine Abenteuer würden ganze Bücher füllen!",
+          "antworten": [
+            {
+              "text": "Erzählt mir von Eurem größten Abenteuer!",
+              "weiter": "seemannsgarn"
+            },
+            {
+              "text": "Habt Ihr zufällig Neuigkeiten von Traudel?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "gleich": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Habt Ihr inzwischen etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "groesserAls": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Meine Feder braucht eine Pause. Bis bald!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "spielername": {
+              "gleich": "HOODWATCHER"
+            }
+          },
+          "prioritaet": 50,
+          "aktion": "spielernameMerken"
+        },
+        {
+          "grafik": "pfeife",
+          "text": "Herr Geschichtsschreiber! Ich hoffe, Ihr habt in Euren Chroniken ein paar Seiten für einen verdienten Kapitän freigehalten!",
+          "antworten": [
+            {
+              "text": "Das kommt darauf an, was Ihr mit Eurem Schiff erlebt habt!",
+              "weiter": "seemannsgarn"
+            },
+            {
+              "text": "Zunächst: Wisst Ihr, wo Traudel steckt?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "gleich": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Habt Ihr inzwischen etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "groesserAls": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Ich werde sehen, was sich machen lässt. Bis bald!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "spielername": {
+              "gleich": "HOODWATCHER"
+            }
+          },
+          "prioritaet": 50,
+          "aktion": "spielernameMerken"
+        },
+        {
+          "grafik": "niedergeschlagen",
+          "text": "Ach, Herr Geschichtsschreiber! Einst schrieb ich Geschichte, heute schreibe ich nur noch unbezahlte Rechnungen.",
+          "antworten": [
+            {
+              "text": "Was ist denn mit Eurem Schiff passiert?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Habt Ihr wenigstens etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "gleich": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Habt Ihr inzwischen etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "groesserAls": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Es kommen bestimmt wieder bessere Zeiten. Macht's gut!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "spielername": {
+              "gleich": "HOODWATCHER"
+            }
+          },
+          "prioritaet": 50,
+          "aktion": "spielernameMerken"
+        },
+        {
+          "grafik": "muerrisch",
+          "text": "Ach, hier treibt Ihr Euch herum, statt in Valoria die Faulenzien zu vertreiben? Und ich verliere meine Einnahmen!",
+          "antworten": [
+            {
+              "text": "Weiter",
+              "weiter": "einsal_hoffnung"
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "spielername": {
+              "gleich": "Einsal"
+            },
+            "npcErstgespraech": {
+              "gleich": true
+            }
+          },
+          "prioritaet": 50
+        },
+        {
+          "grafik": "pfeife",
+          "text": "*Der Kapitän ignoriert Euch demonstrativ und zieht an seiner Pfeife.*",
+          "antworten": [
+            {
+              "text": "Na, dann eben nicht. Bis bald!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "spielername": {
+              "gleich": "Einsal"
+            },
+            "npcErstgespraech": {
+              "gleich": false
+            }
+          },
+          "prioritaet": 50
+        },
+        {
+          "grafik": "muerrisch",
+          "text": "Kein Wind in den Segeln, keine Münzen im Beutel. Was für elende Zeiten!",
+          "antworten": [
+            {
+              "text": "Kopf hoch, Kapitän! Ich muss weiter.",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "spielername": {
+              "gleich": "Einsal"
+            },
+            "npcErstgespraech": {
+              "gleich": false
+            }
+          },
+          "prioritaet": 50
+        },
+        {
+          "grafik": "niedergeschlagen",
+          "text": "Wie soll ich meine Rechnungen bezahlen, wenn niemand mehr nach Valoria fährt?",
+          "antworten": [
+            {
+              "text": "Ich hoffe, es findet sich eine Lösung. Bis bald, Kapitän!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "spielername": {
+              "gleich": "Einsal"
+            },
+            "npcErstgespraech": {
+              "gleich": false
+            }
+          },
+          "prioritaet": 50
+        },
+        {
+          "grafik": "muerrisch",
+          "text": "Was wollt Ihr, Landratte?",
+          "antworten": [
+            {
+              "text": "Nennt mich nicht Landratte! Ich bin {spielername}!",
+              "weiter": "kennenlernen",
+              "bedingung": {
+                "spielername": {}
+              },
+              "aktion": "spielernameMerken"
+            },
+            {
+              "text": "Landratte?! Warum seid Ihr nicht auf Eurem Schiff?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Bei Eurer Laune gehe ich lieber wieder!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "npcKenntSpielername": {
+              "gleich": false
+            }
+          },
+          "prioritaet": 10
+        },
+        {
+          "grafik": "niedergeschlagen",
+          "text": "Was für elende Zeiten! Und wer seid Ihr nun wieder?",
+          "antworten": [
+            {
+              "text": "Ich bin {spielername}, Kapitän!",
+              "weiter": "kennenlernen",
+              "bedingung": {
+                "spielername": {}
+              },
+              "aktion": "spielernameMerken"
+            },
+            {
+              "text": "Was ist denn mit Eurem Schiff passiert?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Ich lasse Euch lieber allein. Bis bald!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "npcKenntSpielername": {
+              "gleich": false
+            }
+          },
+          "prioritaet": 10
+        },
+        {
+          "grafik": "pfeife",
+          "text": "Na, Landratte? Was verschlägt Euch in den Hafen?",
+          "antworten": [
+            {
+              "text": "Landratte? Mein Name ist {spielername}!",
+              "weiter": "kennenlernen",
+              "bedingung": {
+                "spielername": {}
+              },
+              "aktion": "spielernameMerken"
+            },
+            {
+              "text": "Ich wollte wissen, warum Ihr nicht auf Eurem Schiff seid.",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Nur ein Spaziergang. Bis bald, Kapitän!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "npcKenntSpielername": {
+              "gleich": false
+            }
+          },
+          "prioritaet": 10
+        },
+        {
+          "grafik": "erzaehlend",
+          "text": "Hey, Euch kenne ich doch! Ihr wart doch auch schon in Valoria! Moment, ich hab's gleich … {spielername}!",
+          "antworten": [
+            {
+              "text": "Oh, wie geht es Euch, Kapitän – nicht auf Eurem Schiff?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Ja, hallo Kapitän! Sagt mal, wisst Ihr, wo Traudel steckt?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "gleich": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Habt Ihr inzwischen etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "groesserAls": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Freut mich sehr, Kapitän! Leider muss ich direkt weiter!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "npcKenntSpielername": {
+              "gleich": false
+            },
+            "valoriaBesuche": {
+              "groesserAls": 0
+            },
+            "spielername": {}
+          },
+          "prioritaet": 20,
+          "aktion": "spielernameMerken"
+        },
+        {
+          "grafik": "erzaehlend",
+          "text": "Bei Neptuns Bart! {spielername}! Euch hatte ich doch schon an Bord!",
+          "antworten": [
+            {
+              "text": "Oh, wie geht es Euch, Kapitän – nicht auf Eurem Schiff?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Ja, hallo Kapitän! Sagt mal, wisst Ihr, wo Traudel steckt?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "gleich": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Habt Ihr inzwischen etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "groesserAls": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Freut mich sehr, Kapitän! Leider muss ich direkt weiter!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "npcKenntSpielername": {
+              "gleich": false
+            },
+            "valoriaBesuche": {
+              "groesserAls": 0
+            },
+            "spielername": {}
+          },
+          "prioritaet": 20,
+          "aktion": "spielernameMerken"
+        },
+        {
+          "grafik": "erzaehlend",
+          "text": "Endlich ein vertrautes Gesicht! {spielername}, wenn ich mich recht erinnere?",
+          "antworten": [
+            {
+              "text": "Oh, wie geht es Euch, Kapitän – nicht auf Eurem Schiff?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Ja, hallo Kapitän! Sagt mal, wisst Ihr, wo Traudel steckt?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "gleich": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Habt Ihr inzwischen etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "groesserAls": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Freut mich sehr, Kapitän! Leider muss ich direkt weiter!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "npcKenntSpielername": {
+              "gleich": false
+            },
+            "valoriaBesuche": {
+              "groesserAls": 0
+            },
+            "spielername": {}
+          },
+          "prioritaet": 20,
+          "aktion": "spielernameMerken"
+        },
+        {
+          "grafik": "pfeife",
+          "text": "Ah, {spielername}! Schön, Euch wiederzusehen!",
+          "antworten": [
+            {
+              "text": "Na, Kapitän? Gibt es Neuigkeiten von Eurem Schiff?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Ich freue mich auch! Wisst Ihr, wo Traudel steckt?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "gleich": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Habt Ihr inzwischen etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "groesserAls": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Ich wollte nur kurz nach Euch sehen. Macht's gut, Kapitän!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "npcKenntSpielername": {
+              "gleich": true
+            },
+            "spielername": {}
+          },
+          "prioritaet": 20
+        },
+        {
+          "grafik": "erzaehlend",
+          "text": "Da seid Ihr ja wieder, {spielername}! Was gibt's Neues?",
+          "antworten": [
+            {
+              "text": "Das wollte ich Euch gerade fragen! Was macht Euer Schiff?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Sagt mal, wisst Ihr, wo Traudel steckt?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "gleich": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Habt Ihr inzwischen etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "groesserAls": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Nicht viel. Ich muss leider weiter!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "npcKenntSpielername": {
+              "gleich": true
+            },
+            "spielername": {}
+          },
+          "prioritaet": 20
+        },
+        {
+          "grafik": "niedergeschlagen",
+          "text": "Ach, {spielername}! Gut, dass wenigstens Ihr noch gelegentlich vorbeischaut.",
+          "antworten": [
+            {
+              "text": "Wie geht es Euch und Eurem Schiff, Kapitän?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Habt Ihr etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "gleich": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Habt Ihr inzwischen etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "groesserAls": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Ich wollte nur nach Euch sehen. Macht's gut!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "npcKenntSpielername": {
+              "gleich": true
+            },
+            "spielername": {}
+          },
+          "prioritaet": 20
+        },
+        {
+          "grafik": "pfeife",
+          "text": "Erst {letzterAndererGespraechspartner}, jetzt Ihr! Ist heute etwa der Tag der gestrandeten Kapitäne?",
+          "antworten": [
+            {
+              "text": "Wie geht es Eurem Schiff, Kapitän?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Und wisst Ihr, wo Traudel steckt?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "gleich": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Habt Ihr inzwischen etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "groesserAls": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Ich wollte nur kurz vorbeischauen. Bis bald!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "npcKenntSpielername": {
+              "gleich": true
+            },
+            "spielername": {},
+            "letzterAndererGespraechspartner": {},
+            "minutenSeitAnderemGespraech": {
+              "kleinerAls": 1440
+            }
+          },
+          "prioritaet": 20
+        },
+        {
+          "grafik": "pfeife",
+          "text": "Vor Kurzem hat mich noch {letzterAndererGespraechspartner} besucht. Schön, dass mich wenigstens die Gewohnheitstiere nicht ganz vergessen haben.",
+          "antworten": [
+            {
+              "text": "Natürlich nicht! Wie steht es um Euer Schiff?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Habt Ihr auch etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "gleich": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Habt Ihr inzwischen etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "groesserAls": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Auf bald, Kapitän! Ich muss weiter.",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "npcKenntSpielername": {
+              "gleich": true
+            },
+            "spielername": {},
+            "letzterAndererGespraechspartner": {},
+            "minutenSeitAnderemGespraech": {
+              "kleinerAls": 1440
+            }
+          },
+          "prioritaet": 20
+        },
+        {
+          "grafik": "erzaehlend",
+          "text": "Ah, da seid Ihr ja wieder, {andererNameGleicherKlasse}! Schön, Euch zu sehen!",
+          "antworten": [
+            {
+              "text": "Ich bin doch {spielername}, Kapitän!",
+              "weiter": "namenskorrektur"
+            },
+            {
+              "text": "Fast richtig, Kapitän! Versucht es noch einmal!",
+              "weiter": "namenskorrektur"
+            },
+            {
+              "text": "Da verwechselt Ihr mich wohl. Ich muss ohnehin weiter!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "npcKenntSpielername": {
+              "gleich": true
+            },
+            "spielername": {},
+            "npcTageSeitLetztemGespraech": {
+              "groesserAls": 6.999999988425926
+            },
+            "andererNameGleicherKlasse": {},
+            "spielerklasse": {}
+          },
+          "prioritaet": 20
+        },
+        {
+          "grafik": "erzaehlend",
+          "text": "Ah, {andererNameGleicherKlasse}! Moment … Ihr kommt mir irgendwie bekannt vor!",
+          "antworten": [
+            {
+              "text": "Ich bin doch {spielername}, Kapitän!",
+              "weiter": "namenskorrektur"
+            },
+            {
+              "text": "Fast richtig, Kapitän! Versucht es noch einmal!",
+              "weiter": "namenskorrektur"
+            },
+            {
+              "text": "Da verwechselt Ihr mich wohl. Ich muss ohnehin weiter!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            },
+            "spielername": {
+              "gleich": "HOODWATCHER"
+            },
+            "npcKenntSpielername": {
+              "gleich": true
+            },
+            "npcTageSeitLetztemGespraech": {
+              "groesserAls": 6.999999988425926
+            },
+            "andererNameGleicherKlasse": {},
+            "spielerklasse": {}
+          },
+          "prioritaet": 50
+        },
+        {
+          "grafik": "pfeife",
+          "text": "Ein alter Seebär braucht gelegentlich ein wenig Ruhe. Bis zum nächsten Mal!",
+          "antworten": [
+            {
+              "text": "In Ordnung, Kapitän. Bis bald!",
+              "weiter": null
+            }
+          ]
+        },
+        {
+          "grafik": "pfeife",
+          "text": "Na, was führt Euch heute zu einem alten Seebären?",
+          "antworten": [
+            {
+              "text": "Wie steht es um Euer Schiff?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Wisst Ihr, wo Traudel steckt?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "gleich": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Habt Ihr inzwischen etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "groesserAls": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Ich wollte nur vorbeischauen. Bis bald!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "npcGespraechspauseAktiv": {
+              "gleich": false
+            }
+          },
+          "prioritaet": 1
+        }
+      ]
+    },
+    "entschuldigung": {
+      "grafik": "niedergeschlagen",
+      "text": "Verzeiht, meine Königin! Die Sorgen um mein Schiff haben mich wohl meine Manieren vergessen lassen.",
+      "antworten": [
+        {
+          "text": "Es sei Euch verziehen. Bis bald, Kapitän!",
+          "weiter": null
+        }
+      ]
+    },
+    "einsal_hoffnung": {
+      "grafik": "niedergeschlagen",
+      "text": "Ich hoffe, Ihr findet bald wieder Zeit und Mut, nach Valoria zurückzukehren. Sonst bin ich bald überflüssig.",
+      "antworten": [
+        {
+          "text": "Sorry, man wird sehen … Bis bald!",
+          "weiter": null
+        }
+      ]
+    },
+    "kennenlernen": {
+      "grafik": "erzaehlend",
+      "text": "{spielername} also? Na schön, den Namen werde ich mir merken. Aber eine Landratte seid Ihr trotzdem!",
+      "antworten": [
+        {
+          "text": "Damit kann ich leben! Warum seid Ihr nicht an Bord?",
+          "weiter": "schiff"
+        },
+        {
+          "text": "Sagt mal, kennt Ihr eigentlich Traudel?",
+          "weiter": "traudel",
+          "bedingung": {
+            "traudelBekannt": {
+              "gleich": true
+            },
+            "thema_traudel_pauseAktiv": {
+              "gleich": false
+            },
+            "thema_traudel_anzahl": {
+              "gleich": 0
+            }
+          },
+          "aktion": {
+            "typ": "gespraechsthemaMerken",
+            "thema": "traudel"
+          }
+        },
+        {
+          "text": "Habt Ihr inzwischen etwas von Traudel gehört?",
+          "weiter": "traudel",
+          "bedingung": {
+            "traudelBekannt": {
+              "gleich": true
+            },
+            "thema_traudel_pauseAktiv": {
+              "gleich": false
+            },
+            "thema_traudel_anzahl": {
+              "groesserAls": 0
+            }
+          },
+          "aktion": {
+            "typ": "gespraechsthemaMerken",
+            "thema": "traudel"
+          }
+        },
+        {
+          "text": "Ich muss mal weiter. Bis dann, Kapitän!",
+          "weiter": null
+        }
+      ]
+    },
+    "namenskorrektur": {
+      "varianten": [
+        {
+          "grafik": "erzaehlend",
+          "text": "Ach, natürlich! {spielername}! Euch Krieger verwechsle ich immer. Ihr seht aber auch wirklich alle gleich aus!",
+          "antworten": [
+            {
+              "text": "Das passiert! Was macht eigentlich Euer Schiff?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Sagt mal, wisst Ihr, wo Traudel steckt?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "gleich": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Habt Ihr inzwischen etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "groesserAls": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Kein Problem! Ich muss leider weiter.",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "spielerklasse": {
+              "gleich": "warrior"
+            }
+          },
+          "prioritaet": 0
+        },
+        {
+          "grafik": "erzaehlend",
+          "text": "Ach, natürlich! {spielername}! Euch Heiler verwechsle ich immer. Ihr seht aber auch wirklich alle gleich aus!",
+          "antworten": [
+            {
+              "text": "Das passiert! Was macht eigentlich Euer Schiff?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Sagt mal, wisst Ihr, wo Traudel steckt?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "gleich": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Habt Ihr inzwischen etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "groesserAls": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Kein Problem! Ich muss leider weiter.",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "spielerklasse": {
+              "gleich": "healer"
+            }
+          },
+          "prioritaet": 0
+        },
+        {
+          "grafik": "erzaehlend",
+          "text": "Ach, natürlich! {spielername}! Euch Magier verwechsle ich immer. Ihr seht aber auch wirklich alle gleich aus!",
+          "antworten": [
+            {
+              "text": "Das passiert! Was macht eigentlich Euer Schiff?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Sagt mal, wisst Ihr, wo Traudel steckt?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "gleich": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Habt Ihr inzwischen etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "groesserAls": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Kein Problem! Ich muss leider weiter.",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "spielerklasse": {
+              "gleich": "wizard"
+            }
+          },
+          "prioritaet": 0
+        },
+        {
+          "grafik": "erzaehlend",
+          "text": "Ach, natürlich! {spielername}! Euch Schurken verwechsle ich immer. Ihr seht aber auch wirklich alle gleich aus!",
+          "antworten": [
+            {
+              "text": "Das passiert! Was macht eigentlich Euer Schiff?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Sagt mal, wisst Ihr, wo Traudel steckt?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "gleich": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Habt Ihr inzwischen etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "groesserAls": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Kein Problem! Ich muss leider weiter.",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "spielerklasse": {
+              "gleich": "rogue"
+            }
+          },
+          "prioritaet": 0
+        },
+        {
+          "grafik": "muerrisch",
+          "text": "{spielername} natürlich! Das wollte ich doch gerade sagen! Prüft Ihr etwa mein Gedächtnis?",
+          "antworten": [
+            {
+              "text": "Das passiert! Was macht eigentlich Euer Schiff?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Sagt mal, wisst Ihr, wo Traudel steckt?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "gleich": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Habt Ihr inzwischen etwas von Traudel gehört?",
+              "weiter": "traudel",
+              "bedingung": {
+                "traudelBekannt": {
+                  "gleich": true
+                },
+                "thema_traudel_pauseAktiv": {
+                  "gleich": false
+                },
+                "thema_traudel_anzahl": {
+                  "groesserAls": 0
+                }
+              },
+              "aktion": {
+                "typ": "gespraechsthemaMerken",
+                "thema": "traudel"
+              }
+            },
+            {
+              "text": "Kein Problem! Ich muss leider weiter.",
+              "weiter": null
+            }
+          ],
+          "bedingung": {},
+          "prioritaet": 0
+        }
+      ]
+    },
+    "schiff": {
+      "grafik": "niedergeschlagen",
+      "text": "Die Überfahrt nach Valoria wurde eingestellt. Keine Passagiere, keine Einnahmen. Was soll aus mir werden?",
+      "antworten": [
+        {
+          "text": "Warum wurde die Überfahrt eingestellt?",
+          "weiter": "schiff_warum"
+        },
+        {
+          "text": "Ist Euer Schiff kaputt?",
+          "weiter": "schiffsgeschichte"
+        },
+        {
+          "text": "Das tut mir leid, Kapitän. Ich muss los!",
+          "weiter": null
+        }
+      ]
+    },
+    "schiff_warum": {
+      "grafik": "muerrisch",
+      "text": "Das müsst Ihr Einsal fragen! Mich hat jedenfalls niemand um meine Meinung gebeten. Jahrzehntelang habe ich die Leute sicher übergesetzt, und nun sitze ich hier herum!",
+      "antworten": [
+        {
+          "text": "Glaubt Ihr, dass Ihr irgendwann wieder fahren werdet?",
+          "weiter": "schiff_hoffnung"
+        },
+        {
+          "text": "Ist Einsal denn etwas passiert?",
+          "weiter": "einsal_geruecht"
+        },
+        {
+          "text": "Das tut mir leid, Kapitän. Ich muss leider weiter.",
+          "weiter": null
+        }
+      ]
+    },
+    "einsal_geruecht": {
+      "varianten": [
+        {
+          "grafik": "pfeife",
+          "text": "Nicht dass ich wüsste. Vielleicht braucht er einfach eine Auszeit. Aber wenn Ihr ihm begegnet, erinnert ihn doch daran, dass hier ein alter Seebär auf seine Arbeit wartet!",
+          "antworten": [
+            {
+              "text": "Hoffentlich wendet sich alles zum Guten. Bis bald!",
+              "weiter": null
+            },
+            {
+              "text": "Glaubt Ihr, dass Ihr irgendwann wieder fahren werdet?",
+              "weiter": "schiff_hoffnung"
+            }
+          ]
+        },
+        {
+          "grafik": "niedergeschlagen",
+          "text": "Man munkelt, ein Faulenzien habe ihn befallen. Aber Ihr wisst ja, wie das mit Gerüchten im Hafen ist. Ich hoffe jedenfalls, dass es ihm gut geht. So ein Kampf kann einem ganz schön zusetzen.",
+          "antworten": [
+            {
+              "text": "Hoffentlich wendet sich alles zum Guten. Bis bald!",
+              "weiter": null
+            },
+            {
+              "text": "Glaubt Ihr, dass Ihr irgendwann wieder fahren werdet?",
+              "weiter": "schiff_hoffnung"
+            }
+          ]
+        }
+      ]
+    },
+    "sturm": {
+      "grafik": "erzaehlend",
+      "text": "Eine Welle, höher als die Bücherei! Mit einer Hand hielt ich das Steuerrad, mit der anderen rettete ich meine Pfeife. Drei Möwen baten mich um Asyl an Bord!",
+      "antworten": [
+        {
+          "text": "Und nach all diesen Stürmen: Warum fahrt Ihr nicht mehr?",
+          "weiter": "schiff_warum"
+        },
+        {
+          "text": "Das glaubt mir doch keiner! Bis bald, Kapitän!",
+          "weiter": null
+        }
+      ]
+    },
+    "seeungeheuer": {
+      "grafik": "erzaehlend",
+      "text": "Ich habe seine zwölf Arme zu einem Seemannsknoten gebunden. Seitdem arbeitet das Untier als Boje. Bei Ebbe kann man es noch heute fluchen hören!",
+      "antworten": [
+        {
+          "text": "Was ist denn dann los? Warum fahrt Ihr nicht mehr?",
+          "weiter": "schiff_warum"
+        },
+        {
+          "text": "Das glaubt mir doch keiner! Bis bald, Kapitän!",
+          "weiter": null
+        }
+      ]
+    },
+    "eisberge": {
+      "grafik": "erzaehlend",
+      "text": "Ich ließ die Mannschaft heiße Suppe über Bord schütten. Nach drei Tagen waren die Eisberge geschmolzen. Die Fische dort schmecken bis heute nach Lauch!",
+      "antworten": [
+        {
+          "text": "Nicht mal Eisberge! Warum fahrt Ihr nicht mehr?",
+          "weiter": "schiff_warum"
+        },
+        {
+          "text": "Das glaubt mir doch keiner! Bis bald, Kapitän!",
+          "weiter": null
+        }
+      ]
+    },
+    "flaute": {
+      "grafik": "erzaehlend",
+      "text": "Ich erzählte meiner Mannschaft so haarsträubende Geschichten, dass allen der Atem stockte. Auf mein Kommando pusteten sie gemeinsam ins Segel. Neuer Geschwindigkeitsrekord!",
+      "antworten": [
+        {
+          "text": "Und was ist jetzt los? Warum fahrt Ihr nicht mehr?",
+          "weiter": "schiff_warum"
+        },
+        {
+          "text": "Das glaubt mir doch keiner! Bis bald, Kapitän!",
+          "weiter": null
+        }
+      ]
+    },
+    "schiffsgeschichte": {
+      "varianten": [
+        {
+          "grafik": "erzaehlend",
+          "text": "Mein Schiff? Kaputt?! Dieses prächtige Schiff hat Stürme überstanden, bei denen selbst die Meeresgötter um Hilfe gerufen haben!",
+          "antworten": [
+            {
+              "text": "Erzählt mir von Eurem schlimmsten Sturm!",
+              "weiter": "sturm"
+            },
+            {
+              "text": "Was ist denn dann los?",
+              "weiter": "schiff_warum"
+            },
+            {
+              "text": "Das wollte ich Euch nicht unterstellen! Ich muss weiter.",
+              "weiter": null
+            }
+          ]
+        },
+        {
+          "grafik": "erzaehlend",
+          "text": "Kaputt?! Ein Seeungeheuer mit zwölf Armen hat einmal versucht, mein Schiff zu verspeisen. Das hat es bitter bereut!",
+          "antworten": [
+            {
+              "text": "Wie habt Ihr das Seeungeheuer besiegt?",
+              "weiter": "seeungeheuer"
+            },
+            {
+              "text": "Was ist denn dann los?",
+              "weiter": "schiff_warum"
+            },
+            {
+              "text": "Das wollte ich Euch nicht unterstellen! Ich muss weiter.",
+              "weiter": null
+            }
+          ]
+        },
+        {
+          "grafik": "erzaehlend",
+          "text": "Mein Schiff ist unverwüstlich! Einst geriet ich zwischen zwei gewaltige Eisberge. Jeder andere Kapitän wäre verloren gewesen!",
+          "antworten": [
+            {
+              "text": "Wie seid Ihr da wieder herausgekommen?",
+              "weiter": "eisberge"
+            },
+            {
+              "text": "Was ist denn dann los?",
+              "weiter": "schiff_warum"
+            },
+            {
+              "text": "Das wollte ich Euch nicht unterstellen! Ich muss weiter.",
+              "weiter": null
+            }
+          ]
+        },
+        {
+          "grafik": "erzaehlend",
+          "text": "Kaputt? Unsinn! Mein Schiff hat sogar die längste Flaute aller Zeiten überstanden. Nicht einmal die Möwen kamen damals vom Fleck!",
+          "antworten": [
+            {
+              "text": "Wie habt Ihr ohne Wind das Schiff bewegt?",
+              "weiter": "flaute"
+            },
+            {
+              "text": "Was ist denn dann los?",
+              "weiter": "schiff_warum"
+            },
+            {
+              "text": "Das wollte ich Euch nicht unterstellen! Ich muss weiter.",
+              "weiter": null
+            }
+          ]
+        }
+      ]
+    },
+    "seemannsgarn": {
+      "varianten": [
+        {
+          "grafik": "erzaehlend",
+          "text": "Eine Welle, höher als die Bücherei! Mit einer Hand hielt ich das Steuerrad, mit der anderen rettete ich meine Pfeife. Drei Möwen baten mich um Asyl an Bord!",
+          "antworten": [
+            {
+              "text": "Das muss ich aufschreiben! Warum fahrt Ihr nicht mehr?",
+              "weiter": "schiff_warum"
+            },
+            {
+              "text": "Diese Geschichte kommt in meine Chronik. Bis bald!",
+              "weiter": null
+            }
+          ]
+        },
+        {
+          "grafik": "erzaehlend",
+          "text": "Ich habe seine zwölf Arme zu einem Seemannsknoten gebunden. Seitdem arbeitet das Untier als Boje. Bei Ebbe kann man es noch heute fluchen hören!",
+          "antworten": [
+            {
+              "text": "Das muss ich aufschreiben! Warum fahrt Ihr nicht mehr?",
+              "weiter": "schiff_warum"
+            },
+            {
+              "text": "Diese Geschichte kommt in meine Chronik. Bis bald!",
+              "weiter": null
+            }
+          ]
+        },
+        {
+          "grafik": "erzaehlend",
+          "text": "Ich ließ die Mannschaft heiße Suppe über Bord schütten. Nach drei Tagen waren die Eisberge geschmolzen. Die Fische dort schmecken bis heute nach Lauch!",
+          "antworten": [
+            {
+              "text": "Das muss ich aufschreiben! Warum fahrt Ihr nicht mehr?",
+              "weiter": "schiff_warum"
+            },
+            {
+              "text": "Diese Geschichte kommt in meine Chronik. Bis bald!",
+              "weiter": null
+            }
+          ]
+        },
+        {
+          "grafik": "erzaehlend",
+          "text": "Ich erzählte meiner Mannschaft so haarsträubende Geschichten, dass allen der Atem stockte. Auf mein Kommando pusteten sie gemeinsam ins Segel. Neuer Geschwindigkeitsrekord!",
+          "antworten": [
+            {
+              "text": "Das muss ich aufschreiben! Warum fahrt Ihr nicht mehr?",
+              "weiter": "schiff_warum"
+            },
+            {
+              "text": "Diese Geschichte kommt in meine Chronik. Bis bald!",
+              "weiter": null
+            }
+          ]
+        }
+      ]
+    },
+    "schiff_hoffnung": {
+      "varianten": [
+        {
+          "grafik": "niedergeschlagen",
+          "text": "Das hoffe ich doch sehr. Ein Kapitän ohne Passagiere ist wie ein Fisch ohne Wasser. Und vom Pfeiferauchen allein kann ich auch nicht leben.",
+          "antworten": [
+            {
+              "text": "Ich drücke Euch die Daumen, Kapitän! Bis bald!",
+              "weiter": null
+            },
+            {
+              "text": "Vielleicht findet Ihr eine andere Aufgabe. Bis bald!",
+              "weiter": null
+            }
+          ]
+        },
+        {
+          "grafik": "pfeife",
+          "text": "Vielleicht könnte unsere Königin Anna-Nas ihre diplomatischen Fähigkeiten unter Beweis stellen und mir einen neuen Zielhafen verschaffen. Ein Königreich braucht schließlich gute Schiffsverbindungen!",
+          "antworten": [
+            {
+              "text": "Ich drücke Euch die Daumen, Kapitän! Bis bald!",
+              "weiter": null
+            },
+            {
+              "text": "Vielleicht findet Ihr eine andere Aufgabe. Bis bald!",
+              "weiter": null
+            }
+          ]
+        },
+        {
+          "grafik": "pfeife",
+          "text": "Vielleicht fällt Zerflixt, dem Hüter der Herde, etwas ein. Es muss doch irgendwo ein Land geben, das sich über den Besuch der Gewohnheitstiere freuen würde!",
+          "antworten": [
+            {
+              "text": "Ich drücke Euch die Daumen, Kapitän! Bis bald!",
+              "weiter": null
+            },
+            {
+              "text": "Vielleicht findet Ihr eine andere Aufgabe. Bis bald!",
+              "weiter": null
+            }
+          ]
+        },
+        {
+          "grafik": "pfeife",
+          "text": "Um ganz ehrlich zu sein, Euer Majestät, hatte ich gehofft, Ihr hättet vielleicht eine Idee. Mit Eurem diplomatischen Geschick ließe sich doch bestimmt ein neuer Zielhafen finden!",
+          "antworten": [
+            {
+              "text": "Ich werde darüber nachdenken. Macht's gut, Kapitän!",
+              "weiter": null
+            },
+            {
+              "text": "Ich verspreche nichts, aber denke darüber nach. Bis bald!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "spielername": {
+              "gleich": "Anna-Nas"
+            }
+          },
+          "prioritaet": 20
+        },
+        {
+          "grafik": "pfeife",
+          "text": "Vielleicht fällt Zerflixt, dem Hüter der Herde, etwas ein. Es muss doch irgendwo ein Land geben, das sich über den Besuch der Gewohnheitstiere freuen würde!",
+          "antworten": [
+            {
+              "text": "Ich drücke Euch die Daumen, Kapitän! Bis bald!",
+              "weiter": null
+            },
+            {
+              "text": "Vielleicht findet Ihr eine andere Aufgabe. Bis bald!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "spielername": {
+              "gleich": "Anna-Nas"
+            }
+          },
+          "prioritaet": 20
+        },
+        {
+          "grafik": "pfeife",
+          "text": "Sagt, Hüter der Herde, kennt Ihr nicht irgendein fernes Land, das unsere Tiere bereisen könnten? Vielleicht könntet Ihr gemeinsam mit unserer Königin etwas aushandeln.",
+          "antworten": [
+            {
+              "text": "Ich spreche mal mit der Königin. Bis bald!",
+              "weiter": null
+            },
+            {
+              "text": "Nicht so einfach! Gebt nicht auf. Bis bald!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "spielername": {
+              "gleich": "Zerflixt"
+            }
+          },
+          "prioritaet": 20
+        },
+        {
+          "grafik": "pfeife",
+          "text": "Vielleicht könnte unsere Königin Anna-Nas ihre diplomatischen Fähigkeiten unter Beweis stellen und mir einen neuen Zielhafen verschaffen. Ein Königreich braucht schließlich gute Schiffsverbindungen!",
+          "antworten": [
+            {
+              "text": "Ich drücke Euch die Daumen, Kapitän! Bis bald!",
+              "weiter": null
+            },
+            {
+              "text": "Vielleicht findet Ihr eine andere Aufgabe. Bis bald!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "spielername": {
+              "gleich": "Zerflixt"
+            }
+          },
+          "prioritaet": 20
+        }
+      ]
+    },
+    "traudel": {
+      "varianten": [
+        {
+          "grafik": "pfeife",
+          "text": "Traudel? Die ist wohl eine Weile unterwegs. Wohin genau, hat sie mir nicht verraten. Aber Ihr kennt sie ja – wenn es irgendwo etwas Neues gibt, ist sie nicht weit!",
+          "antworten": [
+            {
+              "text": "Hoffentlich! Wie geht es Euch inzwischen, Kapitän?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Schade, ich hätte sie gern gesprochen. Bis bald!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {},
+          "prioritaet": 0
+        },
+        {
+          "grafik": "muerrisch",
+          "text": "Jetzt, wo Ihr es sagt … Seit Traudel fort ist, ist es hier verdächtig ruhig geworden. Früher wusste ich schon vor dem Frühstück, was das ganze Reservat so treibt!",
+          "antworten": [
+            {
+              "text": "Hoffentlich! Wie geht es Euch inzwischen, Kapitän?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Schade, ich hätte sie gern gesprochen. Bis bald!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {},
+          "prioritaet": 0
+        },
+        {
+          "grafik": "niedergeschlagen",
+          "text": "Ach, die Traudel! Ich hätte nie gedacht, dass mir ihr ewiges Geplapper einmal fehlen würde. Hoffentlich schaut sie bald wieder vorbei.",
+          "antworten": [
+            {
+              "text": "Hoffentlich! Wie geht es Euch inzwischen, Kapitän?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Schade, ich hätte sie gern gesprochen. Bis bald!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {},
+          "prioritaet": 0
+        },
+        {
+          "grafik": "pfeife",
+          "text": "Merkwürdig! Auch {thema_traudel_letzterAnderer} hat mich nach Traudel gefragt. Die Gute scheint ja ganz schön beliebt zu sein!",
+          "antworten": [
+            {
+              "text": "Hoffentlich! Wie geht es Euch inzwischen, Kapitän?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Schade, ich hätte sie gern gesprochen. Bis bald!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "thema_traudel_letzterAnderer": {},
+            "thema_traudel_minutenSeitAnderem": {
+              "kleinerAls": 10080
+            }
+          },
+          "prioritaet": 0
+        },
+        {
+          "grafik": "erzaehlend",
+          "text": "Das wollte {thema_traudel_letzterAnderer} auch schon wissen. Langsam glaube ich, dass Traudel hier mehr vermisst wird als meine Schiffsverbindung!",
+          "antworten": [
+            {
+              "text": "Hoffentlich! Wie geht es Euch inzwischen, Kapitän?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Schade, ich hätte sie gern gesprochen. Bis bald!",
+              "weiter": null
+            }
+          ],
+          "bedingung": {
+            "thema_traudel_letzterAnderer": {},
+            "thema_traudel_minutenSeitAnderem": {
+              "kleinerAls": 10080
+            }
+          },
+          "prioritaet": 0
+        }
+      ]
+    },
+    "vanille": {
+      "varianten": [
+        {
+          "grafik": "erzaehlend",
+          "text": "Vanille! Das erinnert mich an eine Bäckerin in einem fernen Hafen. Ihr Kuchen duftete so herrlich, dass selbst der Wind seine Richtung änderte, um etwas davon abzubekommen!",
+          "antworten": [
+            {
+              "text": "Segelt doch wieder zu ihr! Was macht Euer Schiff?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Immer unglaublicher, Eure Geschichten! Bis bald!",
+              "weiter": null
+            },
+            {
+              "text": "Ihr wärt ein guter Hofnarr! Macht's gut!",
+              "weiter": null
+            }
+          ]
+        },
+        {
+          "grafik": "erzaehlend",
+          "text": "Einst kannte ich eine Wirtin, deren Kartoffelsuppe so köstlich war, dass zwei verfeindete Königreiche Frieden schlossen, nur um gemeinsam an ihrem Tisch sitzen zu dürfen!",
+          "antworten": [
+            {
+              "text": "Eine wahre Diplomatin! Warum fahrt Ihr nicht mehr hin?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Immer unglaublicher, Eure Geschichten! Bis bald!",
+              "weiter": null
+            },
+            {
+              "text": "Ihr wärt ein guter Hofnarr! Macht's gut!",
+              "weiter": null
+            }
+          ]
+        },
+        {
+          "grafik": "erzaehlend",
+          "text": "In einem südlichen Hafen kannte ich eine Perlentaucherin, die so lange die Luft anhalten konnte, dass ihr die Fische unter Wasser das Sprechen beibrachten. Eine bemerkenswerte Frau!",
+          "antworten": [
+            {
+              "text": "So lohnt sich Reisen! Warum liegt Euer Schiff still?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Immer unglaublicher, Eure Geschichten! Bis bald!",
+              "weiter": null
+            },
+            {
+              "text": "Ihr wärt ein guter Hofnarr! Macht's gut!",
+              "weiter": null
+            }
+          ]
+        },
+        {
+          "grafik": "erzaehlend",
+          "text": "Ich kannte einmal eine Schwertschluckerin, die versehentlich den Säbel eines Admirals verschluckte. Seitdem musste er seine Befehle mit einem Kochlöffel erteilen!",
+          "antworten": [
+            {
+              "text": "Euren Anker auch? Warum fahrt Ihr nicht mehr?",
+              "weiter": "schiff"
+            },
+            {
+              "text": "Immer unglaublicher, Eure Geschichten! Bis bald!",
+              "weiter": null
+            },
+            {
+              "text": "Ihr wärt ein guter Hofnarr! Macht's gut!",
+              "weiter": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

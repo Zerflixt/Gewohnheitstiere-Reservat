@@ -1,0 +1,119 @@
+
+/* ---------------------------------------------------------
+   NPC-DIALOG – Allgemeine NPC-Grafik
+   --------------------------------------------------------- */
+
+#reservatNpcDialogFigur {
+
+    position: absolute;
+
+    left: 1%;
+    top: 17%;
+
+    height: 35%;
+    width: auto;
+
+    z-index: 2;
+
+    display: block;
+
+    pointer-events: none;
+
+}
+
+/* Ende NPC-Dialog – Allgemeine NPC-Grafik */
+
+/* ---------------------------------------------------------
+   NPC-DIALOG – Allgemeines NPC-Textfeld
+   --------------------------------------------------------- */
+
+#reservatNpcDialogText {
+
+    position: absolute;
+
+    left: 35%;
+    top: 12.6%;
+
+    width: 58%;
+    height: auto;
+
+    z-index: 3;
+
+    display: block;
+
+    pointer-events: none;
+
+}
+
+/* Ende NPC-Dialog – Allgemeines NPC-Textfeld */
+
+/* ---------------------------------------------------------
+   NPC-DIALOG – Allgemeine Antwortfläche
+   --------------------------------------------------------- */
+
+#reservatNpcDialogAntwortflaeche {
+
+    position: absolute;
+
+    left: 6%;
+    top: 66%;
+
+    width: 54%;
+    height: auto;
+
+    z-index: 3;
+
+    display: block;
+
+    pointer-events: auto;
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    user-select: none;
+
+}
+
+/* Ende NPC-Dialog – Allgemeine Antwortfläche */
+
+
+/* =========================================================
+NPC-DIALOG – Kompakter Weiter-Pfeil-Leuchteffekt
+========================================================= */
+
+#reservatNpcDialogWeiter.reservatNPCWeiter.aktiv {
+
+    animation:
+        reservatNPCWeiterSchimmer 2s ease-in-out infinite;
+
+}
+
+
+@keyframes reservatNPCWeiterSchimmer {
+
+    0%,
+    100% {
+
+        transform: translateY(-50%) scale(1);
+
+        filter:
+            brightness(1)
+            drop-shadow(0 0 2px #ffffff)
+            drop-shadow(0 0 1px #ffe58a);
+
+    }
+
+    50% {
+
+        transform: translateY(-50%) scale(1.12);
+
+        filter:
+            brightness(1.35)
+            drop-shadow(0 0 3px #ffffff)
+            drop-shadow(0 0 5px #ffe58a);
+
+    }
+
+}
+
+/* Ende kompakter Weiter-Pfeil-Leuchteffekt */

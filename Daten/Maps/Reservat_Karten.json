@@ -358,25 +358,15 @@
                 },
                 {
                     "position": [
-                        2,
-                        3
-                    ],
-                    "trigger": "aktion",
-                    "typ": "externer_link",
-                    "text": "Überfahrt nach Valoria",
-                    "dialogGrafik": "Daten/valoria_dialog.png",
-                    "link": "https://eternal-fit.vercel.app/"
-                },
-                {
-                    "position": [
                         3,
                         2
                     ],
                     "trigger": "nachbar_aktion",
                     "typ": "npc_dialog",
-                    "npc": "tratschtante",
-                    "text": "Mit der Frau sprechen",
-                    "grafik": "Daten/NPCs/Tratschtante/NPC_Tratschtante_Haende_Hueften_512x512.png",
+                    "npc": "kapitaen",
+					"dialogDatei": "Daten/NPCs/Kapitän/Kapitaen_Dialoge.json",
+                    "text": "Mit dem Kapitän sprechen",
+                    "grafik": "Daten/NPCs/Kapitän/NPC_Kapitaen_Pfeife_Animation.webp",
                     "grafikSkalierung": 0.9,
                     "grafikOffsetX": 0.2,
                     "grafikOffsetY": 0.2

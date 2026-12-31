@@ -2836,7 +2836,7 @@ cursor: pointer;
 TESTVERSION
 ========================================================= */
 
-window.multiplayerTestVersion = "0.478";
+window.multiplayerTestVersion = "0.479";
 
 /* Ende Testversion */
 /* =========================================================
@@ -3056,6 +3056,27 @@ window.bibliotheksroboterGeladen =
     );
 
 /* Ende externe NPC-Dateien laden */
+/* =========================================================
+RESERVAT - ALLGEMEINES NPC-SYSTEM LADEN
+========================================================= */
+
+window.reservatNPCGeladen =
+    importScripts(
+        "Daten/NPCs/ReservatNPC.js?v=1"
+    );
+
+/* Ende allgemeines NPC-System laden */
+
+/* =========================================================
+RESERVAT - ALLGEMEINES NPC-STYLESHEET LADEN
+========================================================= */
+
+window.reservatNPCCSSGeladen =
+    importStyles(
+        "Daten/NPCs/ReservatNPC.css?v=1"
+    );
+
+/* Ende allgemeines NPC-Stylesheet laden */
 /* =========================================================
 SPIELERKARTENBETRACHTER LADEN
 ========================================================= */
@@ -4355,13 +4376,41 @@ async function () {
                 break;
 
 
-			case "npc_dialog":
+            case "npc_dialog":
 
-				window.npcDialogTestAnzeigen(
-					sonderfeld
-				);
+                /* Bisherige NPCs unverändert behandeln */
 
-				break;
+                if (
+                    sonderfeld.npc === "tratschtante" ||
+                    sonderfeld.npc === "bibliotheksroboter"
+                ) {
+
+                    window.npcDialogTestAnzeigen(
+                        sonderfeld
+                    );
+
+                } else if (
+                    typeof window.reservatNPC?.dialogOeffnen === "function"
+                ) {
+
+                    /* Neues allgemeines NPC-System verwenden */
+
+                    await window.reservatNPC.dialogOeffnen(
+                        sonderfeld
+                    );
+
+                } else {
+
+                    console.warn(
+                        "NPC-System noch nicht verfügbar:",
+                        sonderfeld.npc
+                    );
+
+                }
+
+                break;
+
+                /* Ende NPC-Dialog öffnen */
 
 
 			case "info_objekt":

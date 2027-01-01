@@ -29,6 +29,8 @@ CHARAKTERFENSTER
 
         fenster.innerHTML = `
 
+            <div id="charakterfensterZoomEbene">
+
             <!-- Modul A -->
 
             <div id="charakterfensterModulA">
@@ -47,11 +49,7 @@ CHARAKTERFENSTER
                                 Spielername
                             </span>
 
-                            <button
-                                id="charakterfensterSchliessen"
-                                type="button"
-                                aria-label="Charakterfenster schließen"
-                            >✕</button>
+
 
                         </div>
 
@@ -254,6 +252,14 @@ CHARAKTERFENSTER
 
             </div>
 
+            </div><!-- Ende charakterfensterZoomEbene -->
+            <!-- Fester Schließen-Button außerhalb der Zoomebene -->
+
+            <button
+                id="charakterfensterSchliessen"
+                type="button"
+                aria-label="Charakterfenster schließen"
+            >✕</button>
         `;
 
         fenster.addEventListener("click", function (ereignis) {
@@ -617,6 +623,285 @@ CHARAKTERFENSTER
     };
 
     /* Ende Charakterfenster - Spielername und Avatar */
+	    /* =====================================================
+    CHARAKTERFENSTER - TOUCH-ZOOMSTEUERUNG
+    ===================================================== */
+
+    window.charakterfensterZoomInitialisieren = function (fenster) {
+
+        const ebene = fenster.querySelector(
+            "#charakterfensterZoomEbene"
+        );
+
+        if (!ebene) return;
+
+        /* Bereits initialisierte Zoomebene zurücksetzen */
+
+        if (fenster.zoomZuruecksetzen) {
+
+            fenster.zoomZuruecksetzen();
+
+            return;
+
+        }
+
+        /* Eigener Zoomzustand */
+
+        let zoomFaktor = 1;
+
+        const zoomMinimum = 1;
+        const zoomMaximum = 2;
+
+        let versatzX = 0;
+        let versatzY = 0;
+
+        let pinch = null;
+        let verschieben = null;
+        let pinchAktiv = false;
+
+
+        /* Zoom darstellen und Verschiebung begrenzen */
+
+        function zoomZeichnen() {
+
+            versatzX = Math.min(
+                0,
+                Math.max(
+                    ebene.clientWidth * (1 - zoomFaktor),
+                    versatzX
+                )
+            );
+
+            versatzY = Math.min(
+                0,
+                Math.max(
+                    ebene.clientHeight * (1 - zoomFaktor),
+                    versatzY
+                )
+            );
+
+            ebene.style.transform =
+                "translate3d(" +
+                versatzX + "px, " +
+                versatzY + "px, 0) scale(" +
+                zoomFaktor + ")";
+
+        }
+
+
+        /* Abstand und Mittelpunkt zweier Finger */
+
+        function fingerAbstand(a, b) {
+
+            return Math.hypot(
+                b.clientX - a.clientX,
+                b.clientY - a.clientY
+            );
+
+        }
+
+        function fingerMittelpunkt(a, b) {
+
+            const rechteck = ebene.getBoundingClientRect();
+
+            return {
+                x: (a.clientX + b.clientX) / 2
+                    - rechteck.left + versatzX,
+
+                y: (a.clientY + b.clientY) / 2
+                    - rechteck.top + versatzY
+            };
+
+        }
+
+
+        /* Zwei-Finger-Zoom vorbereiten */
+
+        function pinchBeginnen(a, b) {
+
+            const mitte = fingerMittelpunkt(a, b);
+
+            pinchAktiv = true;
+            verschieben = null;
+
+            pinch = {
+                abstand: Math.max(1, fingerAbstand(a, b)),
+                zoom: zoomFaktor,
+                inhaltX: (mitte.x - versatzX) / zoomFaktor,
+                inhaltY: (mitte.y - versatzY) / zoomFaktor
+            };
+
+        }
+
+
+        /* Finger aufsetzen */
+
+        ebene.addEventListener("touchstart", function (e) {
+
+            e.stopPropagation();
+
+            if (e.touches.length >= 2) {
+
+                pinchBeginnen(e.touches[0], e.touches[1]);
+
+                e.preventDefault();
+
+                return;
+
+            }
+
+            if (pinchAktiv) {
+
+                e.preventDefault();
+
+                return;
+
+            }
+
+            if (zoomFaktor > 1 && e.touches.length === 1) {
+
+                verschieben = {
+                    x: e.touches[0].clientX,
+                    y: e.touches[0].clientY,
+                    versatzX: versatzX,
+                    versatzY: versatzY,
+                    aktiv: false
+                };
+
+            }
+
+        }, { passive: false });
+
+
+        /* Finger bewegen */
+
+        ebene.addEventListener("touchmove", function (e) {
+
+            e.stopPropagation();
+
+            if (e.touches.length >= 2) {
+
+                const a = e.touches[0];
+                const b = e.touches[1];
+
+                if (!pinch) pinchBeginnen(a, b);
+
+                const mitte = fingerMittelpunkt(a, b);
+
+                zoomFaktor = Math.min(
+                    zoomMaximum,
+                    Math.max(
+                        zoomMinimum,
+                        pinch.zoom *
+                        fingerAbstand(a, b) /
+                        pinch.abstand
+                    )
+                );
+
+                versatzX = mitte.x - pinch.inhaltX * zoomFaktor;
+                versatzY = mitte.y - pinch.inhaltY * zoomFaktor;
+
+                zoomZeichnen();
+
+                e.preventDefault();
+
+                return;
+
+            }
+
+            if (pinchAktiv) {
+
+                e.preventDefault();
+
+                return;
+
+            }
+
+            if (verschieben && e.touches.length === 1) {
+
+                const dx = e.touches[0].clientX - verschieben.x;
+                const dy = e.touches[0].clientY - verschieben.y;
+
+                if (Math.hypot(dx, dy) >= 8) {
+
+                    verschieben.aktiv = true;
+
+                }
+
+                if (verschieben.aktiv) {
+
+                    versatzX = verschieben.versatzX + dx;
+                    versatzY = verschieben.versatzY + dy;
+
+                    zoomZeichnen();
+
+                    e.preventDefault();
+
+                }
+
+            }
+
+        }, { passive: false });
+
+
+        /* Finger loslassen */
+
+        function touchBeenden(e) {
+
+            e.stopPropagation();
+
+            if (pinchAktiv || verschieben?.aktiv) {
+
+                e.preventDefault();
+
+            }
+
+            verschieben = null;
+
+            if (e.touches.length === 0) {
+
+                pinch = null;
+                pinchAktiv = false;
+
+            }
+
+        }
+
+        ebene.addEventListener(
+            "touchend",
+            touchBeenden,
+            { passive: false }
+        );
+
+        ebene.addEventListener(
+            "touchcancel",
+            touchBeenden,
+            { passive: false }
+        );
+
+
+        /* Zoom beim erneuten Öffnen zurücksetzen */
+
+        fenster.zoomZuruecksetzen = function () {
+
+            zoomFaktor = 1;
+
+            versatzX = 0;
+            versatzY = 0;
+
+            pinch = null;
+            verschieben = null;
+            pinchAktiv = false;
+
+            zoomZeichnen();
+
+        };
+
+        fenster.zoomZuruecksetzen();
+
+    };
+
+    /* Ende Charakterfenster - Touch-Zoomsteuerung */
     /* Charakterfenster öffnen */
 
     window.charakterfensterOeffnen = function () {
@@ -628,6 +913,8 @@ CHARAKTERFENSTER
                         fenster.showModal();
 
             window.charakterfensterLayoutAnpassen();
+
+            window.charakterfensterZoomInitialisieren(fenster);
 
             window.charakterfensterProfilDarstellen();
 

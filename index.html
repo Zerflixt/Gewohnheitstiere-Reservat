@@ -2836,7 +2836,7 @@ cursor: pointer;
 TESTVERSION
 ========================================================= */
 
-window.multiplayerTestVersion = "0.48";
+window.multiplayerTestVersion = "0.481";
 
 /* Ende Testversion */
 /* =========================================================
@@ -2982,14 +2982,23 @@ window.spielerInventarCssGeladen =
     );
 
 /* Ende Spielerinventar - Stylesheet laden */
+/* =========================================================
+RESERVAT - STERNBILDSYSTEM LADEN
+========================================================= */
 
+window.reservatSternbilderGeladen =
+    importScripts(
+        "Daten/Systeme/ReservatSternbilder.js?v=1"
+    );
+
+/* Ende Reservat - Sternbildsystem laden */
 /* =========================================================
 CHARAKTERFENSTER - JAVASCRIPT LADEN
 ========================================================= */
 
 window.charakterfensterGeladen =
     importScripts(
-        "Daten/Charakterfenster/Charakterfenster.js?v=1"
+        "Daten/Charakterfenster/Charakterfenster.js?v=2"
     );
 
 /* Ende Charakterfenster - JavaScript laden */
@@ -3000,7 +3009,7 @@ CHARAKTERFENSTER - STYLESHEET LADEN
 
 window.charakterfensterCssGeladen =
     importStyles(
-        "Daten/Charakterfenster/Charakterfenster.css?v=1"
+        "Daten/Charakterfenster/Charakterfenster.css?v=2"
     );
 
 /* Ende Charakterfenster - Stylesheet laden */

@@ -56,10 +56,27 @@ CHARAKTERFENSTER
                         <div id="charakterfensterKlasse">
                             Klasse
                         </div>
-
+						<div id="charakterfensterLevel">
+							Level -
+						</div>
                         <div id="charakterfensterGeburtsdatum">
                             Geburtsdatum
                         </div>
+
+                    </div>
+
+                    <!-- Persönliches Sternbild -->
+
+                    <div id="charakterfensterSternbild">
+
+                        <img
+                            id="charakterfensterSternbildGrafik"
+                            alt=""
+                        >
+
+                        <span id="charakterfensterSternbildName">
+                            -
+                        </span>
 
                     </div>
 
@@ -128,6 +145,10 @@ CHARAKTERFENSTER
 
                                 </div>
 
+                                <div class="charakterfensterAttributZutaten">
+                                    -
+                                </div>
+
                             </div>
 
                         </button>
@@ -163,6 +184,10 @@ CHARAKTERFENSTER
                                         -
                                     </span>
 
+                                </div>
+
+                                <div class="charakterfensterAttributZutaten">
+                                    -
                                 </div>
 
                             </div>
@@ -202,6 +227,10 @@ CHARAKTERFENSTER
 
                                 </div>
 
+                                <div class="charakterfensterAttributZutaten">
+                                    -
+                                </div>
+
                             </div>
 
                         </button>
@@ -234,6 +263,21 @@ CHARAKTERFENSTER
                         </button>
 
                     </div>
+
+                    <!-- Auswertungszeitraum -->
+
+                    <div id="charakterfensterAuswertung">
+
+                        <div id="charakterfensterAuswertungTitel">
+                            Auswertungszeitraum
+                        </div>
+
+                        <div id="charakterfensterAuswertungZeitraum">
+                            -
+                        </div>
+
+                    </div>
+
                 </div>
 
             </div>
@@ -373,6 +417,18 @@ CHARAKTERFENSTER
 
         window.charakterfensterAttributDaten = null;
 
+        fenster.querySelectorAll(
+            ".charakterfensterAttributZutaten"
+        ).forEach(function (element) {
+
+            element.textContent = "-";
+
+        });
+
+        fenster.querySelector(
+            "#charakterfensterAuswertungZeitraum"
+        ).textContent = "-";
+
         for (const attribut of attribute) {
 
             const button = fenster.querySelector(
@@ -414,6 +470,89 @@ CHARAKTERFENSTER
             const daten = snapshot.val();
 
             window.charakterfensterAttributDaten = daten;
+
+            /* Zugrunde liegende Leistungswerte darstellen */
+
+            const details = daten.details;
+
+            function leistungswertFormatieren(wert) {
+
+                return Number.isFinite(wert)
+                    ? wert.toLocaleString("de-DE", {
+                        maximumFractionDigits: 2
+                    })
+                    : "-";
+
+            }
+
+            if (details) {
+
+                const e = details.entschlossenheit;
+                const s = details.standhaftigkeit;
+                const z = details.zuversicht;
+
+                const f = leistungswertFormatieren;
+
+                const zutaten = {
+
+                    entschlossenheit:
+                        f(e?.epWirksam) + " EP",
+
+                    standhaftigkeit:
+                        f(s?.seWoche) + " SE · " +
+                        f(s?.seHistorisch) + " historische SE",
+
+                    zuversicht:
+                        f(z?.ptWoche) + "/7 PT · " +
+                        f(z?.entschlossenheit) + " Entschlossenheit · " +
+                        f(z?.ptHistorisch) + " historische PT"
+
+                };
+
+                for (const attribut of attribute) {
+
+                    fenster.querySelector(
+                        '[data-attribut="' + attribut + '"] ' +
+                        ".charakterfensterAttributZutaten"
+                    ).textContent = zutaten[attribut];
+
+                }
+
+            }
+
+            /* Ende zugrunde liegende Leistungswerte darstellen */
+
+            /* Auswertungszeitraum darstellen */
+
+            function auswertungsdatumFormatieren(wert) {
+
+                if (!wert) return null;
+
+                const datum = new Date(wert);
+
+                if (!Number.isFinite(datum.getTime())) {
+                    return null;
+                }
+
+                return datum.toLocaleDateString("de-DE", {
+                    day: "2-digit",
+                    month: "2-digit",
+                    year: "numeric",
+                    timeZone: "Europe/Berlin"
+                });
+
+            }
+
+            const von = auswertungsdatumFormatieren(daten.von);
+            const bis = auswertungsdatumFormatieren(daten.bis);
+
+            fenster.querySelector(
+                "#charakterfensterAuswertungZeitraum"
+            ).textContent = von && bis
+                ? von + " – " + bis
+                : "Erste Auswertung steht noch aus";
+
+            /* Ende Auswertungszeitraum darstellen */
 
             const persoenlich = daten.persoenlich;
 
@@ -516,6 +655,17 @@ CHARAKTERFENSTER
         ).textContent = klassenname || "-";
 
         /* Ende Charakterklasse darstellen */
+		        /* Charakterlevel darstellen */
+
+        const level = spieler?.stats?.lvl;
+
+        fenster.querySelector(
+            "#charakterfensterLevel"
+        ).textContent = Number.isFinite(level)
+            ? "Level " + level
+            : "Level -";
+
+        /* Ende Charakterlevel darstellen */
 		        /* Klassenhintergrund zuordnen */
 
         fenster.style.backgroundImage = klassenname
@@ -527,6 +677,8 @@ CHARAKTERFENSTER
         /* Ende Klassenhintergrund zuordnen */
 		        /* Geburtsdatum darstellen */
 
+        /* Geburtsdatum darstellen */
+
         const geburtsdatum =
             spieler?.auth?.timestamps?.created;
 
@@ -535,18 +687,46 @@ CHARAKTERFENSTER
         fenster.querySelector(
             "#charakterfensterGeburtsdatum"
         ).textContent = Number.isFinite(geburt.getTime())
-            ? "Geboren: " + geburt.toLocaleDateString(
+            ? geburt.toLocaleDateString(
                 "de-DE",
                 {
                     day: "2-digit",
                     month: "2-digit",
                     year: "numeric",
-                    timeZone: "UTC"
+                    timeZone: "Europe/Berlin"
                 }
             )
-            : "Geboren: -";
+            : "-";
 
         /* Ende Geburtsdatum darstellen */
+		        /* Sternbild darstellen */
+
+        const sternbild =
+            window.reservatSternbildErmitteln?.(geburtsdatum);
+
+        const sternbildGrafik = fenster.querySelector(
+            "#charakterfensterSternbildGrafik"
+        );
+
+        const sternbildName = fenster.querySelector(
+            "#charakterfensterSternbildName"
+        );
+
+        if (sternbild) {
+
+            sternbildGrafik.src = sternbild.grafik;
+            sternbildGrafik.alt = sternbild.name;
+            sternbildName.textContent = sternbild.name;
+
+        } else {
+
+            sternbildGrafik.removeAttribute("src");
+            sternbildGrafik.alt = "";
+            sternbildName.textContent = "-";
+
+        }
+
+        /* Ende Sternbild darstellen */
         const avatarFeld = fenster.querySelector(
             "#charakterfensterAvatar"
         );

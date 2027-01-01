@@ -162,6 +162,7 @@ CHARAKTERKOPF
 }
 
 #charakterfensterKlasse,
+#charakterfensterLevel,
 #charakterfensterGeburtsdatum {
 
     font-size: 0.8rem;
@@ -504,9 +505,9 @@ CHARAKTERFENSTER - LAYOUTKORREKTUR
     grid-template-rows:
         repeat(3, minmax(0, 1fr));
 
-    gap: 4px;
+    gap: clamp(8px, 2vmin, 16px);
 
-    padding: 0;
+    padding: clamp(8px, 2vmin, 16px) 0 0;
 
     min-width: 0;
     min-height: 0;
@@ -873,3 +874,150 @@ CHARAKTERFENSTER - ZOOME BENE
 }
 
 /* Ende Charakterfenster - Zoomebene */
+/* CHARAKTERFENSTER - ATTRIBUTZUTATEN */
+
+#charakterfenster .charakterfensterAttributZutaten {
+
+    margin-top: 4px;
+
+    font-size: clamp(9px, 2.2vmin, 12px);
+
+    line-height: 1.25;
+
+    font-weight: normal;
+
+    color: #d5c6a9;
+
+    text-align: left;
+
+    white-space: normal;
+
+    overflow-wrap: anywhere;
+
+}
+
+/* Ende Charakterfenster - Attributzutaten */
+/* CHARAKTERFENSTER - AUSWERTUNGSZEITRAUM */
+
+#charakterfensterAuswertung {
+
+    grid-column: 1 / -1;
+
+    margin-top: clamp(6px, 1.5vmin, 12px);
+
+    padding-top: clamp(6px, 1.5vmin, 12px);
+
+    border-top: 1px solid rgba(173, 138, 76, 0.45);
+
+    text-align: center;
+
+}
+
+#charakterfensterAuswertungTitel {
+
+    font-size: clamp(9px, 2.2vmin, 12px);
+
+    color: #b9a789;
+
+    margin-bottom: 3px;
+
+}
+
+#charakterfensterAuswertungZeitraum {
+
+    font-size: clamp(11px, 2.8vmin, 15px);
+
+    color: #e7c786;
+
+    font-weight: normal;
+
+}
+
+/* Ende Charakterfenster - Auswertungszeitraum */
+/* CHARAKTERFENSTER - STERNBILD */
+
+/* Gemeinsame Größe für Avatar und Sternbild */
+
+#charakterfensterAvatar,
+#charakterfensterSternbild {
+
+    flex-shrink: 0;
+
+    width: clamp(40px, 14vmin, 80px);
+
+    aspect-ratio: 1 / 1;
+
+    box-sizing: border-box;
+
+}
+
+/* Sternbildquadrat */
+
+#charakterfensterSternbild {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 5px;
+
+    background: #060f25;
+
+}
+
+/* Sternbildgrafik */
+
+#charakterfensterSternbildGrafik {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+}
+
+/* Name am unteren Bildrand */
+
+#charakterfensterSternbildName {
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    padding: 2px 0;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    color: #d9edff;
+
+    font-size: clamp(8px, 2.2vmin, 12px);
+
+    text-align: center;
+
+    line-height: 1.1;
+
+}
+
+/* Platz für den festen Schließen-Button */
+
+@media (orientation: portrait) {
+
+    #charakterfensterKopf {
+
+        padding-right: 38px;
+
+    }
+
+    #charakterfensterNamenszeile {
+
+        padding-right: 0;
+
+    }
+
+}
+
+/* Ende Charakterfenster - Sternbild */

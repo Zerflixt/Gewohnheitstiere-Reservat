@@ -2836,7 +2836,7 @@ cursor: pointer;
 TESTVERSION
 ========================================================= */
 
-window.multiplayerTestVersion = "0.479";
+window.multiplayerTestVersion = "0.48";
 
 /* Ende Testversion */
 /* =========================================================
@@ -2982,6 +2982,28 @@ window.spielerInventarCssGeladen =
     );
 
 /* Ende Spielerinventar - Stylesheet laden */
+
+/* =========================================================
+CHARAKTERFENSTER - JAVASCRIPT LADEN
+========================================================= */
+
+window.charakterfensterGeladen =
+    importScripts(
+        "Daten/Charakterfenster/Charakterfenster.js?v=1"
+    );
+
+/* Ende Charakterfenster - JavaScript laden */
+
+/* =========================================================
+CHARAKTERFENSTER - STYLESHEET LADEN
+========================================================= */
+
+window.charakterfensterCssGeladen =
+    importStyles(
+        "Daten/Charakterfenster/Charakterfenster.css?v=1"
+    );
+
+/* Ende Charakterfenster - Stylesheet laden */
 /* =========================================================
 ZENTRALE BELEUCHTUNGSSTEUERUNG LADEN
 ========================================================= */
@@ -14405,6 +14427,15 @@ async function (deltaX, deltaY) {
     }
 
     /* Ende Reservat-Bewegung gesperrt */
+	    /* Bewegung während Charakterfenster sperren */
+
+    if (window.charakterfensterIstOffen?.()) {
+
+        return;
+
+    }
+
+    /* Ende Bewegungssperre Charakterfenster */
     /* Bewegung während Anwesenheitsmeldung sperren */
 
     if (
@@ -17280,7 +17311,24 @@ function (zielPassage) {
 &lt;div id=&quot;reservatHud&quot;&gt;
 
     &lt;!-- Erste Reihe --&gt;
-    &lt;div id=&quot;hudFeld1&quot; class=&quot;hudFeld&quot;&gt;&lt;/div&gt;
+	&lt;div id=&quot;hudFeld1&quot; class=&quot;hudFeld&quot;&gt;
+
+		&lt;!-- Charakterfenster --&gt;
+		&lt;button
+			id=&quot;charakterfensterButton&quot;
+			class=&quot;inventarTaste&quot;
+			type=&quot;button&quot;
+			title=&quot;Charakterfenster – In Arbeit&quot;
+			aria-label=&quot;Charakterfenster öffnen&quot;
+		&gt;
+			&lt;img
+				src=&quot;Daten/Grafiken/HUD_Charakter_InArbeit.webp&quot;
+				alt=&quot;&quot;
+			&gt;
+		&lt;/button&gt;
+		&lt;!-- Ende Charakterfenster --&gt;
+
+	&lt;/div&gt;
     &lt;div id=&quot;hudFeld2&quot; class=&quot;hudFeld&quot;&gt;
 
     &lt;button
